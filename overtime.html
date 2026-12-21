@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加班費試算｜平日、休息日、國定假日、例假日加班費怎麼算（勞基法第 24 條）</title><meta name="description" content="輸入月薪或時薪、加班日類型與時數，依勞動基準法自動算出加班費，並列出每一段時數的計算方式。">
+<link rel="canonical" href="https://geslsc.github.io/tw-tools/overtime.html">
+<meta property="og:title" content="加班費試算｜平日、休息日、國定假日、例假日加班費怎麼算（勞基法第 24 條）"><meta property="og:description" content="輸入月薪或時薪、加班日類型與時數，依勞動基準法自動算出加班費，並列出每一段時數的計算方式。"><meta property="og:type" content="website">
+<!-- ADSENSE_HEAD -->
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "加班費試算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入月薪或時薪、加班日類型與時數，依勞動基準法自動算出加班費，並列出每一段時數的計算方式。"}</script>
+</head><body>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a></div></header>
+<main><div class="wrap"><h1>加班費試算</h1><p class="lead">輸入月薪或時薪、加班日類型與時數，依勞動基準法自動算出加班費，並列出每一段時數的計算方式。</p>
+<div class="card">
+<div class="tabs" id="paytype"><button class="on" data-t="m">月薪制</button><button data-t="h">時薪制</button></div>
+<div class="row">
+ <div><label for="pay" id="lpay">月薪（元）</label><input id="pay" inputmode="decimal" placeholder="例如 36000"></div>
+ <div><label for="dt">加班的日子</label><select id="dt"><option value="w">平日（正常上班日）</option><option value="r">休息日（通常是週六）</option><option value="h">國定假日／特休日</option><option value="x">例假日（通常是週日）</option></select></div>
+ <div><label for="hr" id="lhr">加班時數</label><input id="hr" inputmode="decimal" placeholder="例如 2 或 1.5"></div>
+</div>
+<button onclick="calc()">計算</button>
+<div class="result" id="out"><span class="sub">輸入後按「計算」。</span></div>
+</div>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<article>
+<h2>加班費怎麼算？</h2>
+<p>先算出「平日每小時工資」，再依加班的日子和時數乘上法定倍率。月薪制的平日每小時工資 = 月薪 ÷ 30 ÷ 8。月薪裡如果有每月固定發的獎金（例如全勤獎金），也要算進去。</p>
+<table><tr><th>加班日</th><th>時段</th><th>倍率</th></tr>
+<tr><td rowspan="2">平日</td><td>第 1～2 小時</td><td>4/3</td></tr><tr><td>第 3～4 小時</td><td>5/3</td></tr>
+<tr><td rowspan="3">休息日</td><td>第 1～2 小時</td><td>1 又 1/3</td></tr><tr><td>第 3～8 小時</td><td>1 又 2/3</td></tr><tr><td>第 9～12 小時</td><td>2 又 2/3</td></tr>
+<tr><td>國定假日、特休</td><td>8 小時內</td><td>加發 1 日工資；超過 8 小時依平日加班倍率</td></tr>
+<tr><td>例假日</td><td>僅限天災、事變、突發事件</td><td>加發 1 日工資，且要補假</td></tr></table>
+<h2>常見問題</h2>
+<h3>休息日只做 1 小時，可以算 4 小時嗎？</h3><p>不行。現行規定是依實際出勤時數計算，做多少算多少。</p>
+<h3>加班可以換補休嗎？</h3><p>可以，但要勞工自己同意，而且補休時數要依工作時數 1:1 換算。補休期限屆滿沒休完，雇主要依原本的加班費標準發錢。</p>
+<h3>主管說「月薪已包含加班費」合法嗎？</h3><p>如果約定的薪資扣掉加班費後低於基本工資，或實際加班費超過約定額度，雇主仍要補發差額。有疑問可以撥打勞動部 1955 專線詢問。</p>
+<p class="sub">資料依據：勞動基準法第 24、32、39、40 條。勞動部另有官方加班費試算系統可交叉確認。</p>
+</article>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<h2>其他好用工具</h2><ul class="related"><li><a href="leave-2027.html">2027 請假攻略</a></li><li><a href="severance.html">資遣費試算</a></li><li><a href="annual-leave.html">特休天數試算</a></li><li><a href="mortgage.html">房貸試算</a></li><li><a href="split.html">分帳計算器</a></li><li><a href="gas.html">油錢分攤計算</a></li><li><a href="unit-price.html">比價計算器</a></li></ul></div></main>
+<footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© 2026 台灣生活小工具・計算結果僅供參考</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
+const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const show=(html)=>{$('out').innerHTML=html};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const parseDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=86400000;
+const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
+const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+const ZODIAC={'子':'鼠','丑':'牛','寅':'虎','卯':'兔','辰':'龍','巳':'蛇','午':'馬','未':'羊','申':'猴','酉':'雞','戌':'狗','亥':'豬'};
+function lunar(d){
+  const parts=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).formatToParts(d);
+  const g=t=>(parts.find(p=>p.type===t)||{}).value;
+  const yn=g('yearName')||'';const day=parseInt(g('day'),10);
+  return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
+}
+
+let pt='m';
+document.querySelectorAll('#paytype button').forEach(b=>b.onclick=()=>{pt=b.dataset.t;document.querySelectorAll('#paytype button').forEach(x=>x.classList.toggle('on',x===b));$('lpay').textContent=pt==='m'?'月薪（元）':'時薪（元）'});
+$('dt').onchange=()=>{$('lhr').textContent=$('dt').value==='w'?'加班時數（下班後多做幾小時）':'當天實際工作時數'};
+function seg(h,a,b){return Math.max(0,Math.min(h,b)-a)}
+function calc(){const pay=num('pay'),h=num('hr'),t=$('dt').value;
+ if(!pay||pay<=0||h===null||h<=0){show('<span class="note">請輸入薪資與時數</span>');return}
+ const hw=pt==='m'?pay/30/8:pay;const rows=[];let warn='';
+ if(t==='w'){if(h>4)warn='平日正常工時加上加班，一天不得超過 12 小時（加班最多 4 小時）。';
+  rows.push(['第 1～2 小時',seg(h,0,2),4/3,'4/3'],['第 3～4 小時',seg(h,2,4),5/3,'5/3'])}
+ else if(t==='r'){if(h>12)warn='休息日出勤一天不得超過 12 小時。';
+  rows.push(['第 1～2 小時',seg(h,0,2),4/3,'1 又 1/3'],['第 3～8 小時',seg(h,2,8),5/3,'1 又 2/3'],['第 9～12 小時',seg(h,8,12),8/3,'2 又 2/3'])}
+ else if(t==='h'){if(h>12)warn='一天工作不得超過 12 小時。';
+  rows.push(['8 小時內（加發一日工資）',h>0?8:0,1,'加倍發給'],['第 9～10 小時',seg(h,8,10),4/3,'4/3'],['第 11～12 小時',seg(h,10,12),5/3,'5/3'])}
+ else{warn='例假日原則上不得要求出勤，只有天災、事變或突發事件才可以，而且事後必須補假休息。';
+  rows.push(['當日（加發一日工資）',8,1,'加倍發給'])}
+ let total=0,tb='<table><tr><th>時段</th><th>時數</th><th>倍率</th><th>金額</th></tr>';
+ rows.filter(r=>r[1]>0).forEach(r=>{const amt=hw*r[1]*r[2];total+=amt;tb+=`<tr><td>${r[0]}</td><td>${+r[1].toFixed(2)}</td><td>${r[3]}</td><td>${fmt(amt)} 元</td></tr>`});
+ tb+='</table>';
+ show(`<div class="big">加班費 ${fmt(total)} 元</div><div class="sub">平日每小時工資 ${fmt(hw,1)} 元${pt==='m'?'（月薪 ÷ 30 ÷ 8）':''}</div>${tb}${warn?`<p class="note">${warn}</p>`:''}<p class="sub">這是另外加發在原本薪資之外的金額。</p>`)}
+</script>
+</body></html>

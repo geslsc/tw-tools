@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資遣費試算｜勞退新制、舊制資遣費怎麼算，附預告期間</title><meta name="description" content="輸入平均工資與年資，依勞工退休金條例與勞動基準法自動計算資遣費，新制、舊制年資都能算，並告訴你雇主應提前幾天預告。">
+<link rel="canonical" href="https://geslsc.github.io/tw-tools/severance.html">
+<meta property="og:title" content="資遣費試算｜勞退新制、舊制資遣費怎麼算，附預告期間"><meta property="og:description" content="輸入平均工資與年資，依勞工退休金條例與勞動基準法自動計算資遣費，新制、舊制年資都能算，並告訴你雇主應提前幾天預告。"><meta property="og:type" content="website">
+<!-- ADSENSE_HEAD -->
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "資遣費試算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入平均工資與年資，依勞工退休金條例與勞動基準法自動計算資遣費，新制、舊制年資都能算，並告訴你雇主應提前幾天預告。"}</script>
+</head><body>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a></div></header>
+<main><div class="wrap"><h1>資遣費試算</h1><p class="lead">輸入平均工資與年資，依勞工退休金條例與勞動基準法自動計算資遣費，新制、舊制年資都能算，並告訴你雇主應提前幾天預告。</p>
+<div class="card">
+<div class="row">
+ <div><label for="avg">平均月工資（元）</label><input id="avg" inputmode="decimal" placeholder="前 6 個月工資總額 ÷ 6"></div>
+ <div><label for="s">新制年資起算日（到職日）</label><input id="s" type="date"></div>
+ <div><label for="e">離職日（資遣日）</label><input id="e" type="date"></div>
+</div>
+<p><label class="check"><input type="checkbox" id="hasold"> 我在 2005/7/1 之前就在同一家公司（有保留舊制年資）</label></p>
+<div class="row" id="oldbox" style="display:none">
+ <div><label for="oy">舊制年資：年</label><input id="oy" inputmode="numeric" value="0"></div>
+ <div><label for="om">月</label><input id="om" inputmode="numeric" value="0"></div>
+ <div><label for="od">日</label><input id="od" inputmode="numeric" value="0"></div>
+</div>
+<button onclick="calc()">計算</button>
+<div class="result" id="out"><span class="sub">輸入後按「計算」。</span></div>
+</div>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<article>
+<h2>資遣費怎麼算？</h2>
+<p><b>勞退新制</b>（2005 年 7 月 1 日以後的年資）：每滿 1 年發給 0.5 個月平均工資，未滿 1 年依比例計算，<b>最高 6 個月</b>。</p>
+<p><b>勞退舊制</b>（保留的舊制年資）：每滿 1 年發給 1 個月平均工資，剩餘月數依比例計算，未滿 1 個月以 1 個月計。</p>
+<p>同時有新、舊制年資的人，兩段分開算再加總。</p>
+<h2>平均工資是什麼？</h2>
+<p>平均工資是離職前 6 個月的工資總額除以 6。要算進去的包括本薪、每月固定的津貼和獎金、加班費等經常性給與；年終獎金、三節獎金這類非經常性的通常不算。</p>
+<h2>資遣預告期間</h2>
+<table><tr><th>年資</th><th>雇主應提前預告</th></tr>
+<tr><td>3 個月以上、未滿 1 年</td><td>10 日</td></tr><tr><td>1 年以上、未滿 3 年</td><td>20 日</td></tr><tr><td>3 年以上</td><td>30 日</td></tr></table>
+<p>預告期間內，勞工每週可以請 2 天有薪的謀職假。</p>
+<h2>常見問題</h2>
+<h3>資遣費什麼時候要給？</h3><p>新制資遣費應在終止勞動契約後 30 日內發給。</p>
+<h3>被資遣可以領失業給付嗎？</h3><p>符合就業保險資格的話可以，記得向雇主要「非自願離職證明書」，再到就業服務站辦理。</p>
+<p class="sub">資料依據：勞工退休金條例第 12 條、勞動基準法第 16、17 條。勞動部有官方資遣費試算可交叉確認。</p>
+</article>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<h2>其他好用工具</h2><ul class="related"><li><a href="leave-2027.html">2027 請假攻略</a></li><li><a href="overtime.html">加班費試算</a></li><li><a href="annual-leave.html">特休天數試算</a></li><li><a href="mortgage.html">房貸試算</a></li><li><a href="split.html">分帳計算器</a></li><li><a href="gas.html">油錢分攤計算</a></li><li><a href="unit-price.html">比價計算器</a></li></ul></div></main>
+<footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© 2026 台灣生活小工具・計算結果僅供參考</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
+const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const show=(html)=>{$('out').innerHTML=html};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const parseDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=86400000;
+const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
+const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+const ZODIAC={'子':'鼠','丑':'牛','寅':'虎','卯':'兔','辰':'龍','巳':'蛇','午':'馬','未':'羊','申':'猴','酉':'雞','戌':'狗','亥':'豬'};
+function lunar(d){
+  const parts=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).formatToParts(d);
+  const g=t=>(parts.find(p=>p.type===t)||{}).value;
+  const yn=g('yearName')||'';const day=parseInt(g('day'),10);
+  return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
+}
+
+$('e').value=todayStr();
+$('hasold').onchange=()=>{$('oldbox').style.display=$('hasold').checked?'grid':'none'};
+function ymd(a,b){let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();
+ if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return [y,m,d]}
+function notice(y,m){const mo=y*12+m;if(mo<3)return '未滿 3 個月：法律未規定預告期間';if(mo<12)return '應於 10 日前預告';if(y<3)return '應於 20 日前預告';return '應於 30 日前預告'}
+function calc(){const avg=num('avg'),s=parseDate($('s').value),e=parseDate($('e').value);
+ if(!avg||!s||!e||e<=s){show('<span class="note">請輸入平均工資，並確認離職日晚於到職日</span>');return}
+ const [y,m,d]=ymd(s,e);let base=0.5*(y+(m+d/30)/12);let capped=false;if(base>6){base=6;capped=true}
+ const newAmt=avg*base;let h='',oldAmt=0,oldBase=0;
+ if($('hasold').checked){const oy=Math.floor(num('oy')||0),om=Math.floor(num('om')||0),od=Math.floor(num('od')||0);
+  oldBase=oy+(om+(od>0?1:0))/12;oldAmt=avg*oldBase}
+ const total=newAmt+oldAmt;
+ h+=`<div class="big">資遣費約 ${fmt(total)} 元</div><table>`;
+ h+=`<tr><td>新制年資</td><td>${y} 年 ${m} 個月 ${d} 天</td></tr><tr><td>新制基數</td><td>${base.toFixed(4)} 個月${capped?'（已達上限 6 個月）':''}</td></tr><tr><td>新制資遣費</td><td>${fmt(newAmt)} 元</td></tr>`;
+ if(oldBase>0)h+=`<tr><td>舊制基數</td><td>${oldBase.toFixed(4)} 個月</td></tr><tr><td>舊制資遣費</td><td>${fmt(oldAmt)} 元</td></tr>`;
+ h+=`</table><p><b>預告期間：</b>${notice(y,m)}。雇主沒有預告的話，要另外發給預告期間的工資。</p><p class="sub">試算僅供參考，實際金額以雇主核算或勞工局認定為準。</p>`;show(h)}
+</script>
+</body></html>

@@ -426,6 +426,8 @@ function calc(){const b=parseDate($('bd').value),o=parseDate($('on').value);if(!
 <h3>民國年怎麼換算？</h3><p>民國年 + 1911 = 西元年，例如民國 80 年 = 1991 年。</p>
 """)
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"new_tools.py"),encoding="utf-8").read())
+
 # ---------------------------------------------------------------- 頁面樣板
 def page(title, desc, path, inner, script="", jsonld=None):
     canon = SITE_URL.rstrip("/") + "/" + path
@@ -465,11 +467,11 @@ def build():
               "description": t["desc"]}
         w(t["slug"] + ".html", page(t["title"], t["desc"], t["slug"] + ".html", inner, t["script"], ld))
     tiles = "".join(f'<a class="tile" href="{t["slug"]}.html"><b>{t["name"]}</b><small>{t["short"]}</small></a>' for t in TOOLS)
-    idx = f"""<h1>台灣生活小工具</h1><p class="lead">免費、免下載、手機就能用的生活試算工具。看房、聚餐、出遊、上班、購物，打開就算。</p>
+    idx = f"""<h1>台灣生活小工具</h1><p class="lead">上班族和小家庭的試算工具：請假怎麼排、加班費和資遣費該拿多少、房貸和分帳怎麼算。免費、免下載，手機就能用。</p>
 <div class="grid">{tiles}</div>{AD}
-<h2>為什麼做這個網站？</h2><p>生活中常常需要算一下：這間房子幾平方公尺、聚餐每人付多少、特休剩幾天、大包裝到底划不划算。本站把這些常用計算整理成簡單的小工具，不用註冊、不用下載，所有計算都在你的瀏覽器裡完成，不會上傳你輸入的資料。</p>"""
-    w("index.html", page(f"{SITE_NAME}｜坪數換算、分帳、房貸、特休 免費線上計算",
-                         "免費線上生活試算工具：坪數換算、分帳、油錢分攤、房貸試算、特休天數、日期計算、農曆生肖、百分比、比價、年齡計算。", "", idx))
+<h2>為什麼做這個網站？</h2><p>生活中常常需要算一下：特休該怎麼排最划算、加班費有沒有給足、被資遣該拿多少、聚餐每人付多少。本站把這些常用計算整理成簡單的小工具，不用註冊、不用下載，所有計算都在你的瀏覽器裡完成，不會上傳你輸入的資料。</p>"""
+    w("index.html", page(f"{SITE_NAME}｜2027 請假攻略、加班費、資遣費、特休 免費線上試算",
+                         "免費線上試算工具：2027 請假攻略、加班費、資遣費、特休天數、房貸、分帳、油錢分攤、比價。", "", idx))
     about = f"""<h1>關於本站</h1><p>{SITE_NAME}是一個個人經營的免費工具網站，目標是把台灣人生活中常見的計算，做成打開就能用的小工具。</p>
 <p>所有計算都在你的瀏覽器內完成，我們不會收集或儲存你輸入的數字。計算結果僅供參考，涉及法規、貸款等重要決定時，請以主管機關、銀行或專業人士的資訊為準。</p>
 <p>如發現計算錯誤或有想要的新工具，歡迎來信：<a href="mailto:twtool101@gmail.com">twtool101@gmail.com</a></p>"""

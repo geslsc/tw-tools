@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 請假攻略｜輸入特休天數，自動算出最划算的連假（116 年行事曆）</title><meta name="description" content="依人事總處公布的 2027（民國 116 年）行事曆，輸入你想用的特休天數，自動排出全年最划算的請假方案：請幾天、能連休幾天、從哪天休到哪天。">
+<link rel="canonical" href="https://geslsc.github.io/tw-tools/leave-2027.html">
+<meta property="og:title" content="2027 請假攻略｜輸入特休天數，自動算出最划算的連假（116 年行事曆）"><meta property="og:description" content="依人事總處公布的 2027（民國 116 年）行事曆，輸入你想用的特休天數，自動排出全年最划算的請假方案：請幾天、能連休幾天、從哪天休到哪天。"><meta property="og:type" content="website">
+<!-- ADSENSE_HEAD -->
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2027 請假攻略", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "依人事總處公布的 2027（民國 116 年）行事曆，輸入你想用的特休天數，自動排出全年最划算的請假方案：請幾天、能連休幾天、從哪天休到哪天。"}</script>
+</head><body>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a></div></header>
+<main><div class="wrap"><h1>2027 請假攻略</h1><p class="lead">依人事總處公布的 2027（民國 116 年）行事曆，輸入你想用的特休天數，自動排出全年最划算的請假方案：請幾天、能連休幾天、從哪天休到哪天。</p>
+<div class="card">
+<div class="row">
+ <div><label for="k">想請幾天特休</label><select id="k"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+ <div><label for="mon">月份</label><select id="mon"><option value="0">全年</option>
+ <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option><option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
+ <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select></div>
+</div>
+<div class="result" id="out"></div>
+</div>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<article>
+<h2>2027 年國定假日與連假一覽</h2>
+<p>人事行政總處已公布 116 年（2027 年）政府行政機關辦公日曆表，全年放假 121 天，<b>全年沒有補班日</b>。國定假日遇到週六會在前一個上班日補假，遇到週日則在下一個上班日補假。</p>
+<table><tr><th>假期</th><th>放假期間</th><th>天數</th></tr>
+<tr><td>元旦</td><td>1/1（五）～1/3（日）</td><td>3 天</td></tr>
+<tr><td>春節</td><td>2/4（四）～2/10（三）</td><td>7 天</td></tr>
+<tr><td>228 和平紀念日</td><td>2/27（六）～3/1（一）</td><td>3 天</td></tr>
+<tr><td>兒童節、清明節</td><td>4/3（六）～4/6（二）</td><td>4 天</td></tr>
+<tr><td>勞動節</td><td>4/30（五）～5/2（日）</td><td>3 天</td></tr>
+<tr><td>端午節</td><td>6/9（三）</td><td>1 天</td></tr>
+<tr><td>中秋節</td><td>9/15（三）</td><td>1 天</td></tr>
+<tr><td>教師節</td><td>9/28（二）</td><td>1 天</td></tr>
+<tr><td>國慶日</td><td>10/9（六）～10/11（一）</td><td>3 天</td></tr>
+<tr><td>光復節</td><td>10/23（六）～10/25（一）</td><td>3 天</td></tr>
+<tr><td>行憲紀念日</td><td>12/24（五）～12/26（日）</td><td>3 天</td></tr>
+<tr><td>2028 元旦</td><td>12/31（五）～2028/1/2（日）</td><td>3 天</td></tr></table>
+<h2>2027 最划算的請假方案</h2>
+<table><tr><th>請假天數</th><th>最多連休</th><th>期間</th></tr><tr><td>請 1 天</td><td>連休 8 天</td><td>2/3（三）～2/10（三）</td></tr><tr><td>請 2 天</td><td>連休 11 天</td><td>2/4（四）～2/14（日）</td></tr><tr><td>請 3 天</td><td>連休 12 天</td><td>1/30（六）～2/10（三）</td></tr><tr><td>請 5 天</td><td>連休 16 天</td><td>1/30（六）～2/14（日）</td></tr></table>
+<p>想看每個月份的方案，用上面的工具選月份即可。</p>
+<h2>常見問題</h2>
+<h3>民間公司也照這個放假嗎？</h3><p>這份行事曆適用政府行政機關。民間企業依勞動基準法辦理，國定假日一樣要放，但補假、調移的安排可能和公家機關不同，請以公司公告為準。</p>
+<h3>端午節、中秋節為什麼沒有連假？</h3><p>2027 年端午、中秋都落在星期三，教師節落在星期二，前後都是上班日，所以沒有連假。教師節只要請 9/27（一）一天，就能連休 4 天。</p>
+</article>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<h2>其他好用工具</h2><ul class="related"><li><a href="overtime.html">加班費試算</a></li><li><a href="severance.html">資遣費試算</a></li><li><a href="annual-leave.html">特休天數試算</a></li><li><a href="mortgage.html">房貸試算</a></li><li><a href="split.html">分帳計算器</a></li><li><a href="gas.html">油錢分攤計算</a></li><li><a href="unit-price.html">比價計算器</a></li></ul></div></main>
+<footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© 2026 台灣生活小工具・計算結果僅供參考</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
+const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const show=(html)=>{$('out').innerHTML=html};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const parseDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=86400000;
+const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
+const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+const ZODIAC={'子':'鼠','丑':'牛','寅':'虎','卯':'兔','辰':'龍','巳':'蛇','午':'馬','未':'羊','申':'猴','酉':'雞','戌':'狗','亥':'豬'};
+function lunar(d){
+  const parts=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).formatToParts(d);
+  const g=t=>(parts.find(p=>p.type===t)||{}).value;
+  const yn=g('yearName')||'';const day=parseInt(g('day'),10);
+  return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
+}
+const HOL={"2027-01-01": "元旦", "2027-02-04": "小年夜", "2027-02-05": "除夕", "2027-02-06": "春節", "2027-02-07": "春節", "2027-02-08": "春節", "2027-02-09": "春節補假", "2027-02-10": "春節補假", "2027-03-01": "和平紀念日補假", "2027-02-28": "和平紀念日", "2027-04-04": "兒童節", "2027-04-05": "清明節", "2027-04-06": "兒童節補假", "2027-04-30": "勞動節補假", "2027-05-01": "勞動節", "2027-06-09": "端午節", "2027-09-15": "中秋節", "2027-09-28": "教師節", "2027-10-10": "國慶日", "2027-10-11": "國慶日補假", "2027-10-25": "光復節", "2027-12-24": "行憲紀念日補假", "2027-12-25": "行憲紀念日", "2027-12-31": "元旦補假", "2028-01-01": "元旦"};
+const WD='日一二三四五六';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const DAYS=[];for(let d=new Date(2026,11,26);d<=new Date(2028,0,9);d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)){const k=iso(d);DAYS.push({d,off:d.getDay()===0||d.getDay()===6||!!HOL[k],name:HOL[k]||''})}
+const f=d=>`${d.getFullYear()!==2027?d.getFullYear()+'/':''}${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`;
+function plans(k,mon){const n=DAYS.length,res=[];
+ for(let l=0;l<n;l++){if(DAYS[l].off&&l>0&&DAYS[l-1].off)continue;let used=0,r=l;
+  while(r<n){if(!DAYS[r].off){if(used===k)break;used++}r++}r--;
+  if(used===0)continue;const a=DAYS[l].d,b=DAYS[r].d;if(a.getFullYear()!==2027&&b.getFullYear()!==2027)continue;
+  if(mon&&a.getMonth()+1!==mon&&b.getMonth()+1!==mon)continue;if(r-l+1<used+2)continue;
+  const leave=[];for(let i=l;i<=r;i++)if(!DAYS[i].off)leave.push(DAYS[i].d);const names=[...new Set(DAYS.slice(l,r+1).map(x=>x.name.replace('補假','')).filter(Boolean))];
+  res.push({len:r-l+1,used,a,b,leave,names})}
+ res.sort((x,y)=>y.len-x.len||x.a-y.a);const out=[];
+ for(const x of res){if(out.some(p=>!(x.b<p.a||x.a>p.b)))continue;out.push(x);if(out.length>=6)break}return out}
+function calc(){const k=+$('k').value,mon=+$('mon').value;const ps=plans(k,mon);
+ if(!ps.length){show('<span class="sub">這個月份找不到適合的方案，換個月份試試。</span>');return}
+ let h=`<div class="big">請 ${ps[0].used} 天，最多連休 ${ps[0].len} 天</div><table><tr><th>連休</th><th>期間</th><th>要請假的日子</th></tr>`;
+ ps.forEach(p=>{h+=`<tr><td><b>${p.len} 天</b><div class="sub">請 ${p.used} 休 ${p.len}${p.names.length?'・'+p.names.join('、'):''}</div></td><td>${f(p.a)}～${f(p.b)}</td><td>${p.leave.map(f).join('<br>')}</td></tr>`});
+ show(h+'</table><p class="sub">依政府行政機關辦公日曆表，民間企業請以公司行事曆為準。</p>')}
+$('k').onchange=calc;$('mon').onchange=calc;calc();
+</script>
+</body></html>
