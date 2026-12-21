@@ -7,17 +7,18 @@
 <!-- ADSENSE_HEAD -->
 <link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "比價計算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入不同包裝的價格與容量，自動換算每 100 克（毫升）或每個的單價，一眼看出哪個最划算。"}</script>
 </head><body>
-<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a></div></header>
-<main><div class="wrap"><h1>比價計算器</h1><p class="lead">輸入不同包裝的價格與容量，自動換算每 100 克（毫升）或每個的單價，一眼看出哪個最划算。</p>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a><nav><a href="index.html">全部工具</a></nav></div></header>
+<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 比價計算器</div><h1>比價計算器</h1><p class="lead">輸入不同包裝的價格與容量，自動換算每 100 克（毫升）或每個的單價，一眼看出哪個最划算。</p>
 <div class="card">
 <div class="row"><div><label for="unit">單位</label><select id="unit"><option value="g">克 / 毫升（以每 100 計）</option><option value="pc">個 / 包 / 片（以每 1 計）</option></select></div></div>
 <table id="items"><tr><th>商品</th><th>價格（元）</th><th>容量 / 數量</th></tr>
 <tr><td>A</td><td><input id="p0" inputmode="decimal"></td><td><input id="q0" inputmode="decimal"></td></tr>
 <tr><td>B</td><td><input id="p1" inputmode="decimal"></td><td><input id="q1" inputmode="decimal"></td></tr>
-<tr><td>C</td><td><input id="p2" inputmode="decimal"></td><td><input id="q2" inputmode="decimal"></td></tr></table>
+<tr><td>C（選填）</td><td><input id="p2" inputmode="decimal" data-opt></td><td><input id="q2" inputmode="decimal" data-opt></td></tr></table>
 <p><button onclick="calc()">比較</button></p>
 <div class="result" id="out"><span class="sub">至少填兩組價格與容量。</span></div>
-</div>
+<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
+<div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Funit-price.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
 <div class="ad-slot" aria-hidden="true">廣告</div>
 <article>
 <h2>怎麼比價才不會被騙？</h2>
@@ -54,5 +55,20 @@ function calc(){const per=$('unit').value==='g'?100:1;const unitName=$('unit').v
  let h=`<div class="big">${best.n} 最划算</div><table>`;
  rows.forEach(r=>{h+=`<tr><td>${r.n}</td><td>${unitName} ${fmt(r.u,2)} 元</td><td>${r===best?'最便宜':'貴 '+fmt((r.u/best.u-1)*100,1)+'%'}</td></tr>`});
  show(h+'</table>')}
+
+(function(){
+const card=document.querySelector('.card');if(!card)return;
+const key='twtools:'+location.pathname;
+const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
+const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
+const run=()=>{save();if(typeof calc==='function'&&ready())calc()};
+els.forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
+card.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [id,v]=b.dataset.set.split('=');const el=document.getElementById(id);if(el){el.value=v;run()}}));
+if(typeof calc==='function'&&ready())calc();
+})();
+function copyLink(b){const u=location.href;const done=()=>{b.textContent='已複製連結 ✓';setTimeout(()=>b.textContent='複製連結',2000)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>{prompt('複製這個連結：',u)})}else{prompt('複製這個連結：',u)}}
 </script>
 </body></html>

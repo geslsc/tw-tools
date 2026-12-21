@@ -7,17 +7,19 @@
 <!-- ADSENSE_HEAD -->
 <link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "分帳計算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入總金額與人數，自動算出每人要付多少，可加 10% 服務費，並幫你處理除不盡的零頭。"}</script>
 </head><body>
-<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a></div></header>
-<main><div class="wrap"><h1>分帳計算器</h1><p class="lead">輸入總金額與人數，自動算出每人要付多少，可加 10% 服務費，並幫你處理除不盡的零頭。</p>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a><nav><a href="index.html">全部工具</a></nav></div></header>
+<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 分帳計算器</div><h1>分帳計算器</h1><p class="lead">輸入總金額與人數，自動算出每人要付多少，可加 10% 服務費，並幫你處理除不盡的零頭。</p>
 <div class="card">
 <div class="row">
  <div><label for="t">總金額（元）</label><input id="t" inputmode="decimal" placeholder="例如 3580"></div>
  <div><label for="n">人數</label><input id="n" inputmode="numeric" value="4"></div>
  <div><label for="s">服務費 %</label><input id="s" inputmode="decimal" value="0"></div>
 </div>
+<div class="chips"><button type="button" data-set="s=0">不收服務費</button><button type="button" data-set="s=10">加 10% 服務費</button><button type="button" data-set="n=2">2 人</button><button type="button" data-set="n=4">4 人</button><button type="button" data-set="n=6">6 人</button></div>
 <button onclick="calc()">計算</button>
 <div class="result" id="out"><span class="sub">輸入後按「計算」。</span></div>
-</div>
+<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
+<div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Fsplit.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
 <div class="ad-slot" aria-hidden="true">廣告</div>
 <article>
 <h2>分帳怎麼算最公平？</h2>
@@ -54,5 +56,20 @@ function calc(){const t=num('t'),n=Math.floor(num('n')||0),s=num('s')||0;
  let h=`<div class="big">每人 ${fmt(each,each%1?1:0)} 元</div><div class="sub">應付總額 ${fmt(total)} 元${s?`（含服務費 ${s}%）`:''}，共 ${n} 人</div>`;
  if(each%1){h+=`<p class="sub">若每人收 ${fmt(up)} 元，總共會多收 ${fmt(extra)} 元，可由收款人退回或當小費。</p>`}
  show(h)}
+
+(function(){
+const card=document.querySelector('.card');if(!card)return;
+const key='twtools:'+location.pathname;
+const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
+const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
+const run=()=>{save();if(typeof calc==='function'&&ready())calc()};
+els.forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
+card.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [id,v]=b.dataset.set.split('=');const el=document.getElementById(id);if(el){el.value=v;run()}}));
+if(typeof calc==='function'&&ready())calc();
+})();
+function copyLink(b){const u=location.href;const done=()=>{b.textContent='已複製連結 ✓';setTimeout(()=>b.textContent='複製連結',2000)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>{prompt('複製這個連結：',u)})}else{prompt('複製這個連結：',u)}}
 </script>
 </body></html>

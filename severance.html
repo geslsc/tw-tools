@@ -7,12 +7,12 @@
 <!-- ADSENSE_HEAD -->
 <link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "資遣費試算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入平均工資與年資，依勞工退休金條例與勞動基準法自動計算資遣費，新制、舊制年資都能算，並告訴你雇主應提前幾天預告。"}</script>
 </head><body>
-<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a></div></header>
-<main><div class="wrap"><h1>資遣費試算</h1><p class="lead">輸入平均工資與年資，依勞工退休金條例與勞動基準法自動計算資遣費，新制、舊制年資都能算，並告訴你雇主應提前幾天預告。</p>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a><nav><a href="index.html">全部工具</a></nav></div></header>
+<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 資遣費試算</div><h1>資遣費試算</h1><p class="lead">輸入平均工資與年資，依勞工退休金條例與勞動基準法自動計算資遣費，新制、舊制年資都能算，並告訴你雇主應提前幾天預告。</p>
 <div class="card">
 <div class="row">
- <div><label for="avg">平均月工資（元）</label><input id="avg" inputmode="decimal" placeholder="前 6 個月工資總額 ÷ 6"></div>
- <div><label for="s">新制年資起算日（到職日）</label><input id="s" type="date"></div>
+ <div><label for="avg">平均月薪（元）</label><input id="avg" inputmode="decimal" placeholder="例如 42000"><small class="hint">薪水每月差不多的話直接填月薪；有加班費、獎金的話，用最近 6 個月薪水總和 ÷ 6</small></div>
+ <div><label for="s">到職日</label><input id="s" type="date"><small class="hint">2005/7/1 前到職的人，填 2005/7/1，舊制年資在下方另外填</small></div>
  <div><label for="e">離職日（資遣日）</label><input id="e" type="date"></div>
 </div>
 <p><label class="check"><input type="checkbox" id="hasold"> 我在 2005/7/1 之前就在同一家公司（有保留舊制年資）</label></p>
@@ -23,7 +23,8 @@
 </div>
 <button onclick="calc()">計算</button>
 <div class="result" id="out"><span class="sub">輸入後按「計算」。</span></div>
-</div>
+<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
+<div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Fseverance.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
 <div class="ad-slot" aria-hidden="true">廣告</div>
 <article>
 <h2>資遣費怎麼算？</h2>
@@ -78,5 +79,20 @@ function calc(){const avg=num('avg'),s=parseDate($('s').value),e=parseDate($('e'
  h+=`<tr><td>新制年資</td><td>${y} 年 ${m} 個月 ${d} 天</td></tr><tr><td>新制基數</td><td>${base.toFixed(4)} 個月${capped?'（已達上限 6 個月）':''}</td></tr><tr><td>新制資遣費</td><td>${fmt(newAmt)} 元</td></tr>`;
  if(oldBase>0)h+=`<tr><td>舊制基數</td><td>${oldBase.toFixed(4)} 個月</td></tr><tr><td>舊制資遣費</td><td>${fmt(oldAmt)} 元</td></tr>`;
  h+=`</table><p><b>預告期間：</b>${notice(y,m)}。雇主沒有預告的話，要另外發給預告期間的工資。</p><p class="sub">試算僅供參考，實際金額以雇主核算或勞工局認定為準。</p>`;show(h)}
+
+(function(){
+const card=document.querySelector('.card');if(!card)return;
+const key='twtools:'+location.pathname;
+const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
+const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
+const run=()=>{save();if(typeof calc==='function'&&ready())calc()};
+els.forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
+card.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [id,v]=b.dataset.set.split('=');const el=document.getElementById(id);if(el){el.value=v;run()}}));
+if(typeof calc==='function'&&ready())calc();
+})();
+function copyLink(b){const u=location.href;const done=()=>{b.textContent='已複製連結 ✓';setTimeout(()=>b.textContent='複製連結',2000)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>{prompt('複製這個連結：',u)})}else{prompt('複製這個連結：',u)}}
 </script>
 </body></html>

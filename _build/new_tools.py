@@ -58,7 +58,7 @@ tool("leave-2027", "2027 請假攻略", "輸入特休天數，排出最長連假
  "依人事總處公布的 2027（民國 116 年）行事曆，輸入你想用的特休天數，自動排出全年最划算的請假方案：請幾天、能連休幾天、從哪天休到哪天。",
  r"""
 <div class="row">
- <div><label for="k">想請幾天特休</label><select id="k"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+ <div><label for="k">想請幾天假</label><select id="k"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
  <div><label for="mon">月份</label><select id="mon"><option value="0">全年</option>
  <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option><option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
  <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select></div>
@@ -116,16 +116,17 @@ tool("overtime", "加班費試算", "平日、休息日、國定假日都能算"
  r"""
 <div class="tabs" id="paytype"><button class="on" data-t="m">月薪制</button><button data-t="h">時薪制</button></div>
 <div class="row">
- <div><label for="pay" id="lpay">月薪（元）</label><input id="pay" inputmode="decimal" placeholder="例如 36000"></div>
+ <div><label for="pay" id="lpay">月薪（元）</label><input id="pay" inputmode="decimal" placeholder="例如 36000"><small class="hint">固定每月領的津貼、全勤獎金也要加進去</small></div>
  <div><label for="dt">加班的日子</label><select id="dt"><option value="w">平日（正常上班日）</option><option value="r">休息日（通常是週六）</option><option value="h">國定假日／特休日</option><option value="x">例假日（通常是週日）</option></select></div>
- <div><label for="hr" id="lhr">加班時數</label><input id="hr" inputmode="decimal" placeholder="例如 2 或 1.5"></div>
+ <div><label for="hr" id="lhr">加班時數（下班後多做幾小時）</label><input id="hr" inputmode="decimal" placeholder="例如 2 或 1.5"><small class="hint">30 分鐘填 0.5</small></div>
 </div>
+<div class="chips"><button type="button" data-set="hr=1">1 小時</button><button type="button" data-set="hr=2">2 小時</button><button type="button" data-set="hr=4">4 小時</button><button type="button" data-set="hr=8">8 小時</button></div>
 <button onclick="calc()">計算</button>
 <div class="result" id="out"><span class="sub">輸入後按「計算」。</span></div>
 """,
  r"""
 let pt='m';
-document.querySelectorAll('#paytype button').forEach(b=>b.onclick=()=>{pt=b.dataset.t;document.querySelectorAll('#paytype button').forEach(x=>x.classList.toggle('on',x===b));$('lpay').textContent=pt==='m'?'月薪（元）':'時薪（元）'});
+document.querySelectorAll('#paytype button').forEach(b=>b.onclick=()=>{pt=b.dataset.t;document.querySelectorAll('#paytype button').forEach(x=>x.classList.toggle('on',x===b));$('lpay').textContent=pt==='m'?'月薪（元）':'時薪（元）';$('pay').value='';$('pay').placeholder=pt==='m'?'例如 36000':'例如 196';$('pay').focus();show('<span class="sub">請輸入'+(pt==='m'?'月薪':'時薪')+'。</span>')});
 $('dt').onchange=()=>{$('lhr').textContent=$('dt').value==='w'?'加班時數（下班後多做幾小時）':'當天實際工作時數'};
 function seg(h,a,b){return Math.max(0,Math.min(h,b)-a)}
 function calc(){const pay=num('pay'),h=num('hr'),t=$('dt').value;
@@ -164,8 +165,8 @@ tool("severance", "資遣費試算", "新制、舊制年資一次算",
  "輸入平均工資與年資，依勞工退休金條例與勞動基準法自動計算資遣費，新制、舊制年資都能算，並告訴你雇主應提前幾天預告。",
  r"""
 <div class="row">
- <div><label for="avg">平均月工資（元）</label><input id="avg" inputmode="decimal" placeholder="前 6 個月工資總額 ÷ 6"></div>
- <div><label for="s">新制年資起算日（到職日）</label><input id="s" type="date"></div>
+ <div><label for="avg">平均月薪（元）</label><input id="avg" inputmode="decimal" placeholder="例如 42000"><small class="hint">薪水每月差不多的話直接填月薪；有加班費、獎金的話，用最近 6 個月薪水總和 ÷ 6</small></div>
+ <div><label for="s">到職日</label><input id="s" type="date"><small class="hint">2005/7/1 前到職的人，填 2005/7/1，舊制年資在下方另外填</small></div>
  <div><label for="e">離職日（資遣日）</label><input id="e" type="date"></div>
 </div>
 <p><label class="check"><input type="checkbox" id="hasold"> 我在 2005/7/1 之前就在同一家公司（有保留舊制年資）</label></p>

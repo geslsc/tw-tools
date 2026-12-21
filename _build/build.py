@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """台灣生活小工具站 產生器：python3 build.py <輸出資料夾>"""
-import sys, os, json, datetime
+import sys, os, json, datetime, urllib.parse
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 SITE_NAME = "台灣生活小工具"
@@ -39,8 +39,8 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 th{color:var(--muted);font-weight:600}
 .ad-slot{margin:24px 0;min-height:90px;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#b5b0a3;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink)}
 .tile:hover{border-color:var(--accent)}
 .tile b{display:block;font-size:17px;margin-bottom:4px}
 .tile small{color:var(--muted)}
@@ -52,6 +52,22 @@ th{color:var(--muted);font-weight:600}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:13px}
 footer a{color:var(--muted);margin-right:12px}
 .best{outline:2px solid var(--accent)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top nav a{color:var(--muted);text-decoration:none;font-size:15px;padding:8px 4px}
+.hint{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500;padding:8px 14px;border-radius:999px;font-size:15px;min-height:40px}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.share a,.share button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.share .line{background:#06c755;color:#fff}
+.share .copy{background:var(--accent-soft);color:var(--accent)}
+.autonote{font-size:13px;color:var(--muted);margin:10px 0 0}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:6px}.crumb a{color:var(--muted)}
+.group{margin-top:8px}.group h2{margin:24px 0 10px;font-size:18px}
+button{min-height:44px}
+.card select{appearance:auto}
+@media (max-width:480px){h1{font-size:23px}.result .big{font-size:24px}}
 """
 
 AD = '<div class="ad-slot" aria-hidden="true">廣告</div>'
@@ -124,6 +140,7 @@ tool("split", "分帳計算器", "聚餐、旅遊平均分攤",
  <div><label for="n">人數</label><input id="n" inputmode="numeric" value="4"></div>
  <div><label for="s">服務費 %</label><input id="s" inputmode="decimal" value="0"></div>
 </div>
+<div class="chips"><button type="button" data-set="s=0">不收服務費</button><button type="button" data-set="s=10">加 10% 服務費</button><button type="button" data-set="n=2">2 人</button><button type="button" data-set="n=4">4 人</button><button type="button" data-set="n=6">6 人</button></div>
 <button onclick="calc()">計算</button>
 <div class="result" id="out"><span class="sub">輸入後按「計算」。</span></div>
 """,
@@ -151,8 +168,8 @@ tool("gas", "油錢分攤計算", "開車出遊每人分多少",
  r"""
 <div class="row">
  <div><label for="km">單程距離（公里）</label><input id="km" inputmode="decimal" placeholder="例如 150"></div>
- <div><label for="eff">油耗（公里/公升）</label><input id="eff" inputmode="decimal" placeholder="例如 13"></div>
- <div><label for="price">油價（元/公升）</label><input id="price" inputmode="decimal" placeholder="填當天油價"></div>
+ <div><label for="eff">油耗（公里/公升）</label><input id="eff" inputmode="decimal" placeholder="例如 13"><small class="hint">一般轎車約 10～16，不知道就填 12</small></div>
+ <div><label for="price">油價（元/公升）</label><input id="price" inputmode="decimal" placeholder="填當天油價"><small class="hint">看加油站牌價，92 或 95 無鉛</small></div>
 </div>
 <div class="row">
  <div><label for="toll">過路費（元）</label><input id="toll" inputmode="decimal" value="0"></div>
@@ -188,11 +205,12 @@ tool("mortgage", "房貸試算", "每月要繳多少、總利息",
  "輸入貸款金額、年利率與年期，算出每月房貸月付金與總利息，可設定寬限期，買房前先算清楚。",
  r"""
 <div class="row">
- <div><label for="amt">貸款金額（萬元）</label><input id="amt" inputmode="decimal" placeholder="例如 1000"></div>
+ <div><label for="amt">貸款金額（萬元）</label><input id="amt" inputmode="decimal" placeholder="例如 1000"><small class="hint">單位是「萬」，貸 1,200 萬就填 1200</small></div>
  <div><label for="rate">年利率（%）</label><input id="rate" inputmode="decimal" placeholder="例如 2.2"></div>
  <div><label for="yrs">貸款年期（年）</label><input id="yrs" inputmode="numeric" value="30"></div>
- <div><label for="grace">寬限期（年）</label><input id="grace" inputmode="numeric" value="0"></div>
+ <div><label for="grace">寬限期（年）</label><input id="grace" inputmode="numeric" value="0"><small class="hint">沒有寬限期填 0</small></div>
 </div>
+<div class="chips"><button type="button" data-set="yrs=20">20 年</button><button type="button" data-set="yrs=30">30 年</button><button type="button" data-set="yrs=40">40 年</button><button type="button" data-set="grace=0">無寬限期</button><button type="button" data-set="grace=3">寬限 3 年</button><button type="button" data-set="grace=5">寬限 5 年</button></div>
 <button onclick="calc()">計算</button>
 <div class="result" id="out"><span class="sub">輸入後按「計算」。</span></div>
 """,
@@ -238,7 +256,7 @@ function monthsBetween(a,b){let m=(b.getFullYear()-a.getFullYear())*12+(b.getMon
 function daysFor(m){if(m<6)return 0;if(m<12)return 3;const y=Math.floor(m/12);if(y<2)return 7;if(y<3)return 10;if(y<5)return 14;if(y<10)return 15;return Math.min(30,15+(y-9))}
 function addMonths(d,m){const r=new Date(d.getFullYear(),d.getMonth()+m,d.getDate());return r}
 function nextStep(m){const steps=[6,12,24,36,60,120];for(const s of steps){if(m<s)return s}const y=Math.floor(m/12);return y>=24?null:(y+1)*12}
-function ymd(d){return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()}
+function ymd(d){return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+'（民國 '+(d.getFullYear()-1911)+' 年）'}
 function calc(){const s=parseDate($('start').value),c=parseDate($('calcd').value);
  if(!s||!c||c<s){show('<span class="note">請確認日期（計算日要晚於到職日）</span>');return}
  const m=monthsBetween(s,c);const d=daysFor(m);const y=Math.floor(m/12),mm=m%12;
@@ -375,7 +393,7 @@ tool("unit-price", "比價計算器", "大包裝真的比較便宜嗎",
 <table id="items"><tr><th>商品</th><th>價格（元）</th><th>容量 / 數量</th></tr>
 <tr><td>A</td><td><input id="p0" inputmode="decimal"></td><td><input id="q0" inputmode="decimal"></td></tr>
 <tr><td>B</td><td><input id="p1" inputmode="decimal"></td><td><input id="q1" inputmode="decimal"></td></tr>
-<tr><td>C</td><td><input id="p2" inputmode="decimal"></td><td><input id="q2" inputmode="decimal"></td></tr></table>
+<tr><td>C（選填）</td><td><input id="p2" inputmode="decimal" data-opt></td><td><input id="q2" inputmode="decimal" data-opt></td></tr></table>
 <p><button onclick="calc()">比較</button></p>
 <div class="result" id="out"><span class="sub">至少填兩組價格與容量。</span></div>
 """,
@@ -428,11 +446,27 @@ function calc(){const b=parseDate($('bd').value),o=parseDate($('on').value);if(!
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"new_tools.py"),encoding="utf-8").read())
 
+POST = r"""
+(function(){
+const card=document.querySelector('.card');if(!card)return;
+const key='twtools:'+location.pathname;
+const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
+const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
+const run=()=>{save();if(typeof calc==='function'&&ready())calc()};
+els.forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
+card.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [id,v]=b.dataset.set.split('=');const el=document.getElementById(id);if(el){el.value=v;run()}}));
+if(typeof calc==='function'&&ready())calc();
+})();
+function copyLink(b){const u=location.href;const done=()=>{b.textContent='已複製連結 ✓';setTimeout(()=>b.textContent='複製連結',2000)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>{prompt('複製這個連結：',u)})}else{prompt('複製這個連結：',u)}}
+"""
 # ---------------------------------------------------------------- 頁面樣板
 def page(title, desc, path, inner, script="", jsonld=None):
     canon = SITE_URL.rstrip("/") + "/" + path
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
-    js = f"<script>{COMMON_JS}{script}</script>" if script else ""
+    js = f"<script>{COMMON_JS}{script}{POST}</script>" if script else ""
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -442,7 +476,7 @@ def page(title, desc, path, inner, script="", jsonld=None):
 <!-- ADSENSE_HEAD -->
 <link rel="stylesheet" href="style.css">{ld}
 </head><body>
-<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a></div></header>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a><nav><a href="index.html">全部工具</a></nav></div></header>
 <main><div class="wrap">{inner}</div></main>
 <footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© {datetime.date.today().year} {SITE_NAME}・計算結果僅供參考</div></footer>
 {js}
@@ -455,8 +489,10 @@ def build():
     for t in TOOLS:
         others = [o for o in TOOLS if o["slug"] != t["slug"]]
         rel = "".join(f'<li><a href="{o["slug"]}.html">{o["name"]}</a></li>' for o in others)
-        inner = f"""<h1>{t['name']}</h1><p class="lead">{t['desc']}</p>
-<div class="card">{t['body']}</div>
+        share_url = urllib.parse.quote(SITE_URL.rstrip("/") + "/" + t["slug"] + ".html", safe="")
+        inner = f"""<div class="crumb"><a href="index.html">全部工具</a> › {t['name']}</div><h1>{t['name']}</h1><p class="lead">{t['desc']}</p>
+<div class="card">{t['body']}<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
+<div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url={share_url}" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
 {AD}
 <article>{t['article']}</article>
 {AD}
@@ -466,18 +502,20 @@ def build():
               "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
               "description": t["desc"]}
         w(t["slug"] + ".html", page(t["title"], t["desc"], t["slug"] + ".html", inner, t["script"], ld))
-    tiles = "".join(f'<a class="tile" href="{t["slug"]}.html"><b>{t["name"]}</b><small>{t["short"]}</small></a>' for t in TOOLS)
+    GROUPS = [("上班族必備", ["leave-2027","annual-leave","overtime","severance"]), ("生活理財", ["mortgage","split","gas","unit-price"])]
+    bys = {t["slug"]: t for t in TOOLS}
+    tiles = "".join(f'<section class="group"><h2>{g}</h2><div class="grid">' + "".join(f'<a class="tile" href="{bys[s]["slug"]}.html"><b>{bys[s]["name"]}</b><small>{bys[s]["short"]}</small></a>' for s in ss if s in bys) + '</div></section>' for g, ss in GROUPS)
     idx = f"""<h1>台灣生活小工具</h1><p class="lead">上班族和小家庭的試算工具：請假怎麼排、加班費和資遣費該拿多少、房貸和分帳怎麼算。免費、免下載，手機就能用。</p>
-<div class="grid">{tiles}</div>{AD}
+{tiles}{AD}
 <h2>為什麼做這個網站？</h2><p>生活中常常需要算一下：特休該怎麼排最划算、加班費有沒有給足、被資遣該拿多少、聚餐每人付多少。本站把這些常用計算整理成簡單的小工具，不用註冊、不用下載，所有計算都在你的瀏覽器裡完成，不會上傳你輸入的資料。</p>"""
     w("index.html", page(f"{SITE_NAME}｜2027 請假攻略、加班費、資遣費、特休 免費線上試算",
                          "免費線上試算工具：2027 請假攻略、加班費、資遣費、特休天數、房貸、分帳、油錢分攤、比價。", "", idx))
     about = f"""<h1>關於本站</h1><p>{SITE_NAME}是一個個人經營的免費工具網站，目標是把台灣人生活中常見的計算，做成打開就能用的小工具。</p>
-<p>所有計算都在你的瀏覽器內完成，我們不會收集或儲存你輸入的數字。計算結果僅供參考，涉及法規、貸款等重要決定時，請以主管機關、銀行或專業人士的資訊為準。</p>
+<p>所有計算都在你的瀏覽器內完成，你輸入的數字不會傳到我們這裡。為了方便你下次使用，數字只會暫存在你自己裝置的瀏覽器中，清除瀏覽器資料就會刪掉。計算結果僅供參考，涉及法規、貸款等重要決定時，請以主管機關、銀行或專業人士的資訊為準。</p>
 <p>如發現計算錯誤或有想要的新工具，歡迎來信：<a href="mailto:twtool101@gmail.com">twtool101@gmail.com</a></p>"""
     w("about.html", page(f"關於本站｜{SITE_NAME}", f"關於{SITE_NAME}", "about.html", about))
     privacy = f"""<h1>隱私權政策</h1><p>最後更新：{TODAY}</p>
-<h2>我們收集哪些資料</h2><p>本站所有工具皆在你的瀏覽器中計算，你輸入的數字不會傳送到我們的伺服器。</p>
+<h2>我們收集哪些資料</h2><p>本站所有工具皆在你的瀏覽器中計算，你輸入的數字不會傳送到我們的伺服器。為了方便下次使用，你輸入的數字會以 localStorage 暫存在你自己的瀏覽器中，你可以隨時清除瀏覽器資料刪除。</p>
 <h2>Cookie 與廣告</h2><p>本站使用 Google AdSense 等第三方廣告服務。Google 等第三方供應商會使用 Cookie，根據使用者先前造訪本站或其他網站的紀錄放送廣告。Google 使用廣告 Cookie，讓 Google 及其合作夥伴能根據使用者造訪本站和/或網際網路上其他網站的情形，向使用者放送廣告。</p>
 <p>你可以前往 Google <a href="https://www.google.com/settings/ads" rel="nofollow">廣告設定</a> 停用個人化廣告，或前往 <a href="https://www.aboutads.info" rel="nofollow">www.aboutads.info</a> 停用第三方供應商的個人化廣告 Cookie。</p>
 <h2>流量分析</h2><p>本站可能使用 Google Analytics 等工具統計造訪人數與使用情形，這些資料以匿名、彙整方式處理。</p>
