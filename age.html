@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年齡計算機｜實歲足歲、虛歲、生肖 一次查</title><meta name="description" content="輸入出生日期，算出你的實歲（足歲）幾歲幾個月幾天、民俗上的虛歲，以及生肖與活了幾天。">
+<link rel="canonical" href="https://geslsc.github.io/tw-tools/age.html">
+<meta property="og:title" content="年齡計算機｜實歲足歲、虛歲、生肖 一次查"><meta property="og:description" content="輸入出生日期，算出你的實歲（足歲）幾歲幾個月幾天、民俗上的虛歲，以及生肖與活了幾天。"><meta property="og:type" content="website">
+<!-- ADSENSE_HEAD -->
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "年齡計算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入出生日期，算出你的實歲（足歲）幾歲幾個月幾天、民俗上的虛歲，以及生肖與活了幾天。"}</script>
+</head><body>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a></div></header>
+<main><div class="wrap"><h1>年齡計算</h1><p class="lead">輸入出生日期，算出你的實歲（足歲）幾歲幾個月幾天、民俗上的虛歲，以及生肖與活了幾天。</p>
+<div class="card">
+<div class="row">
+ <div><label for="bd">出生日期</label><input id="bd" type="date"></div>
+ <div><label for="on">計算日</label><input id="on" type="date"></div>
+</div>
+<button onclick="calc()">計算</button>
+<div class="result" id="out"><span class="sub">選擇出生日期後按「計算」。</span></div>
+</div>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<article>
+<h2>實歲和虛歲差在哪？</h2>
+<p><b>實歲（足歲）</b>：出生時 0 歲，每過一次生日加 1 歲，是法律與一般文件使用的年齡。</p>
+<p><b>虛歲</b>：民間傳統算法，出生時就算 1 歲，之後每過一次<b>農曆新年</b>加 1 歲，所以虛歲通常比實歲大 1～2 歲。</p>
+<h2>常見問題</h2>
+<h3>為什麼虛歲可能多 2 歲？</h3><p>如果你的生日在年底，過了農曆新年還沒過生日，這段期間虛歲就會比實歲多 2 歲。</p>
+<h3>民國年怎麼換算？</h3><p>民國年 + 1911 = 西元年，例如民國 80 年 = 1991 年。</p>
+</article>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<h2>其他好用工具</h2><ul class="related"><li><a href="ping.html">坪數換算</a></li><li><a href="split.html">分帳計算器</a></li><li><a href="gas.html">油錢分攤計算</a></li><li><a href="mortgage.html">房貸試算</a></li><li><a href="annual-leave.html">特休天數試算</a></li><li><a href="days-between.html">日期天數計算</a></li><li><a href="lunar.html">國曆轉農曆</a></li><li><a href="percent.html">百分比計算</a></li><li><a href="unit-price.html">比價計算器</a></li></ul></div></main>
+<footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© 2026 台灣生活小工具・計算結果僅供參考</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
+const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const show=(html)=>{$('out').innerHTML=html};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const parseDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=86400000;
+const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
+const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+const ZODIAC={'子':'鼠','丑':'牛','寅':'虎','卯':'兔','辰':'龍','巳':'蛇','午':'馬','未':'羊','申':'猴','酉':'雞','戌':'狗','亥':'豬'};
+function lunar(d){
+  const parts=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).formatToParts(d);
+  const g=t=>(parts.find(p=>p.type===t)||{}).value;
+  const yn=g('yearName')||'';const day=parseInt(g('day'),10);
+  return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
+}
+
+$('on').value=todayStr();
+function calc(){const b=parseDate($('bd').value),o=parseDate($('on').value);if(!b||!o||o<b){show('<span class="note">請確認日期</span>');return}
+ let y=o.getFullYear()-b.getFullYear(),m=o.getMonth()-b.getMonth(),d=o.getDate()-b.getDate();
+ if(d<0){m--;d+=new Date(o.getFullYear(),o.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+ let h=`<div class="big">實歲 ${y} 歲</div><div class="sub">${y} 歲 ${m} 個月 ${d} 天・已經活了 ${fmt(diffDays(b,o))} 天</div>`;
+ try{const Lb=lunar(b),Lo=lunar(o);h+=`<p>虛歲 <b>${Lo.relatedYear-Lb.relatedYear+1} 歲</b>・生肖屬<b>${Lb.zodiac}</b>（${Lb.yearName}年，農曆生日 ${Lb.month}${Lb.dayText}）</p>`}catch(e){}
+ show(h)}
+</script>
+</body></html>

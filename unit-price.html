@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>比價計算機｜單價比較，大包裝、促銷組合哪個划算</title><meta name="description" content="輸入不同包裝的價格與容量，自動換算每 100 克（毫升）或每個的單價，一眼看出哪個最划算。">
+<link rel="canonical" href="https://geslsc.github.io/tw-tools/unit-price.html">
+<meta property="og:title" content="比價計算機｜單價比較，大包裝、促銷組合哪個划算"><meta property="og:description" content="輸入不同包裝的價格與容量，自動換算每 100 克（毫升）或每個的單價，一眼看出哪個最划算。"><meta property="og:type" content="website">
+<!-- ADSENSE_HEAD -->
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "比價計算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入不同包裝的價格與容量，自動換算每 100 克（毫升）或每個的單價，一眼看出哪個最划算。"}</script>
+</head><body>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a></div></header>
+<main><div class="wrap"><h1>比價計算器</h1><p class="lead">輸入不同包裝的價格與容量，自動換算每 100 克（毫升）或每個的單價，一眼看出哪個最划算。</p>
+<div class="card">
+<div class="row"><div><label for="unit">單位</label><select id="unit"><option value="g">克 / 毫升（以每 100 計）</option><option value="pc">個 / 包 / 片（以每 1 計）</option></select></div></div>
+<table id="items"><tr><th>商品</th><th>價格（元）</th><th>容量 / 數量</th></tr>
+<tr><td>A</td><td><input id="p0" inputmode="decimal"></td><td><input id="q0" inputmode="decimal"></td></tr>
+<tr><td>B</td><td><input id="p1" inputmode="decimal"></td><td><input id="q1" inputmode="decimal"></td></tr>
+<tr><td>C</td><td><input id="p2" inputmode="decimal"></td><td><input id="q2" inputmode="decimal"></td></tr></table>
+<p><button onclick="calc()">比較</button></p>
+<div class="result" id="out"><span class="sub">至少填兩組價格與容量。</span></div>
+</div>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<article>
+<h2>怎麼比價才不會被騙？</h2>
+<p>關鍵是比「單價」：<b>單價 = 價格 ÷ 容量</b>。賣場常見的「第二件 6 折」、「量販包」不一定比較便宜，換算成每 100 克或每 1 個的價格就一清二楚。</p>
+<h2>比價小提醒</h2>
+<ul><li>促銷組合要把「總價」和「總容量」一起算，例如買二送一就是 2 件的錢買 3 件的量。</li>
+<li>大包裝便宜，但如果用不完、放到過期，反而浪費。</li><li>衛生紙可用「每抽」或「每張」計算比較精準。</li></ul>
+</article>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<h2>其他好用工具</h2><ul class="related"><li><a href="ping.html">坪數換算</a></li><li><a href="split.html">分帳計算器</a></li><li><a href="gas.html">油錢分攤計算</a></li><li><a href="mortgage.html">房貸試算</a></li><li><a href="annual-leave.html">特休天數試算</a></li><li><a href="days-between.html">日期天數計算</a></li><li><a href="lunar.html">國曆轉農曆</a></li><li><a href="percent.html">百分比計算</a></li><li><a href="age.html">年齡計算</a></li></ul></div></main>
+<footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© 2026 台灣生活小工具・計算結果僅供參考</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
+const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const show=(html)=>{$('out').innerHTML=html};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const parseDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=86400000;
+const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
+const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+const ZODIAC={'子':'鼠','丑':'牛','寅':'虎','卯':'兔','辰':'龍','巳':'蛇','午':'馬','未':'羊','申':'猴','酉':'雞','戌':'狗','亥':'豬'};
+function lunar(d){
+  const parts=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).formatToParts(d);
+  const g=t=>(parts.find(p=>p.type===t)||{}).value;
+  const yn=g('yearName')||'';const day=parseInt(g('day'),10);
+  return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
+}
+
+function calc(){const per=$('unit').value==='g'?100:1;const unitName=$('unit').value==='g'?'每 100 克/毫升':'每個';
+ const rows=[];for(let i=0;i<3;i++){const p=num('p'+i),q=num('q'+i);if(p&&q&&p>0&&q>0)rows.push({n:'ABC'[i],u:p/q*per})}
+ if(rows.length<2){show('<span class="note">至少填兩組價格與容量</span>');return}
+ rows.sort((a,b)=>a.u-b.u);const best=rows[0];
+ let h=`<div class="big">${best.n} 最划算</div><table>`;
+ rows.forEach(r=>{h+=`<tr><td>${r.n}</td><td>${unitName} ${fmt(r.u,2)} 元</td><td>${r===best?'最便宜':'貴 '+fmt((r.u/best.u-1)*100,1)+'%'}</td></tr>`});
+ show(h+'</table>')}
+</script>
+</body></html>
