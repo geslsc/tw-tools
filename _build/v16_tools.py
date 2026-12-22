@@ -21,3 +21,17 @@ rep("function cloud(){if(!FB_CFG)return Promise.reject(new Error('nocfg'));if(cl
 SP["script"] = sc
 # 頁面一開始就提早下載雲端程式（只有手機上有共編帳本、或打開共編連結時）
 SP["body"] = r"""<script>(function(){try{var d=JSON.parse(localStorage.getItem('twtools:trips')||'null');if(/^#c=/.test(location.hash)||d&&d.trips&&d.trips.some(function(t){return t.cloud})){var B='https://www.gstatic.com/firebasejs/10.12.2/';['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'].forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=B+f;document.head.appendChild(l)});['https://firestore.googleapis.com','https://identitytoolkit.googleapis.com','https://securetoken.googleapis.com'].forEach(function(h){var l=document.createElement('link');l.rel='preconnect';l.href=h;l.crossOrigin='anonymous';document.head.appendChild(l)})}}catch(e){}})();</script>""" + SP["body"]
+# 快速讀取：即時通道還在建立時，先用一般 HTTPS 請求抓最新資料
+sc = SP["script"]
+rep("function stopSync(){", r"""function fsVal(v){if(!v)return null;if('stringValue' in v)return v.stringValue;if('integerValue' in v)return +v.integerValue;if('doubleValue' in v)return v.doubleValue;if('booleanValue' in v)return v.booleanValue;
+ if('arrayValue' in v)return (v.arrayValue.values||[]).map(fsVal);if('mapValue' in v){const o={},f=v.mapValue.fields||{};for(const k in f)o[k]=fsVal(f[k]);return o}return null}
+const fsObj=f=>{const o={};for(const k in (f||{}))o[k]=fsVal(f[k]);return o};
+function quickLoad(tid,cid){const u=firebase.auth().currentUser;if(!u)return;const base=`https://firestore.googleapis.com/v1/projects/${FB_CFG.projectId}/databases/(default)/documents/trips/${cid}`;
+ u.getIdToken().then(tok=>{const h={headers:{Authorization:'Bearer '+tok}};return Promise.all([fetch(base,h).then(r=>r.ok?r.json():null),fetch(base+'/exp?pageSize=500',h).then(r=>r.ok?r.json():null)])})
+ .then(([d,e])=>{mark('rest');if(!d||!e||'snap-server' in TM)return;const t=D.trips.find(x=>x.id===tid);if(!t||t.exp.some(x=>x._p))return;const v=fsObj(d.fields);
+  t.name=v.name||t.name;if(Array.isArray(v.members))t.members=v.members;t.exp=(e.documents||[]).map(x=>Object.assign({id:x.name.split('/').pop()},fsObj(x.fields))).sort((a,b)=>(a.t||0)-(b.t||0));
+  setTag('on');if(D.cur===tid)draw()}).catch(()=>{})}
+function stopSync(){""")
+rep("cloud().then(db=>{const ref=db.collection('trips').doc(S.cloud);const tid=S.id;",
+    "cloud().then(db=>{const ref=db.collection('trips').doc(S.cloud);const tid=S.id;quickLoad(tid,S.cloud);")
+SP["script"] = sc

@@ -140,9 +140,17 @@ function cloud(){if(!FB_CFG)return Promise.reject(new Error('nocfg'));if(cloudRe
   .then(()=>{fb=firebase.initializeApp(FB_CFG);db=firebase.firestore();try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(_){}
    mark('sdk');const au=firebase.auth();return new Promise(ok=>{const u=au.onAuthStateChanged(x=>{u();ok(x)})}).then(x=>{mark(x?'auth-restored':'auth-none');return x||au.signInAnonymously()})}).then(()=>{mark('auth');return db}).catch(e=>{cloudReady=null;throw e});return cloudReady}
 if(D.trips.some(t=>t.cloud)||/^#c=/.test(location.hash))setTimeout(()=>cloud().catch(()=>{}),0);
+function fsVal(v){if(!v)return null;if('stringValue' in v)return v.stringValue;if('integerValue' in v)return +v.integerValue;if('doubleValue' in v)return v.doubleValue;if('booleanValue' in v)return v.booleanValue;
+ if('arrayValue' in v)return (v.arrayValue.values||[]).map(fsVal);if('mapValue' in v){const o={},f=v.mapValue.fields||{};for(const k in f)o[k]=fsVal(f[k]);return o}return null}
+const fsObj=f=>{const o={};for(const k in (f||{}))o[k]=fsVal(f[k]);return o};
+function quickLoad(tid,cid){const u=firebase.auth().currentUser;if(!u)return;const base=`https://firestore.googleapis.com/v1/projects/${FB_CFG.projectId}/databases/(default)/documents/trips/${cid}`;
+ u.getIdToken().then(tok=>{const h={headers:{Authorization:'Bearer '+tok}};return Promise.all([fetch(base,h).then(r=>r.ok?r.json():null),fetch(base+'/exp?pageSize=500',h).then(r=>r.ok?r.json():null)])})
+ .then(([d,e])=>{mark('rest');if(!d||!e||'snap-server' in TM)return;const t=D.trips.find(x=>x.id===tid);if(!t||t.exp.some(x=>x._p))return;const v=fsObj(d.fields);
+  t.name=v.name||t.name;if(Array.isArray(v.members))t.members=v.members;t.exp=(e.documents||[]).map(x=>Object.assign({id:x.name.split('/').pop()},fsObj(x.fields))).sort((a,b)=>(a.t||0)-(b.t||0));
+  setTag('on');if(D.cur===tid)draw()}).catch(()=>{})}
 function stopSync(){unsub.forEach(f=>{try{f()}catch(_){}});unsub=[]}
 function startSync(){stopSync();const S=T();if(!S.cloud)return;setTag('wait');
- cloud().then(db=>{const ref=db.collection('trips').doc(S.cloud);const tid=S.id;
+ cloud().then(db=>{const ref=db.collection('trips').doc(S.cloud);const tid=S.id;quickLoad(tid,S.cloud);
   unsub.push(ref.onSnapshot({includeMetadataChanges:true},d=>{const t=D.trips.find(x=>x.id===tid);if(!t)return;const fc=d.metadata&&d.metadata.fromCache;mark(fc?'snap-cache':'snap-server');if(!d.exists){if(!fc)setTag('gone');return}const v=d.data();t.name=v.name||t.name;t.members=Array.isArray(v.members)?v.members:[];setTag(fc?'cache':'on');if(D.cur===tid)draw()},e=>setTag('err')));
   unsub.push(ref.collection('exp').onSnapshot({includeMetadataChanges:true},q=>{const t=D.trips.find(x=>x.id===tid);if(!t)return;t.exp=q.docs.map(d=>Object.assign({id:d.id,_p:d.metadata.hasPendingWrites},d.data())).sort((a,b)=>(a.t||0)-(b.t||0));if(D.cur===tid)draw()},e=>setTag('err')))})
  .catch(()=>setTag('err'))}
