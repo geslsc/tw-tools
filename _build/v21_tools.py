@@ -21,7 +21,7 @@ GAS = SP["body"][a:b]; SP["body"] = SP["body"][:a] + "%%PARTS%%" + SP["body"][b:
 GAS = GAS.replace("沒有加油收據？用里程估算油錢", "沒有收據？用里程估算油錢").replace('<p class="sub" style="margin:8px 0 0">有加油收據的話，直接按上面的「⛽ 油錢」，填加油總金額就好。</p>', "")
 
 PANELS = '<div class="kbox" id="kbox" style="display:none"><div class="kh"><b id="ktitle"></b><span class="sub">補充資料，都可以不填</span></div>' + \
- _p("meal", '<label>服務費</label><div class="chips" id="svc"><button type="button" class="on" data-sv="">沒有</button><button type="button" data-sv="in">已含 10%</button><button type="button" data-sv="add">另加 10%</button></div>' + _row(_t("shop", "店名", "例如 阿婆海產"), _s("meal", "哪一餐", ["早餐", "午餐", "下午茶", "晚餐", "宵夜"]))) + \
+ _p("meal", '<label>服務費</label><div class="chips" id="svc"><button type="button" class="on" data-sv="">沒有</button><button type="button" data-sv="in">已含</button><button type="button" data-sv="add">另加</button><span class="svr" id="svr" style="display:none"><input id="svrate" value="10" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="服務費幾趴"> %</span></div>' + _row(_t("shop", "店名", "例如 阿婆海產"), _s("meal", "哪一餐", ["早餐", "午餐", "下午茶", "晚餐", "宵夜"]))) + \
  _p("stay", _row(_t("hotel", "住哪裡", "例如 海景民宿"), _s("bf", "早餐", ["有早餐", "沒有早餐"])) + _row(_t("nights", "住幾晚", "例如 2", 3, True), _t("rooms", "幾間房", "例如 2", 3, True), _t("fee", "清潔費等加收（元）", "會加進總金額", 8, True))) + \
  _p("gas", _row(_t("liter", "加了幾公升", "例如 35.5", 7, True), _t("station", "加油站", "例如 中油 恆春站")) + GAS) + \
  _p("toll", _row(_t("road", "路段", "例如 台北到高雄"), _s("dir", "去程還是回程", ["去程", "回程", "來回"]))) + \
@@ -33,7 +33,7 @@ QUICK = [("油錢", "⛽"), ("過路費", "🛣️"), ("停車費", "🅿️"), 
 a = SP["body"].index('<div class="chips" id="quick">'); b = SP["body"].index("</div>", a) + 6
 SP["body"] = SP["body"][:a] + '<div class="chips" id="quick">' + "".join(f'<button type="button" data-q="{q}">{i} {q}</button>' for q, i in QUICK) + "</div>" + SP["body"][b:]
 rep("body", '<label>分給誰</label>\n<div class="chips" id="sharers"></div>', PANELS + '\n<label id="sharelab">分給誰</label>\n<div class="chips" id="sharers"></div>')
-rep("body", "%%PARTS%%", '<div class="parts"><div id="parts"></div><div class="pacts"><button type="button" class="ghost" id="addpart">＋ 有人要分開算</button><button type="button" class="ghost" id="solo">各點各的</button></div></div>\n<div class="calc" id="calc" aria-live="polite"></div>')
+rep("body", "%%PARTS%%", '<div class="parts" id="partbox" style="display:none"><div id="parts"></div><div class="pacts"><button type="button" class="ghost" id="addpart">＋ 有人要分開算</button><button type="button" class="ghost" id="solo">各點各的</button></div></div>\n<div class="calc" id="calc" aria-live="polite"></div>')
 
 CSS += """
 /* ---- v21 旅遊分帳：情境欄位與分開算 ---- */
@@ -42,6 +42,7 @@ CSS += """
 .kbox .row{grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr))}
 .kbox .chips{margin-bottom:12px}.kbox details{background:#fff}
 #quick button.on{border-color:var(--th);background:var(--th-soft);color:var(--th);font-weight:700}
+.svr{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--th)}.svr input{width:64px;padding:7px 8px;font-size:16px;text-align:center;min-height:40px}
 .part{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
 .part .pl{display:grid;grid-template-columns:minmax(0,1fr) 112px 44px;gap:8px;align-items:center}
 .part.solo{padding:8px 12px}.part.solo .pl{grid-template-columns:minmax(2.5em,auto) minmax(0,1fr) 88px 32px}
@@ -63,7 +64,7 @@ const dCache=new Map();
 // 讀出補充資料；共編的朋友也能寫入，所以每一格都重新檢查型別
 function dOf(x){if(typeof x.d!=='string'||!x.d)return null;if(dCache.has(x.d))return dCache.get(x.d);let o=null;
  try{const r=JSON.parse(x.d);if(r&&typeof r==='object'){const f={};if(r.f&&typeof r.f==='object')for(const k in r.f)f[k]=String(r.f[k]).slice(0,60);
-  o={k:Object.prototype.hasOwnProperty.call(KN,r.k)?r.k:'',f,sv:r.sv==='in'||r.sv==='add'?r.sv:'',e:+r.e>0?+r.e:0,b:+r.b>0?+r.b:0,
+  o={k:Object.prototype.hasOwnProperty.call(KN,r.k)?r.k:'',f,sv:r.sv==='in'||r.sv==='add'?r.sv:'',r:+r.r>0&&+r.r<=100?+r.r:10,e:+r.e>0?+r.e:0,b:+r.b>0?+r.b:0,
    s:(Array.isArray(r.s)?r.s:[]).slice(0,40).filter(p=>p&&+p.a>0&&Array.isArray(p.to)).map(p=>({n:String(p.n||'').slice(0,20),a:+p.a,to:p.to.map(String),o:p.o?1:0}))}}}catch(_){}
  if(dCache.size>800)dCache.clear();dCache.set(x.d,o);return o}
 const touches=(x,id)=>{const d=dOf(x);return x.by===id||x.to.includes(id)||!!d&&d.s.some(p=>p.to.includes(id))};
@@ -80,7 +81,7 @@ rep("script", "paid[ix.get(x.by)]+=x.amt;to.forEach(id=>owe[ix.get(id)]+=x.amt/t
 rep("script", "function draw(){const S=T();", r"""const isAll=(S,to)=>to.slice().sort().join()===S.members.map(m=>m.id).sort().join();
 const names=(S,to)=>isAll(S,to)?'全部人':to.map(j=>mName(S,j)).join('、');
 function infoOf(x){const d=dOf(x);if(!d)return '';const f=d.f,o=[],A=(v,t)=>{if(v)o.push(t||v)};
- A(f.meal);A(f.shop);if(d.sv)o.push((d.sv==='in'?'已含':'另加')+'服務費 '+fmt(x.amt-d.b)+' 元');
+ A(f.meal);A(f.shop);if(d.sv)o.push((d.sv==='in'?'已含 ':'另加 ')+d.r+'% 服務費 '+fmt(x.amt-d.b)+' 元');
  A(f.hotel);A(f.nights,f.nights+' 晚');A(f.rooms,f.rooms+' 間房');A(f.bf);A(+f.fee>0,'含加收 '+fmt(+f.fee)+' 元');
  if(+f.nights>0&&!d.s.length&&x.to.length)o.push('每人每晚 '+fmt(x.amt/+f.nights/x.to.length)+' 元');
  A(f.liter,f.liter+' 公升');A(f.station);A(f.dir);A(f.road);A(f.place);A(f.dur,'停 '+f.dur);A(f.spot);if(+f.qty>0&&+f.unit>0&&Math.round(f.qty*f.unit)===Math.round(d.e))o.push(f.qty+' 張 × '+fmt(+f.unit)+' 元');A(f.note);return o.join('・')}
@@ -102,32 +103,42 @@ rep("script", "const r=$('renm');if(r&&document.activeElement!==r)", "const ms=S
 rep("script", "// ---------- 畫面\n", r"""// ---------- 表單：情境欄位與分開算
 let kind='',sv='',parts=[],partSig=null;
 const nv=v=>{const n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(n)?0:n};
-function setKind(k){kind=k;$('kbox').style.display=k?'':'none';$('ktitle').textContent=k?KI[k]+' '+KN[k]:'';document.querySelectorAll('.kp').forEach(e=>{e.style.display=e.dataset.kp===k?'':'none'});
+function showParts(){const m=kind==='meal',q=kind==='stay'||kind==='ticket';$('partbox').style.display=m||q||parts.length?'':'none';const a=$('addpart');a.className=m||parts.length?'ghost':'plain';a.textContent=m||parts.length?'＋ 有人要分開算':'有人付的金額不一樣？';
+ $('solo').style.display=m&&!parts.some(p=>p.o)&&T().members.length>1?'':'none'}
+function setKind(k){kind=k;if(k!=='meal'&&parts.length){const n=parts.filter(p=>nv(p.a)>0||p.n.trim());if(n.length!==parts.length){parts=n;drawParts()}}showParts();$('kbox').style.display=k?'':'none';$('ktitle').textContent=k?KI[k]+' '+KN[k]:'';document.querySelectorAll('.kp').forEach(e=>{e.style.display=e.dataset.kp===k?'':'none'});
  document.querySelectorAll('#quick button').forEach(b=>b.classList.toggle('on',NK[b.dataset.q]===k));calcForm()}
-function setSv(v){sv=v;document.querySelectorAll('#svc button').forEach(b=>b.classList.toggle('on',b.dataset.sv===v));calcForm()}
+function setSv(v){sv=v;document.querySelectorAll('#svc button').forEach(b=>b.classList.toggle('on',b.dataset.sv===v));$('svr').style.display=v?'':'none';calcForm()}
 // 表單目前的數字：e 填的金額、b 服務費前的金額、amt 最後總金額
-function formNow(){const e=Math.round(nv($('am').value)),fee=kind==='stay'?Math.max(0,Math.round(nv($('d_fee').value))):0,v=kind==='meal'?sv:'',sub=e+fee;
- return {e,fee,sv:v,b:v==='in'?Math.round(sub/1.1*100)/100:sub,amt:v==='add'?Math.round(sub*1.1):sub}}
+function formNow(){const e=Math.round(nv($('am').value)),fee=kind==='stay'?Math.max(0,Math.round(nv($('d_fee').value))):0,rt=Math.min(100,Math.max(0,nv($('svrate').value))),v=kind==='meal'&&rt>0?sv:'',sub=e+fee;
+ return {e,fee,sv:v,rt,b:v==='in'?Math.round(sub*1e4/(100+rt))/100:sub,amt:v==='add'?Math.round(sub*(100+rt)/100):sub}}
 const realParts=()=>parts.filter(p=>nv(p.a)>0).map(p=>({n:p.n.trim().slice(0,20),a:Math.round(nv(p.a)*100)/100,to:[...p.to],o:p.o?1:0}));
 function packD(){const F=formNow(),f={};if(kind)[...KF[kind],'note'].forEach(k=>{const v=$('d_'+k).value.trim();if(v)f[k]=v});const s=realParts();
- if(!Object.keys(f).length&&!s.length&&!F.sv)return '';return JSON.stringify({k:kind,f,sv:F.sv,e:F.e,b:F.b,s})}
+ if(!Object.keys(f).length&&!s.length&&!F.sv)return '';return JSON.stringify(Object.assign({k:kind,f,sv:F.sv,e:F.e,b:F.b,s},F.sv?{r:F.rt}:{}))}
 function drawParts(){const S=T(),ids=new Set(S.members.map(m=>m.id));parts.forEach(p=>{p.to=new Set([...p.to].filter(i=>ids.has(i)))});parts=parts.filter(p=>!p.o||p.to.size);
  $('parts').innerHTML=parts.map((p,i)=>p.o?`<div class="part solo"><div class="pl"><b>${esc(mName(S,[...p.to][0]))}</b><input data-pn="${i}" value="${esc(p.n)}" maxlength="20" placeholder="餐點" aria-label="點了什麼（可不填）"><input data-pa="${i}" value="${esc(p.a)}" inputmode="decimal" maxlength="9" placeholder="多少元" aria-label="多少元"><button type="button" class="px" data-px="${i}" aria-label="移除這一項">×</button></div></div>`
   :`<div class="part"><div class="pl"><input data-pn="${i}" value="${esc(p.n)}" maxlength="20" placeholder="例如 酒、甜點" aria-label="分開算的項目名稱"><input data-pa="${i}" value="${esc(p.a)}" inputmode="decimal" maxlength="9" placeholder="多少元" aria-label="多少元"><button type="button" class="px" data-px="${i}" aria-label="移除這一項">×</button></div><small>這一項算誰的？（可以選很多人）</small><div class="chips">${S.members.map(m=>`<button type="button" class="${p.to.has(m.id)?'on':''}" data-pt="${i}" data-m="${m.id}">${esc(m.name)}</button>`).join('')}</div></div>`).join('');
- $('solo').style.display=parts.some(p=>p.o)||S.members.length<2?'none':'';calcForm()}
+ showParts();calcForm()}
 function calcForm(){const S=T(),c=$('calc'),F=formNow(),s=realParts(),sp=s.reduce((a,p)=>a+p.a,0);$('sharelab').lastChild.textContent=parts.length?'剩下的由誰平分':'分給誰';c.className='calc';
  if(!(F.amt>0)||!(s.length||F.sv||F.fee)){c.innerHTML='';return}
  if(sp>F.b+.5){c.className='calc bad';c.textContent=`分開算的加起來是 ${fmt(sp)} 元，比帳單的 ${fmt(F.b)} 元還多，請檢查一下。`;return}
  const o=shareOf({amt:F.amt,to:[...sel],d:JSON.stringify({b:F.b,s})},S.members.map(m=>m.id))||{};
  c.innerHTML=`這筆總共 <b>${fmt(F.amt)} 元</b>${F.sv?`（含服務費 ${fmt(F.amt-F.b)} 元）`:''}${F.fee?`（含加收 ${fmt(F.fee)} 元）`:''}${s.length?`<br>分開算 ${fmt(sp)} 元，剩下 ${fmt(Math.max(0,F.b-sp))} 元平分${F.sv?'，服務費照比例加':''}`:''}<div class="who">${S.members.filter(m=>o[m.id]>0).map(m=>`<span>${esc(m.name)} <b>${fmt(o[m.id])}</b></span>`).join('')}</div>`}
-function clearExtra(){document.querySelectorAll('[data-d]').forEach(e=>{e.value=''});$('gasmsg').textContent='';parts=[];setKind('');setSv('');drawParts()}
-function loadExtra(x){clearExtra();const d=dOf(x);if(!d){setKind(NK[x.item]||'');return}setKind(d.k);setSv(d.sv);[...(KF[d.k]||[]),'note'].forEach(k=>{if(d.f[k])$('d_'+k).value=d.f[k]});
+function clearExtra(){document.querySelectorAll('[data-d]').forEach(e=>{e.value=''});$('svrate').value='10';$('gasmsg').textContent='';parts=[];setKind('');setSv('');drawParts()}
+function loadExtra(x){clearExtra();const d=dOf(x);if(!d){setKind(NK[x.item]||'');return}setKind(d.k);$('svrate').value=d.r;setSv(d.sv);[...(KF[d.k]||[]),'note'].forEach(k=>{if(d.f[k])$('d_'+k).value=d.f[k]});
  parts=d.s.map(p=>({n:p.n,a:String(p.a),to:new Set(p.to),o:p.o}));if(d.e)$('am').value=d.e;drawParts()}
 
 // ---------- 畫面
 """)
 rep("script", "function resetForm(){editId=null;", "function resetForm(){clearExtra();editId=null;")
-rep("script", "$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;$('it').value=q;$('am').focus()};", r"""$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const it=$('it'),v=it.value.trim(),k=NK[q];if(kind===k){setKind('');if(v===q)it.value='';return}if(!v||NK[v])it.value=q;setKind(k);$('am').focus({preventScroll:true})};
+rep("script", "$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;$('it').value=q;$('am').focus()};", r"""$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const it=$('it'),v=it.value.trim(),k=NK[q];if(kind===k){setKind('');if(v===q)it.value='';return}if(!v||NK[v])it.value=q;setKind(k);$('am').focus()};
+// 手機鍵盤彈出時，把正在填的欄位捲到看得到的地方（標題列下方），下一格也盡量露出來
+(function(){const app=$('splitapp'),V=window.visualViewport;let cur=null,tm=0;if(!matchMedia('(pointer:coarse)').matches&&!/kbtest/.test(location.search))return;
+ const typing=e=>e&&e.matches&&e.matches('input:not([readonly])')&&app.contains(e);
+ function see(){if(!cur||document.activeElement!==cur)return;const h=V?V.height:innerHeight,o=V?V.offsetTop:0,hd=document.querySelector('header.top'),hb=hd?Math.max(0,hd.getBoundingClientRect().bottom-o):0,b=cur.getBoundingClientRect(),t=b.top-o;
+  if(t>=hb+34&&b.bottom-o<=h*.6)return;window.scrollBy({top:t-hb-44,behavior:'smooth'})}
+ const later=d=>{clearTimeout(tm);tm=setTimeout(see,d)};
+ app.addEventListener('focusin',e=>{cur=typing(e.target)?e.target:null;if(cur)later(350)});app.addEventListener('focusout',()=>{cur=null;clearTimeout(tm)});
+ if(V)V.addEventListener('resize',()=>{if(cur)later(80)})})();
 $('svc').onclick=e=>{const v=e.target.dataset.sv;if(v!==undefined)setSv(v)};
 $('kbox').addEventListener('input',e=>{const k=e.target.dataset.d;if(k==='qty'||k==='unit'){const v=Math.round(nv($('d_qty').value)*nv($('d_unit').value));if(v>0)$('am').value=v}calcForm()});
 $('am').addEventListener('input',calcForm);
@@ -149,8 +160,8 @@ rep("script", "已填好，按「記下這筆」`};", "已填好，按「記下�
 
 # ---------- 說明文字
 a = SP["article"].index("<h3>有人只吃一部分怎麼辦？</h3>"); b = SP["article"].index("<h3>油錢怎麼記？</h3>")
-SP["article"] = SP["article"][:a] + """<h3>有人喝酒、有人不喝，怎麼分？</h3><p>先填整張帳單的總金額，再按「＋ 有人要分開算」，填酒錢多少、選有喝的人。剩下的錢會自動由大家平分。例如 4 個人吃了 3,000 元，其中 800 元的酒只有 2 個人喝，喝酒的人每人付 950 元，沒喝的每人付 550 元。</p>
-<h3>餐點是各點各的怎麼辦？</h3><p>按「各點各的」，每個人會有自己的一格，填他點了多少錢就好。一起吃的小菜不用填，會自動由大家平分。</p>
-<h3>有 10% 服務費怎麼算？</h3><p>按「🍜 餐費」，總金額裡已經有服務費就選「已含 10%」，還沒加就選「另加 10%」。有分開算的項目時，填菜單上的價錢就好，服務費會照每個人吃的比例加上去。</p>
+SP["article"] = SP["article"][:a] + """<h3>有人喝酒、有人不喝，怎麼分？</h3><p>先填整張帳單的總金額，按「🍜 餐費」，再按「＋ 有人要分開算」，填酒錢多少、選有喝的人。剩下的錢會自動由大家平分。例如 4 個人吃了 3,000 元，其中 800 元的酒只有 2 個人喝，喝酒的人每人付 950 元，沒喝的每人付 550 元。</p>
+<h3>餐點是各點各的怎麼辦？</h3><p>按「🍜 餐費」，再按「各點各的」，每個人會有自己的一格，填他點了多少錢就好。一起吃的小菜不用填，會自動由大家平分。</p>
+<h3>餐廳有收服務費怎麼算？</h3><p>按「🍜 餐費」，總金額裡已經有服務費就選「已含」，還沒加就選「另加」。預設是 10%，店家收的不一樣可以直接改數字。有分開算的項目時，填菜單上的價錢就好，服務費會照每個人吃的比例加上去。</p>
 """ + SP["article"][b:]
 rep("article", "沒有收據的話，展開「用里程估算油錢」。", "沒有收據的話，按「⛽ 油錢」後展開「用里程估算油錢」。")

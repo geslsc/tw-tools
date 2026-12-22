@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/split.html">
 <meta property="og:title" content="旅遊分帳｜揪團出遊一起記帳、即時同步，自動算出誰該轉給誰（免下載 App）"><meta property="og:description" content="出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=e2852789"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "旅遊分帳", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"}</script>
+<link rel="stylesheet" href="style.css?v=2ff0c8f2"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "旅遊分帳", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"}</script>
 </head><body class="th-split">
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
 <main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 旅遊分帳</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.8 0 5 2.2 5 5"/></svg></div><div><h1>旅遊分帳</h1><div class="ptags"><span>👥 多人一起記帳</span><span>⛽ 油錢分攤</span><span>🔗 一個連結分享</span></div></div></div><p class="lead">出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。</p>
@@ -30,7 +30,7 @@
  <div><label for="am">金額（元）</label><input id="am" inputmode="decimal" placeholder="例如 2400"></div>
  <div><label for="pb">誰先付的</label><select id="pb"></select></div>
 </div>
-<div class="kbox" id="kbox" style="display:none"><div class="kh"><b id="ktitle"></b><span class="sub">補充資料，都可以不填</span></div><div class="kp" data-kp="meal" style="display:none"><label>服務費</label><div class="chips" id="svc"><button type="button" class="on" data-sv="">沒有</button><button type="button" data-sv="in">已含 10%</button><button type="button" data-sv="add">另加 10%</button></div><div class="row"><div><label for="d_shop">店名</label><input id="d_shop" data-d="shop" placeholder="例如 阿婆海產" maxlength="30" autocomplete="off"></div><div><label for="d_meal">哪一餐</label><select id="d_meal" data-d="meal"><option value="">不填</option><option>早餐</option><option>午餐</option><option>下午茶</option><option>晚餐</option><option>宵夜</option></select></div></div></div><div class="kp" data-kp="stay" style="display:none"><div class="row"><div><label for="d_hotel">住哪裡</label><input id="d_hotel" data-d="hotel" placeholder="例如 海景民宿" maxlength="30" autocomplete="off"></div><div><label for="d_bf">早餐</label><select id="d_bf" data-d="bf"><option value="">不填</option><option>有早餐</option><option>沒有早餐</option></select></div></div><div class="row"><div><label for="d_nights">住幾晚</label><input id="d_nights" data-d="nights" placeholder="例如 2" maxlength="3" autocomplete="off" inputmode="decimal"></div><div><label for="d_rooms">幾間房</label><input id="d_rooms" data-d="rooms" placeholder="例如 2" maxlength="3" autocomplete="off" inputmode="decimal"></div><div><label for="d_fee">清潔費等加收（元）</label><input id="d_fee" data-d="fee" placeholder="會加進總金額" maxlength="8" autocomplete="off" inputmode="decimal"></div></div></div><div class="kp" data-kp="gas" style="display:none"><div class="row"><div><label for="d_liter">加了幾公升</label><input id="d_liter" data-d="liter" placeholder="例如 35.5" maxlength="7" autocomplete="off" inputmode="decimal"></div><div><label for="d_station">加油站</label><input id="d_station" data-d="station" placeholder="例如 中油 恆春站" maxlength="30" autocomplete="off"></div></div><details id="gasbox"><summary>沒有收據？用里程估算油錢</summary>
+<div class="kbox" id="kbox" style="display:none"><div class="kh"><b id="ktitle"></b><span class="sub">補充資料，都可以不填</span></div><div class="kp" data-kp="meal" style="display:none"><label>服務費</label><div class="chips" id="svc"><button type="button" class="on" data-sv="">沒有</button><button type="button" data-sv="in">已含</button><button type="button" data-sv="add">另加</button><span class="svr" id="svr" style="display:none"><input id="svrate" value="10" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="服務費幾趴"> %</span></div><div class="row"><div><label for="d_shop">店名</label><input id="d_shop" data-d="shop" placeholder="例如 阿婆海產" maxlength="30" autocomplete="off"></div><div><label for="d_meal">哪一餐</label><select id="d_meal" data-d="meal"><option value="">不填</option><option>早餐</option><option>午餐</option><option>下午茶</option><option>晚餐</option><option>宵夜</option></select></div></div></div><div class="kp" data-kp="stay" style="display:none"><div class="row"><div><label for="d_hotel">住哪裡</label><input id="d_hotel" data-d="hotel" placeholder="例如 海景民宿" maxlength="30" autocomplete="off"></div><div><label for="d_bf">早餐</label><select id="d_bf" data-d="bf"><option value="">不填</option><option>有早餐</option><option>沒有早餐</option></select></div></div><div class="row"><div><label for="d_nights">住幾晚</label><input id="d_nights" data-d="nights" placeholder="例如 2" maxlength="3" autocomplete="off" inputmode="decimal"></div><div><label for="d_rooms">幾間房</label><input id="d_rooms" data-d="rooms" placeholder="例如 2" maxlength="3" autocomplete="off" inputmode="decimal"></div><div><label for="d_fee">清潔費等加收（元）</label><input id="d_fee" data-d="fee" placeholder="會加進總金額" maxlength="8" autocomplete="off" inputmode="decimal"></div></div></div><div class="kp" data-kp="gas" style="display:none"><div class="row"><div><label for="d_liter">加了幾公升</label><input id="d_liter" data-d="liter" placeholder="例如 35.5" maxlength="7" autocomplete="off" inputmode="decimal"></div><div><label for="d_station">加油站</label><input id="d_station" data-d="station" placeholder="例如 中油 恆春站" maxlength="30" autocomplete="off"></div></div><details id="gasbox"><summary>沒有收據？用里程估算油錢</summary>
  
  <div class="row" style="margin-top:10px">
   <div><label for="gkm">總里程（公里）</label><input id="gkm" inputmode="decimal" placeholder="例如 300"></div>
@@ -41,7 +41,7 @@
 </details></div><div class="kp" data-kp="toll" style="display:none"><div class="row"><div><label for="d_road">路段</label><input id="d_road" data-d="road" placeholder="例如 台北到高雄" maxlength="30" autocomplete="off"></div><div><label for="d_dir">去程還是回程</label><select id="d_dir" data-d="dir"><option value="">不填</option><option>去程</option><option>回程</option><option>來回</option></select></div></div></div><div class="kp" data-kp="park" style="display:none"><div class="row"><div><label for="d_place">停在哪裡</label><input id="d_place" data-d="place" placeholder="例如 墾丁大街" maxlength="30" autocomplete="off"></div><div><label for="d_dur">停多久</label><input id="d_dur" data-d="dur" placeholder="例如 3 小時" maxlength="20" autocomplete="off"></div></div></div><div class="kp" data-kp="ticket" style="display:none"><div class="row"><div><label for="d_qty">幾張</label><input id="d_qty" data-d="qty" placeholder="例如 4" maxlength="4" autocomplete="off" inputmode="decimal"></div><div><label for="d_unit">一張多少（元）</label><input id="d_unit" data-d="unit" placeholder="自動算出總金額" maxlength="8" autocomplete="off" inputmode="decimal"></div><div><label for="d_spot">景點</label><input id="d_spot" data-d="spot" placeholder="例如 海生館" maxlength="30" autocomplete="off"></div></div></div><div><label for="d_note">備註</label><input id="d_note" data-d="note" placeholder="想記什麼都可以" maxlength="60" autocomplete="off"></div></div>
 <label id="sharelab">分給誰</label>
 <div class="chips" id="sharers"></div>
-<div class="parts"><div id="parts"></div><div class="pacts"><button type="button" class="ghost" id="addpart">＋ 有人要分開算</button><button type="button" class="ghost" id="solo">各點各的</button></div></div>
+<div class="parts" id="partbox" style="display:none"><div id="parts"></div><div class="pacts"><button type="button" class="ghost" id="addpart">＋ 有人要分開算</button><button type="button" class="ghost" id="solo">各點各的</button></div></div>
 <div class="calc" id="calc" aria-live="polite"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" id="adde">記下這筆</button><button type="button" class="plain" id="cancele" style="display:none">取消修改</button></div>
 <p class="msg" id="emsg"></p>
@@ -70,7 +70,7 @@ const d=new URLSearchParams(new FormData(f));d.set('tool',f.dataset.tool);d.set(
 b.disabled=true;m.textContent='送出中…';
 fetch("https://script.google.com/macros/s/AKfycbxWDhtJjSw8HrhBXkIt3DxgMmFR1l8LR4fjArob0aS9q32f5C3tQGQD_esJEfRW4Z4WEw/exec",{method:'POST',mode:'no-cors',body:d}).then(()=>{localStorage.setItem('twtools:fbt',Date.now());m.textContent='✅ 收到了，謝謝你！我們會認真看每一則回饋。';f.querySelector('textarea').value='';}).catch(()=>{m.textContent='送出失敗，請檢查網路後再試一次，或寄信到 twtool101@gmail.com';}).finally(()=>{b.disabled=false});return false}
 </script>
-<div class="ad-slot" aria-hidden="true">廣告</div>
+
 <article>
 <h2>轉完帳記得按「✓ 已轉帳」</h2><p>結算出來的每一筆轉帳，轉完之後按「✓ 已轉帳」就會記下來，還沒轉的會留在「還沒結清」。只先轉一部分也可以按「只轉一部分」填金額。多人共編時，朋友那邊也會同步看到誰已經轉了；按錯了按「取消」就能改回來。</p>
 <h2>怎麼用最快？</h2>
@@ -83,14 +83,14 @@ fetch("https://script.google.com/macros/s/AKfycbxWDhtJjSw8HrhBXkIt3DxgMmFR1l8LR4
 <h2>為什麼轉帳次數會變少？</h2>
 <p>假設 A 欠 B 500、B 又欠 C 500，其實只要 A 直接轉 500 給 C 就結清了。本工具會自動把這種來回抵銷掉，大家少轉幾次帳。</p>
 <h2>常見問題</h2>
-<h3>有人喝酒、有人不喝，怎麼分？</h3><p>先填整張帳單的總金額，再按「＋ 有人要分開算」，填酒錢多少、選有喝的人。剩下的錢會自動由大家平分。例如 4 個人吃了 3,000 元，其中 800 元的酒只有 2 個人喝，喝酒的人每人付 950 元，沒喝的每人付 550 元。</p>
-<h3>餐點是各點各的怎麼辦？</h3><p>按「各點各的」，每個人會有自己的一格，填他點了多少錢就好。一起吃的小菜不用填，會自動由大家平分。</p>
-<h3>有 10% 服務費怎麼算？</h3><p>按「🍜 餐費」，總金額裡已經有服務費就選「已含 10%」，還沒加就選「另加 10%」。有分開算的項目時，填菜單上的價錢就好，服務費會照每個人吃的比例加上去。</p>
+<h3>有人喝酒、有人不喝，怎麼分？</h3><p>先填整張帳單的總金額，按「🍜 餐費」，再按「＋ 有人要分開算」，填酒錢多少、選有喝的人。剩下的錢會自動由大家平分。例如 4 個人吃了 3,000 元，其中 800 元的酒只有 2 個人喝，喝酒的人每人付 950 元，沒喝的每人付 550 元。</p>
+<h3>餐點是各點各的怎麼辦？</h3><p>按「🍜 餐費」，再按「各點各的」，每個人會有自己的一格，填他點了多少錢就好。一起吃的小菜不用填，會自動由大家平分。</p>
+<h3>餐廳有收服務費怎麼算？</h3><p>按「🍜 餐費」，總金額裡已經有服務費就選「已含」，還沒加就選「另加」。預設是 10%，店家收的不一樣可以直接改數字。有分開算的項目時，填菜單上的價錢就好，服務費會照每個人吃的比例加上去。</p>
 <h3>油錢怎麼記？</h3><p>有加油收據最簡單：按「⛽ 油錢」，填這趟加油的總金額，記成一筆分給大家。沒有收據的話，按「⛽ 油錢」後展開「用里程估算油錢」。想讓駕駛免付，就把駕駛從「分給誰」取消。</p>
 <h3>為什麼有人不能移除？</h3><p>有記帳紀錄的人不能直接移除，避免帳算錯。先把跟他有關的花費修改或刪除，就能移除了；只是名字打錯的話，點名字改名就好。</p>
 <h3>資料會不見嗎？</h3><p>還沒開共編的帳本存在你這支手機的瀏覽器裡，換手機或清除瀏覽器資料就會不見。開啟多人共編的帳本會存在雲端，換手機也能用共編連結找回來，建議把連結傳給自己備份。</p>
 </article>
-<div class="ad-slot" aria-hidden="true">廣告</div>
+
 <h2>其他好用工具</h2><ul class="related"><li><a href="leave-2027.html" style="--rt:#e8590c;--rt-soft:#fff0e6"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 15l2 2 4-4"/></svg></span>2027 請假攻略</a></li><li><a href="overtime.html" style="--rt:#1c64d6;--rt-soft:#e7f0fd"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></span>加班費試算</a></li><li><a href="severance.html" style="--rt:#7048e8;--rt-soft:#efeafd"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span>被資遣了怎麼辦</a></li><li><a href="annual-leave.html" style="--rt:#0c8599;--rt-soft:#e3f6f8"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M5 12a7 7 0 0 1 14 0z"/><path d="M12 12v8"/><path d="M4 21h16"/></svg></span>特休天數試算</a></li><li><a href="mortgage.html" style="--rt:#0f7a5a;--rt-soft:#e3f2ea"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>房貸試算</a></li><li><a href="gas.html" style="--rt:#1971c2;--rt-soft:#e6f1fb"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3 20h12"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h4"/></svg></span>油錢分攤計算</a></li><li><a href="unit-price.html" style="--rt:#e67700;--rt-soft:#fff3df"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>比價計算器</a></li><li><a href="electricity.html" style="--rt:#c99400;--rt-soft:#fff8db"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>電費試算</a></li><li><a href="installment.html" style="--rt:#5f3dc4;--rt-soft:#eeebfb"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></span>分期付款真實利率</a></li><li><a href="savings.html" style="--rt:#2b8a3e;--rt-soft:#e6f5e9"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9c0-3-3-5-7-5S5 6 5 9c0 1.5.6 2.7 1.6 3.7L6 17h3l1-2h4l1 2h3l-.6-4.3C18.4 11.7 19 10.5 19 9z"/><path d="M12 4V2"/><circle cx="15" cy="8.5" r=".5"/></svg></span>存錢目標計算</a></li><li><a href="red-envelope.html" style="--rt:#c92a2a;--rt-soft:#fdecec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8l7 4 7-4"/><circle cx="12" cy="12" r="1.5"/></svg></span>紅包要包多少</a></li></ul></div></main>
 <footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© 2026 台灣生活小工具・計算結果僅供參考</div></footer>
 <script>
@@ -199,26 +199,28 @@ function joinLink(){const m=location.hash.match(/^#c=([A-Za-z0-9]{16,40})$/);if(
 // ---------- 表單：情境欄位與分開算
 let kind='',sv='',parts=[],partSig=null;
 const nv=v=>{const n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(n)?0:n};
-function setKind(k){kind=k;$('kbox').style.display=k?'':'none';$('ktitle').textContent=k?KI[k]+' '+KN[k]:'';document.querySelectorAll('.kp').forEach(e=>{e.style.display=e.dataset.kp===k?'':'none'});
+function showParts(){const m=kind==='meal',q=kind==='stay'||kind==='ticket';$('partbox').style.display=m||q||parts.length?'':'none';const a=$('addpart');a.className=m||parts.length?'ghost':'plain';a.textContent=m||parts.length?'＋ 有人要分開算':'有人付的金額不一樣？';
+ $('solo').style.display=m&&!parts.some(p=>p.o)&&T().members.length>1?'':'none'}
+function setKind(k){kind=k;if(k!=='meal'&&parts.length){const n=parts.filter(p=>nv(p.a)>0||p.n.trim());if(n.length!==parts.length){parts=n;drawParts()}}showParts();$('kbox').style.display=k?'':'none';$('ktitle').textContent=k?KI[k]+' '+KN[k]:'';document.querySelectorAll('.kp').forEach(e=>{e.style.display=e.dataset.kp===k?'':'none'});
  document.querySelectorAll('#quick button').forEach(b=>b.classList.toggle('on',NK[b.dataset.q]===k));calcForm()}
-function setSv(v){sv=v;document.querySelectorAll('#svc button').forEach(b=>b.classList.toggle('on',b.dataset.sv===v));calcForm()}
+function setSv(v){sv=v;document.querySelectorAll('#svc button').forEach(b=>b.classList.toggle('on',b.dataset.sv===v));$('svr').style.display=v?'':'none';calcForm()}
 // 表單目前的數字：e 填的金額、b 服務費前的金額、amt 最後總金額
-function formNow(){const e=Math.round(nv($('am').value)),fee=kind==='stay'?Math.max(0,Math.round(nv($('d_fee').value))):0,v=kind==='meal'?sv:'',sub=e+fee;
- return {e,fee,sv:v,b:v==='in'?Math.round(sub/1.1*100)/100:sub,amt:v==='add'?Math.round(sub*1.1):sub}}
+function formNow(){const e=Math.round(nv($('am').value)),fee=kind==='stay'?Math.max(0,Math.round(nv($('d_fee').value))):0,rt=Math.min(100,Math.max(0,nv($('svrate').value))),v=kind==='meal'&&rt>0?sv:'',sub=e+fee;
+ return {e,fee,sv:v,rt,b:v==='in'?Math.round(sub*1e4/(100+rt))/100:sub,amt:v==='add'?Math.round(sub*(100+rt)/100):sub}}
 const realParts=()=>parts.filter(p=>nv(p.a)>0).map(p=>({n:p.n.trim().slice(0,20),a:Math.round(nv(p.a)*100)/100,to:[...p.to],o:p.o?1:0}));
 function packD(){const F=formNow(),f={};if(kind)[...KF[kind],'note'].forEach(k=>{const v=$('d_'+k).value.trim();if(v)f[k]=v});const s=realParts();
- if(!Object.keys(f).length&&!s.length&&!F.sv)return '';return JSON.stringify({k:kind,f,sv:F.sv,e:F.e,b:F.b,s})}
+ if(!Object.keys(f).length&&!s.length&&!F.sv)return '';return JSON.stringify(Object.assign({k:kind,f,sv:F.sv,e:F.e,b:F.b,s},F.sv?{r:F.rt}:{}))}
 function drawParts(){const S=T(),ids=new Set(S.members.map(m=>m.id));parts.forEach(p=>{p.to=new Set([...p.to].filter(i=>ids.has(i)))});parts=parts.filter(p=>!p.o||p.to.size);
  $('parts').innerHTML=parts.map((p,i)=>p.o?`<div class="part solo"><div class="pl"><b>${esc(mName(S,[...p.to][0]))}</b><input data-pn="${i}" value="${esc(p.n)}" maxlength="20" placeholder="餐點" aria-label="點了什麼（可不填）"><input data-pa="${i}" value="${esc(p.a)}" inputmode="decimal" maxlength="9" placeholder="多少元" aria-label="多少元"><button type="button" class="px" data-px="${i}" aria-label="移除這一項">×</button></div></div>`
   :`<div class="part"><div class="pl"><input data-pn="${i}" value="${esc(p.n)}" maxlength="20" placeholder="例如 酒、甜點" aria-label="分開算的項目名稱"><input data-pa="${i}" value="${esc(p.a)}" inputmode="decimal" maxlength="9" placeholder="多少元" aria-label="多少元"><button type="button" class="px" data-px="${i}" aria-label="移除這一項">×</button></div><small>這一項算誰的？（可以選很多人）</small><div class="chips">${S.members.map(m=>`<button type="button" class="${p.to.has(m.id)?'on':''}" data-pt="${i}" data-m="${m.id}">${esc(m.name)}</button>`).join('')}</div></div>`).join('');
- $('solo').style.display=parts.some(p=>p.o)||S.members.length<2?'none':'';calcForm()}
+ showParts();calcForm()}
 function calcForm(){const S=T(),c=$('calc'),F=formNow(),s=realParts(),sp=s.reduce((a,p)=>a+p.a,0);$('sharelab').lastChild.textContent=parts.length?'剩下的由誰平分':'分給誰';c.className='calc';
  if(!(F.amt>0)||!(s.length||F.sv||F.fee)){c.innerHTML='';return}
  if(sp>F.b+.5){c.className='calc bad';c.textContent=`分開算的加起來是 ${fmt(sp)} 元，比帳單的 ${fmt(F.b)} 元還多，請檢查一下。`;return}
  const o=shareOf({amt:F.amt,to:[...sel],d:JSON.stringify({b:F.b,s})},S.members.map(m=>m.id))||{};
  c.innerHTML=`這筆總共 <b>${fmt(F.amt)} 元</b>${F.sv?`（含服務費 ${fmt(F.amt-F.b)} 元）`:''}${F.fee?`（含加收 ${fmt(F.fee)} 元）`:''}${s.length?`<br>分開算 ${fmt(sp)} 元，剩下 ${fmt(Math.max(0,F.b-sp))} 元平分${F.sv?'，服務費照比例加':''}`:''}<div class="who">${S.members.filter(m=>o[m.id]>0).map(m=>`<span>${esc(m.name)} <b>${fmt(o[m.id])}</b></span>`).join('')}</div>`}
-function clearExtra(){document.querySelectorAll('[data-d]').forEach(e=>{e.value=''});$('gasmsg').textContent='';parts=[];setKind('');setSv('');drawParts()}
-function loadExtra(x){clearExtra();const d=dOf(x);if(!d){setKind(NK[x.item]||'');return}setKind(d.k);setSv(d.sv);[...(KF[d.k]||[]),'note'].forEach(k=>{if(d.f[k])$('d_'+k).value=d.f[k]});
+function clearExtra(){document.querySelectorAll('[data-d]').forEach(e=>{e.value=''});$('svrate').value='10';$('gasmsg').textContent='';parts=[];setKind('');setSv('');drawParts()}
+function loadExtra(x){clearExtra();const d=dOf(x);if(!d){setKind(NK[x.item]||'');return}setKind(d.k);$('svrate').value=d.r;setSv(d.sv);[...(KF[d.k]||[]),'note'].forEach(k=>{if(d.f[k])$('d_'+k).value=d.f[k]});
  parts=d.s.map(p=>({n:p.n,a:String(p.a),to:new Set(p.to),o:p.o}));if(d.e)$('am').value=d.e;drawParts()}
 
 // ---------- 畫面
@@ -243,7 +245,7 @@ const dCache=new Map();
 // 讀出補充資料；共編的朋友也能寫入，所以每一格都重新檢查型別
 function dOf(x){if(typeof x.d!=='string'||!x.d)return null;if(dCache.has(x.d))return dCache.get(x.d);let o=null;
  try{const r=JSON.parse(x.d);if(r&&typeof r==='object'){const f={};if(r.f&&typeof r.f==='object')for(const k in r.f)f[k]=String(r.f[k]).slice(0,60);
-  o={k:Object.prototype.hasOwnProperty.call(KN,r.k)?r.k:'',f,sv:r.sv==='in'||r.sv==='add'?r.sv:'',e:+r.e>0?+r.e:0,b:+r.b>0?+r.b:0,
+  o={k:Object.prototype.hasOwnProperty.call(KN,r.k)?r.k:'',f,sv:r.sv==='in'||r.sv==='add'?r.sv:'',r:+r.r>0&&+r.r<=100?+r.r:10,e:+r.e>0?+r.e:0,b:+r.b>0?+r.b:0,
    s:(Array.isArray(r.s)?r.s:[]).slice(0,40).filter(p=>p&&+p.a>0&&Array.isArray(p.to)).map(p=>({n:String(p.n||'').slice(0,20),a:+p.a,to:p.to.map(String),o:p.o?1:0}))}}}catch(_){}
  if(dCache.size>800)dCache.clear();dCache.set(x.d,o);return o}
 const touches=(x,id)=>{const d=dOf(x);return x.by===id||x.to.includes(id)||!!d&&d.s.some(p=>p.to.includes(id))};
@@ -262,7 +264,7 @@ function settle(S){const ids=S.members.map(m=>m.id),ix=new Map(ids.map((id,i)=>[
 const isAll=(S,to)=>to.slice().sort().join()===S.members.map(m=>m.id).sort().join();
 const names=(S,to)=>isAll(S,to)?'全部人':to.map(j=>mName(S,j)).join('、');
 function infoOf(x){const d=dOf(x);if(!d)return '';const f=d.f,o=[],A=(v,t)=>{if(v)o.push(t||v)};
- A(f.meal);A(f.shop);if(d.sv)o.push((d.sv==='in'?'已含':'另加')+'服務費 '+fmt(x.amt-d.b)+' 元');
+ A(f.meal);A(f.shop);if(d.sv)o.push((d.sv==='in'?'已含 ':'另加 ')+d.r+'% 服務費 '+fmt(x.amt-d.b)+' 元');
  A(f.hotel);A(f.nights,f.nights+' 晚');A(f.rooms,f.rooms+' 間房');A(f.bf);A(+f.fee>0,'含加收 '+fmt(+f.fee)+' 元');
  if(+f.nights>0&&!d.s.length&&x.to.length)o.push('每人每晚 '+fmt(x.amt/+f.nights/x.to.length)+' 元');
  A(f.liter,f.liter+' 公升');A(f.station);A(f.dir);A(f.road);A(f.place);A(f.dur,'停 '+f.dur);A(f.spot);if(+f.qty>0&&+f.unit>0&&Math.round(f.qty*f.unit)===Math.round(d.e))o.push(f.qty+' 張 × '+fmt(+f.unit)+' 元');A(f.note);return o.join('・')}
@@ -318,7 +320,15 @@ $('members').addEventListener('click',e=>{const t=e.target,S=T();
   sel.delete(id);opRemove(id);msg('mmsg','')}});
 $('sharers').onclick=e=>{const b=e.target,S=T();if(b.dataset.all){sel=new Set(S.members.map(m=>m.id))}else if(b.dataset.sh!==undefined){const id=b.dataset.sh;sel.has(id)?sel.delete(id):sel.add(id)}else return;drawMembers()};
 function resetForm(){clearExtra();editId=null;$('it').value='';$('am').value='';$('adde').textContent='記下這筆';$('cancele').style.display='none';$('formtitle').textContent='記一筆花費'}
-$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const it=$('it'),v=it.value.trim(),k=NK[q];if(kind===k){setKind('');if(v===q)it.value='';return}if(!v||NK[v])it.value=q;setKind(k);$('am').focus({preventScroll:true})};
+$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const it=$('it'),v=it.value.trim(),k=NK[q];if(kind===k){setKind('');if(v===q)it.value='';return}if(!v||NK[v])it.value=q;setKind(k);$('am').focus()};
+// 手機鍵盤彈出時，把正在填的欄位捲到看得到的地方（標題列下方），下一格也盡量露出來
+(function(){const app=$('splitapp'),V=window.visualViewport;let cur=null,tm=0;if(!matchMedia('(pointer:coarse)').matches&&!/kbtest/.test(location.search))return;
+ const typing=e=>e&&e.matches&&e.matches('input:not([readonly])')&&app.contains(e);
+ function see(){if(!cur||document.activeElement!==cur)return;const h=V?V.height:innerHeight,o=V?V.offsetTop:0,hd=document.querySelector('header.top'),hb=hd?Math.max(0,hd.getBoundingClientRect().bottom-o):0,b=cur.getBoundingClientRect(),t=b.top-o;
+  if(t>=hb+34&&b.bottom-o<=h*.6)return;window.scrollBy({top:t-hb-44,behavior:'smooth'})}
+ const later=d=>{clearTimeout(tm);tm=setTimeout(see,d)};
+ app.addEventListener('focusin',e=>{cur=typing(e.target)?e.target:null;if(cur)later(350)});app.addEventListener('focusout',()=>{cur=null;clearTimeout(tm)});
+ if(V)V.addEventListener('resize',()=>{if(cur)later(80)})})();
 $('svc').onclick=e=>{const v=e.target.dataset.sv;if(v!==undefined)setSv(v)};
 $('kbox').addEventListener('input',e=>{const k=e.target.dataset.d;if(k==='qty'||k==='unit'){const v=Math.round(nv($('d_qty').value)*nv($('d_unit').value));if(v>0)$('am').value=v}calcForm()});
 $('am').addEventListener('input',calcForm);

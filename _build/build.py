@@ -70,7 +70,8 @@ button{min-height:44px}
 @media (max-width:480px){h1{font-size:23px}.result .big{font-size:24px}}
 """
 
-AD = '<div class="ad-slot" aria-hidden="true">廣告</div>'
+ADS_ON = False  # AdSense 通過後改成 True，廣告框就會回來
+AD = '<div class="ad-slot" aria-hidden="true">廣告</div>' if ADS_ON else ''
 
 # ---------------------------------------------------------------- 工具定義
 TOOLS = []

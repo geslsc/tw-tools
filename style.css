@@ -250,6 +250,7 @@ footer a{color:var(--muted);margin-right:12px}
 .kbox .row{grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr))}
 .kbox .chips{margin-bottom:12px}.kbox details{background:#fff}
 #quick button.on{border-color:var(--th);background:var(--th-soft);color:var(--th);font-weight:700}
+.svr{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--th)}.svr input{width:64px;padding:7px 8px;font-size:16px;text-align:center;min-height:40px}
 .part{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
 .part .pl{display:grid;grid-template-columns:minmax(0,1fr) 112px 44px;gap:8px;align-items:center}
 .part.solo{padding:8px 12px}.part.solo .pl{grid-template-columns:minmax(2.5em,auto) minmax(0,1fr) 88px 32px}
