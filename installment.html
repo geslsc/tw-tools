@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分期付款利率計算｜信用卡分期手續費、0 利率分期換算真實年利率</title><meta name="description" content="信用卡分期說「每期只要 X 元」、「0 利率但現金價比較便宜」，實際上等於多少年利率？輸入價格、期數和每期金額，幫你換算成真實年利率，跟信貸、定存比一比。">
+<link rel="canonical" href="https://geslsc.github.io/tw-tools/installment.html">
+<meta property="og:title" content="分期付款利率計算｜信用卡分期手續費、0 利率分期換算真實年利率"><meta property="og:description" content="信用卡分期說「每期只要 X 元」、「0 利率但現金價比較便宜」，實際上等於多少年利率？輸入價格、期數和每期金額，幫你換算成真實年利率，跟信貸、定存比一比。"><meta property="og:type" content="website">
+<!-- ADSENSE_HEAD -->
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "分期付款真實利率", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "信用卡分期說「每期只要 X 元」、「0 利率但現金價比較便宜」，實際上等於多少年利率？輸入價格、期數和每期金額，幫你換算成真實年利率，跟信貸、定存比一比。"}</script>
+</head><body>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
+<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 分期付款真實利率</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div><div><h1>分期付款真實利率</h1></div></div><p class="lead">信用卡分期說「每期只要 X 元」、「0 利率但現金價比較便宜」，實際上等於多少年利率？輸入價格、期數和每期金額，幫你換算成真實年利率，跟信貸、定存比一比。</p>
+<div class="card">
+<div class="row">
+ <div><label for="cash">一次付清的價格（元）</label><input id="cash" inputmode="decimal" placeholder="例如 30000"><small class="hint">有現金價、刷卡一次付清的折扣，就填折扣後的價格</small></div>
+ <div><label for="n">分幾期</label><select id="n"><option>3</option><option selected>6</option><option>12</option><option>18</option><option>24</option><option>30</option><option>36</option></select></div>
+</div>
+<div class="tabs" id="imode"><button type="button" data-m="pay" class="on">我知道每期金額</button><button type="button" data-m="fee">我知道手續費</button></div>
+<div class="row" id="paybox"><div><label for="pay">每期要付（元）</label><input id="pay" inputmode="decimal" placeholder="例如 5200"></div></div>
+<div class="row" id="feebox" style="display:none">
+ <div><label for="price">分期的商品總價（元）</label><input id="price" inputmode="decimal" placeholder="分期時的標價"></div>
+ <div><label for="fee">手續費（元，沒有填 0）</label><input id="fee" inputmode="decimal" value="0"></div>
+</div>
+<div class="result" id="out"><span class="sub">填好就會自動計算。</span></div>
+<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
+<div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Finstallment.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<article>
+<h2>「0 利率」不一定真的 0 利率</h2>
+<p>常見的兩種情況：</p>
+<ul><li><b>收手續費</b>：例如每期多收一點，或一開始收一筆手續費。看起來金額不大，換算成年利率可能比信用貸款還高。</li>
+<li><b>現金價比較便宜</b>：店家說分期 0 利率，但一次付清有折扣。這個折扣就是你分期的成本。例如現金價 28,500 元、分 6 期總價 30,000 元，等於多付 1,500 元，換算年利率大約 18%。</li></ul>
+<h2>怎麼判斷要不要分期？</h2>
+<ol><li>先問清楚「一次付清的價格」是多少。</li><li>用本工具算出真實年利率。</li><li>比你的定存利率低很多，又能讓你保留現金，才值得分期；比信貸還高，就一次付清。</li></ol>
+<p class="sub">計算採用分期每期金額相同、每月付款一次的方式，結果僅供參考。</p>
+</article>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<h2>其他好用工具</h2><ul class="related"><li><a href="leave-2027.html">2027 請假攻略</a></li><li><a href="overtime.html">加班費試算</a></li><li><a href="severance.html">被資遣了怎麼辦</a></li><li><a href="annual-leave.html">特休天數試算</a></li><li><a href="mortgage.html">房貸試算</a></li><li><a href="split.html">旅遊分帳</a></li><li><a href="gas.html">油錢分攤計算</a></li><li><a href="unit-price.html">比價計算器</a></li><li><a href="electricity.html">電費試算</a></li><li><a href="savings.html">存錢目標計算</a></li><li><a href="red-envelope.html">紅包要包多少</a></li></ul></div></main>
+<footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© 2026 台灣生活小工具・計算結果僅供參考</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
+const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const show=(html)=>{$('out').innerHTML=html};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+String(t.getDate()).padStart(2,'0')};
+const parseDate=v=>{if(!v)return null;let s=String(v).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^民國\s*/,'').replace(/[年月.\-－／\s]+/g,'/').replace(/日$/,'').replace(/\/+$/,'');
+ let y,m,d;const p=s.split('/');
+ if(p.length===1){const t=p[0];if(/^\d{8}$/.test(t)){y=+t.slice(0,4);m=+t.slice(4,6);d=+t.slice(6)}else if(/^\d{7}$/.test(t)){y=+t.slice(0,3);m=+t.slice(3,5);d=+t.slice(5)}else if(/^\d{6}$/.test(t)){y=+t.slice(0,2);m=+t.slice(2,4);d=+t.slice(4)}else return null}
+ else if(p.length===3&&p.every(x=>/^\d+$/.test(x))){[y,m,d]=p.map(Number)}else return null;
+ if(y<1000)y+=1911;if(y<1900||y>2100)return null;const r=new Date(y,m-1,d);if(r.getFullYear()!==y||r.getMonth()!==m-1||r.getDate()!==d)return null;return r};
+const DAY=86400000;
+const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
+const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+const ZODIAC={'子':'鼠','丑':'牛','寅':'虎','卯':'兔','辰':'龍','巳':'蛇','午':'馬','未':'羊','申':'猴','酉':'雞','戌':'狗','亥':'豬'};
+function lunar(d){
+  const parts=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).formatToParts(d);
+  const g=t=>(parts.find(p=>p.type===t)||{}).value;
+  const yn=g('yearName')||'';const day=parseInt(g('day'),10);
+  return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
+}
+
+let im='pay';
+document.querySelectorAll('#imode button').forEach(b=>b.onclick=()=>{im=b.dataset.m;document.querySelectorAll('#imode button').forEach(x=>x.classList.toggle('on',x===b));$('paybox').style.display=im==='pay'?'':'none';$('feebox').style.display=im==='fee'?'':'none';calc()});
+['cash','pay','price','fee'].forEach(id=>$(id).addEventListener('input',calc));$('n').addEventListener('change',calc);
+function irr(P,A,n){// 解 P = A*(1-(1+r)^-n)/r
+ if(A*n<=P+1e-9)return 0;let lo=0,hi=1;for(let i=0;i<100;i++){const r=(lo+hi)/2;const pv=A*(1-Math.pow(1+r,-n))/r;if(pv>P)lo=r;else hi=r}return (lo+hi)/2}
+function calc(){const P=num('cash'),n=+$('n').value;let A;
+ if(im==='pay')A=num('pay');else{const pr=num('price'),fee=num('fee')||0;A=pr?(pr+fee)/n:null}
+ if(!P||!A){show('<span class="sub">填好就會自動計算。</span>');return}
+ const total=A*n,extra=total-P,r=irr(P,A,n),apr=r*12*100,ear=(Math.pow(1+r,12)-1)*100;
+ let h;if(extra<=0.5){h=`<div class="big">真的是 0 利率 ✓</div><div class="sub">分期總共付 ${fmt(total)} 元，沒有比一次付清貴，分期可以讓手上的現金多留一陣子。</div>`}
+ else{const col=apr<3?'var(--accent)':apr<8?'var(--warm)':'var(--danger)';
+  h=`<div class="sub">這個分期等於借錢的年利率</div><div class="big" style="color:${col}">${fmt(apr,2)}%</div>
+  <div class="kpis"><div class="kpi"><small>分期總共付</small><b>${fmt(total)} 元</b></div><div class="kpi hot"><small>比一次付清多付</small><b>${fmt(extra)} 元</b></div><div class="kpi"><small>每期</small><b>${fmt(A)} 元</b></div></div>
+  <p>${apr<3?'利率不高，如果一次付清會讓你手頭太緊，分期可以考慮。':apr<8?'已經接近一般信用貸款的利率，手上有錢的話，一次付清比較划算。':'利率偏高，比很多信用貸款還貴，建議一次付清，或重新考慮要不要現在買。'}</p>
+  <p class="sub">年利率以每月複利換算（名目年利率），實質年利率約 ${fmt(ear,2)}%。</p>`}
+ show(h)}
+calc();
+
+(function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
+ const up=()=>{const v=e.value.trim();if(!v){t.textContent='可輸入 2017/3/1、20170301 或民國 106/3/1';t.style.color='';return}const d=parseDate(v);
+  if(d){t.textContent='＝ '+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日（民國 '+(d.getFullYear()-1911)+' 年）';t.style.color='var(--accent)'}else{t.textContent='看不懂這個日期，請用 2017/3/1 的格式';t.style.color='var(--danger)'}};
+ e.addEventListener('input',up);e.addEventListener('change',up);e._up=up;up()})})();
+(function(){
+const card=document.querySelector('.card');if(!card||card.querySelector('[data-custom]'))return;
+const key='twtools:'+location.pathname;
+const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
+const qs=new URLSearchParams(location.search);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s)||qs.has(e.id))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
+const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
+let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));
+const run=()=>{save();const g=sig();if(g===last)return;if(typeof calc==='function'&&ready()){last=g;calc()}};
+els.forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
+card.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [id,v]=b.dataset.set.split('=');const el=document.getElementById(id);if(el){el.value=v;run()}}));
+if(typeof calc==='function'&&ready()){last=sig();calc()}
+})();
+function copyLink(b){const u=location.href;const done=()=>{b.textContent='已複製連結 ✓';setTimeout(()=>b.textContent='複製連結',2000)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>{prompt('複製這個連結：',u)})}else{prompt('複製這個連結：',u)}}
+</script>
+</body></html>

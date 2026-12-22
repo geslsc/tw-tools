@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>存錢計算機｜存到目標金額每月要存多少、要存多久（含利息）</title><meta name="description" content="想存頭期款、旅費、緊急預備金？輸入目標金額，算出每個月要存多少錢；或輸入每月能存多少，算出要多久才存得到，也可以把定存或投資的利息算進去。">
+<link rel="canonical" href="https://geslsc.github.io/tw-tools/savings.html">
+<meta property="og:title" content="存錢計算機｜存到目標金額每月要存多少、要存多久（含利息）"><meta property="og:description" content="想存頭期款、旅費、緊急預備金？輸入目標金額，算出每個月要存多少錢；或輸入每月能存多少，算出要多久才存得到，也可以把定存或投資的利息算進去。"><meta property="og:type" content="website">
+<!-- ADSENSE_HEAD -->
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "存錢目標計算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "想存頭期款、旅費、緊急預備金？輸入目標金額，算出每個月要存多少錢；或輸入每月能存多少，算出要多久才存得到，也可以把定存或投資的利息算進去。"}</script>
+</head><body>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
+<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 存錢目標計算</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9c0-3-3-5-7-5S5 6 5 9c0 1.5.6 2.7 1.6 3.7L6 17h3l1-2h4l1 2h3l-.6-4.3C18.4 11.7 19 10.5 19 9z"/><path d="M12 4V2"/><circle cx="15" cy="8.5" r=".5"/></svg></div><div><h1>存錢目標計算</h1></div></div><p class="lead">想存頭期款、旅費、緊急預備金？輸入目標金額，算出每個月要存多少錢；或輸入每月能存多少，算出要多久才存得到，也可以把定存或投資的利息算進去。</p>
+<div class="card">
+<div class="tabs" id="smode"><button type="button" data-m="monthly" class="on">每月要存多少</button><button type="button" data-m="time">要存多久</button></div>
+<div class="chips" id="goals"><button type="button" data-g="100000">✈️ 出國旅費 10 萬</button><button type="button" data-g="300000">🛟 緊急預備金 30 萬</button><button type="button" data-g="500000">💍 婚禮 50 萬</button><button type="button" data-g="2000000">🏠 頭期款 200 萬</button></div>
+<div class="row">
+ <div><label for="goal">目標金額（元）</label><input id="goal" inputmode="decimal" placeholder="例如 300000"></div>
+ <div><label for="have">現在已經有（元）</label><input id="have" inputmode="decimal" value="0"></div>
+ <div id="yrbox"><label for="yrs">幾年內存到</label><input id="yrs" inputmode="decimal" value="3"></div>
+ <div id="mobox" style="display:none"><label for="mon">每月能存（元）</label><input id="mon" inputmode="decimal" placeholder="例如 10000"></div>
+ <div><label for="rate">年報酬率（%）</label><input id="rate" inputmode="decimal" value="1.5"><small class="hint">放銀行定存填 1～2；不算利息填 0</small></div>
+</div>
+<div class="result" id="out"><span class="sub">填好就會自動計算。</span></div>
+<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
+<div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Fsavings.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<article>
+<h2>存錢的常見目標</h2>
+<ul><li><b>緊急預備金</b>：一般建議準備 3～6 個月的生活費，萬一失業或生病時不用借錢。</li>
+<li><b>頭期款</b>：通常是房價的 2～3 成，再加上裝潢、稅費和搬家費用。</li>
+<li><b>旅費、婚禮</b>：先抓總預算，再用本工具算每月要存多少，比較不會刷卡分期。</li></ul>
+<h2>常見問題</h2>
+<h3>年報酬率要填多少？</h3><p>放在銀行活存或定存，可以填 1～2%。如果是投資，報酬會有起伏，不保證每年都有，保守估算比較安全。不想算利息就填 0。</p>
+<h3>為什麼每月要存的錢比「目標 ÷ 月數」少一點？</h3><p>因為利息會幫你累積一部分，存越久、利率越高，差距越明顯。</p>
+</article>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<h2>其他好用工具</h2><ul class="related"><li><a href="leave-2027.html">2027 請假攻略</a></li><li><a href="overtime.html">加班費試算</a></li><li><a href="severance.html">被資遣了怎麼辦</a></li><li><a href="annual-leave.html">特休天數試算</a></li><li><a href="mortgage.html">房貸試算</a></li><li><a href="split.html">旅遊分帳</a></li><li><a href="gas.html">油錢分攤計算</a></li><li><a href="unit-price.html">比價計算器</a></li><li><a href="electricity.html">電費試算</a></li><li><a href="installment.html">分期付款真實利率</a></li><li><a href="red-envelope.html">紅包要包多少</a></li></ul></div></main>
+<footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© 2026 台灣生活小工具・計算結果僅供參考</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
+const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const show=(html)=>{$('out').innerHTML=html};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+String(t.getDate()).padStart(2,'0')};
+const parseDate=v=>{if(!v)return null;let s=String(v).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^民國\s*/,'').replace(/[年月.\-－／\s]+/g,'/').replace(/日$/,'').replace(/\/+$/,'');
+ let y,m,d;const p=s.split('/');
+ if(p.length===1){const t=p[0];if(/^\d{8}$/.test(t)){y=+t.slice(0,4);m=+t.slice(4,6);d=+t.slice(6)}else if(/^\d{7}$/.test(t)){y=+t.slice(0,3);m=+t.slice(3,5);d=+t.slice(5)}else if(/^\d{6}$/.test(t)){y=+t.slice(0,2);m=+t.slice(2,4);d=+t.slice(4)}else return null}
+ else if(p.length===3&&p.every(x=>/^\d+$/.test(x))){[y,m,d]=p.map(Number)}else return null;
+ if(y<1000)y+=1911;if(y<1900||y>2100)return null;const r=new Date(y,m-1,d);if(r.getFullYear()!==y||r.getMonth()!==m-1||r.getDate()!==d)return null;return r};
+const DAY=86400000;
+const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
+const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+const ZODIAC={'子':'鼠','丑':'牛','寅':'虎','卯':'兔','辰':'龍','巳':'蛇','午':'馬','未':'羊','申':'猴','酉':'雞','戌':'狗','亥':'豬'};
+function lunar(d){
+  const parts=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).formatToParts(d);
+  const g=t=>(parts.find(p=>p.type===t)||{}).value;
+  const yn=g('yearName')||'';const day=parseInt(g('day'),10);
+  return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
+}
+
+let sm='monthly';
+document.querySelectorAll('#smode button').forEach(b=>b.onclick=()=>{sm=b.dataset.m;document.querySelectorAll('#smode button').forEach(x=>x.classList.toggle('on',x===b));$('yrbox').style.display=sm==='monthly'?'':'none';$('mobox').style.display=sm==='time'?'':'none';calc()});
+$('goals').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('goal').value=b.dataset.g;calc()};
+['goal','have','yrs','mon','rate'].forEach(id=>$(id).addEventListener('input',calc));
+function calc(){const G=num('goal'),H=num('have')||0,R=(num('rate')||0)/100/12;
+ if(!G||G<=0){show('<span class="sub">填好就會自動計算。</span>');return}
+ if(H>=G){show('<div class="big">已經達標了 🎉</div>');return}
+ if(sm==='monthly'){const y=num('yrs');if(!y||y<=0){show('<span class="sub">填要幾年內存到。</span>');return}const n=Math.round(y*12);
+  const fvH=H*Math.pow(1+R,n),need=G-fvH,m=R===0?need/n:need*R/(Math.pow(1+R,n)-1);const paid=m*n,interest=G-H-paid;
+  show(`<div class="sub">每個月要存</div><div class="big">${fmt(Math.ceil(m))} 元</div><div class="kpis"><div class="kpi"><small>每天大約</small><b>${fmt(m/30)} 元</b></div><div class="kpi"><small>自己存進去</small><b>${fmt(paid)} 元</b></div><div class="kpi"><small>利息幫你賺</small><b>${fmt(Math.max(0,interest))} 元</b></div></div><p class="sub">${y} 年（${n} 個月）後存到 ${fmt(G)} 元。建議發薪日當天就自動轉帳到另一個帳戶，比月底剩多少存多少容易成功。</p>`)}
+ else{const m=num('mon');if(!m||m<=0){show('<span class="sub">填每月能存多少。</span>');return}
+  let B=H,n=0;while(B<G&&n<1200){B=B*(1+R)+m;n++}
+  if(n>=1200){show('<span class="err">以這個存法要超過 100 年，試著提高每月金額。</span>');return}
+  const d=new Date();d.setMonth(d.getMonth()+n);
+  show(`<div class="sub">大約需要</div><div class="big">${Math.floor(n/12)} 年 ${n%12} 個月</div><div class="sub">預計 ${d.getFullYear()} 年 ${d.getMonth()+1} 月存到 ${fmt(G)} 元</div><p class="sub">如果每月多存 ${fmt(Math.round(m*0.2))} 元（多 20%），可以提早 ${(()=>{let b=H,k=0;while(b<G&&k<1200){b=b*(1+R)+m*1.2;k++}return n-k})()} 個月達成。</p>`)}}
+calc();
+
+(function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
+ const up=()=>{const v=e.value.trim();if(!v){t.textContent='可輸入 2017/3/1、20170301 或民國 106/3/1';t.style.color='';return}const d=parseDate(v);
+  if(d){t.textContent='＝ '+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日（民國 '+(d.getFullYear()-1911)+' 年）';t.style.color='var(--accent)'}else{t.textContent='看不懂這個日期，請用 2017/3/1 的格式';t.style.color='var(--danger)'}};
+ e.addEventListener('input',up);e.addEventListener('change',up);e._up=up;up()})})();
+(function(){
+const card=document.querySelector('.card');if(!card||card.querySelector('[data-custom]'))return;
+const key='twtools:'+location.pathname;
+const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
+const qs=new URLSearchParams(location.search);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s)||qs.has(e.id))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
+const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
+let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));
+const run=()=>{save();const g=sig();if(g===last)return;if(typeof calc==='function'&&ready()){last=g;calc()}};
+els.forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
+card.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [id,v]=b.dataset.set.split('=');const el=document.getElementById(id);if(el){el.value=v;run()}}));
+if(typeof calc==='function'&&ready()){last=sig();calc()}
+})();
+function copyLink(b){const u=location.href;const done=()=>{b.textContent='已複製連結 ✓';setTimeout(()=>b.textContent='複製連結',2000)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>{prompt('複製這個連結：',u)})}else{prompt('複製這個連結：',u)}}
+</script>
+</body></html>

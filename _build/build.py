@@ -453,6 +453,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v3_tools.py")
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v4_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v5_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v6_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v7_tools.py"),encoding="utf-8").read())
 
 POST = r"""
 (function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
@@ -517,12 +518,12 @@ def build():
               "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
               "description": t["desc"]}
         w(t["slug"] + ".html", page(t["title"], t["desc"], t["slug"] + ".html", inner, t["script"], ld))
-    GROUPS = [("上班族必備", ["leave-2027","annual-leave","overtime","severance"]), ("生活理財", ["mortgage","split","gas","unit-price"])]
+    GROUPS = [("上班族必備", ["leave-2027","annual-leave","overtime","severance"]), ("生活理財", ["split","unit-price","electricity","red-envelope","mortgage","installment","savings","gas"])]
     bys = {t["slug"]: t for t in TOOLS}
     tiles = "".join(f'<section class="group"><h2>{g}</h2><div class="grid">' + "".join(f'<a class="tile" href="{bys[s]["slug"]}.html"><span class="ico">{ICONS.get(s,"")}</span>{('<span class="badge">'+BADGE[s]+'</span>') if s in BADGE else ''}<b>{bys[s]["name"]}</b><small>{bys[s]["short"]}</small></a>' for s in ss if s in bys) + '</div></section>' for g, ss in GROUPS)
     idx = f"""<section class="hero"><h1>算清楚，再做決定</h1><p>上班族和小家庭的生活小幫手：請假怎麼排最划算、被資遣該拿多少錢、出去玩怎麼分帳。不只算數字，還告訴你下一步該做什麼。免費、免下載，手機就能用。</p></section>
 {tiles}{AD}
-<h2>為什麼做這個網站？</h2><p>生活中常常需要算一下：特休該怎麼排最划算、加班費有沒有給足、被資遣該拿多少、聚餐每人付多少。本站把這些常用計算整理成簡單的小工具，不用註冊、不用下載，所有計算都在你的瀏覽器裡完成，不會上傳你輸入的資料。</p>"""
+<h2>為什麼做這個網站？</h2><p>生活中常常需要算一下：特休該怎麼排最划算、加班費有沒有給足、冷氣一個月要多少電費、紅包該包多少、分期到底划不划算。本站把這些常用計算整理成簡單的小工具，不用註冊、不用下載，所有計算都在你的瀏覽器裡完成，不會上傳你輸入的資料。</p>"""
     w("index.html", page(f"{SITE_NAME}｜2027 請假攻略、加班費、資遣費、特休 免費線上試算",
                          "免費線上試算工具：2027 請假攻略、加班費、資遣費、特休天數、房貸、分帳、油錢分攤、比價。", "", idx))
     about = f"""<h1>關於本站</h1><p>{SITE_NAME}是一個個人經營的免費工具網站，目標是把台灣人生活中常見的計算，做成打開就能用的小工具。</p>

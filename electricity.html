@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電費試算｜電費單度數算電費、冷氣除濕機每月電費多少（台電累進電價，夏月非夏月）</title><meta name="description" content="輸入電費單上的用電度數，依台電住宅累進電價算出電費；或選冷氣、除濕機、電暖器等電器，算出每天開幾小時、一個月要多花多少電費。">
+<link rel="canonical" href="https://geslsc.github.io/tw-tools/electricity.html">
+<meta property="og:title" content="電費試算｜電費單度數算電費、冷氣除濕機每月電費多少（台電累進電價，夏月非夏月）"><meta property="og:description" content="輸入電費單上的用電度數，依台電住宅累進電價算出電費；或選冷氣、除濕機、電暖器等電器，算出每天開幾小時、一個月要多花多少電費。"><meta property="og:type" content="website">
+<!-- ADSENSE_HEAD -->
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "電費試算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入電費單上的用電度數，依台電住宅累進電價算出電費；或選冷氣、除濕機、電暖器等電器，算出每天開幾小時、一個月要多花多少電費。"}</script>
+</head><body>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
+<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 電費試算</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><h1>電費試算</h1></div></div><p class="lead">輸入電費單上的用電度數，依台電住宅累進電價算出電費；或選冷氣、除濕機、電暖器等電器，算出每天開幾小時、一個月要多花多少電費。</p>
+<div class="card">
+<div class="tabs" id="emode"><button type="button" data-m="bill" class="on">算電費單</button><button type="button" data-m="app">電器每月花多少</button></div>
+<div class="row"><div><label for="season">期間</label><select id="season"><option value="n">非夏月（10 月～隔年 5 月）</option><option value="s">夏月（6～9 月）</option></select></div></div>
+<div id="billbox">
+ <div class="row">
+  <div><label for="kwh">用電度數</label><input id="kwh" inputmode="decimal" placeholder="電費單上的「計費度數」"></div>
+  <div><label for="months">這張帳單是幾個月</label><select id="months"><option value="2">2 個月（大部分家庭）</option><option value="1">1 個月</option></select></div>
+ </div>
+</div>
+<div id="appbox" style="display:none">
+ <div class="chips" id="apps">
+  <button type="button" data-w="900" data-h="8">❄️ 冷氣</button><button type="button" data-w="250" data-h="8">💧 除濕機</button><button type="button" data-w="1200" data-h="4">🔥 電暖器</button>
+  <button type="button" data-w="1200" data-h="0.3">💨 吹風機</button><button type="button" data-w="120" data-h="5">📺 電視</button><button type="button" data-w="200" data-h="6">💻 電腦</button>
+ </div>
+ <div class="row">
+  <div><label for="watt">耗電功率（瓦）</label><input id="watt" inputmode="decimal" placeholder="看電器銘牌，例如 900"><small class="hint">快速按鈕是常見的大約數字，實際以電器上標示為準；冷氣是變頻運轉時的平均值</small></div>
+  <div><label for="hrs">每天開幾小時</label><input id="hrs" inputmode="decimal" placeholder="例如 8"></div>
+  <div><label for="days">一個月用幾天</label><input id="days" inputmode="numeric" value="30"></div>
+  <div><label for="base">家裡每個月大概用多少度</label><select id="base"><option value="100">120 度以下（小套房）</option><option value="250" selected>121～330 度（一般小家庭）</option><option value="400">331～500 度</option><option value="600">501～700 度</option><option value="850">701 度以上</option></select><small class="hint">用越多電，多出來的每一度越貴</small></div>
+ </div>
+</div>
+<div class="result" id="out"><span class="sub">填好就會自動計算。</span></div>
+<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
+<div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Felectricity.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<article>
+<h2>台電住宅電價怎麼算？</h2>
+<p>一般住家多數採用「累進電價」：每個月用的電分成 6 段，用越多，後面那幾段的每度電價越貴。夏月（6～9 月）的電價比較高，120 度以下則不分季節都一樣。</p>
+<table><tr><th>每月用電</th><th>非夏月（元/度）</th><th>夏月（元/度）</th></tr>
+<tr><td>120 度以下</td><td>1.78</td><td>1.78</td></tr><tr><td>121～330 度</td><td>2.26</td><td>2.55</td></tr>
+<tr><td>331～500 度</td><td>3.13</td><td>3.80</td></tr><tr><td>501～700 度</td><td>4.24</td><td>5.14</td></tr>
+<tr><td>701～1000 度</td><td>5.27</td><td>6.44</td></tr><tr><td>1001 度以上</td><td>7.03</td><td>8.86</td></tr></table>
+<p>台電大多兩個月抄表一次，帳單上的級距就要乘以 2，例如兩個月的帳單，前 240 度是 1.78 元。</p>
+<h2>常見問題</h2>
+<h3>冷氣一個月電費多少？</h3><p>以變頻冷氣平均約 900 瓦、每天開 8 小時、一個月 30 天來算，大約是 216 度。一般小家庭在夏月多出來的這段電價大約 2.55～3.80 元，所以大約多 550～820 元。實際依冷氣大小、設定溫度和房間隔熱而不同。</p>
+<h3>為什麼我的電費比別人貴很多？</h3><p>因為是累進制，用電量一大，多出來的度數會落到更貴的級距。同樣多用 100 度，月用 600 度的家庭會比月用 200 度的家庭多付將近一倍。</p>
+<p class="sub">電價依據：台電現行住宅電價表（2025 年 10 月 1 日起實施，2026 年凍漲）。電價調整時本站會更新。</p>
+</article>
+<div class="ad-slot" aria-hidden="true">廣告</div>
+<h2>其他好用工具</h2><ul class="related"><li><a href="leave-2027.html">2027 請假攻略</a></li><li><a href="overtime.html">加班費試算</a></li><li><a href="severance.html">被資遣了怎麼辦</a></li><li><a href="annual-leave.html">特休天數試算</a></li><li><a href="mortgage.html">房貸試算</a></li><li><a href="split.html">旅遊分帳</a></li><li><a href="gas.html">油錢分攤計算</a></li><li><a href="unit-price.html">比價計算器</a></li><li><a href="installment.html">分期付款真實利率</a></li><li><a href="savings.html">存錢目標計算</a></li><li><a href="red-envelope.html">紅包要包多少</a></li></ul></div></main>
+<footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© 2026 台灣生活小工具・計算結果僅供參考</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
+const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const show=(html)=>{$('out').innerHTML=html};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+String(t.getDate()).padStart(2,'0')};
+const parseDate=v=>{if(!v)return null;let s=String(v).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^民國\s*/,'').replace(/[年月.\-－／\s]+/g,'/').replace(/日$/,'').replace(/\/+$/,'');
+ let y,m,d;const p=s.split('/');
+ if(p.length===1){const t=p[0];if(/^\d{8}$/.test(t)){y=+t.slice(0,4);m=+t.slice(4,6);d=+t.slice(6)}else if(/^\d{7}$/.test(t)){y=+t.slice(0,3);m=+t.slice(3,5);d=+t.slice(5)}else if(/^\d{6}$/.test(t)){y=+t.slice(0,2);m=+t.slice(2,4);d=+t.slice(4)}else return null}
+ else if(p.length===3&&p.every(x=>/^\d+$/.test(x))){[y,m,d]=p.map(Number)}else return null;
+ if(y<1000)y+=1911;if(y<1900||y>2100)return null;const r=new Date(y,m-1,d);if(r.getFullYear()!==y||r.getMonth()!==m-1||r.getDate()!==d)return null;return r};
+const DAY=86400000;
+const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
+const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+const ZODIAC={'子':'鼠','丑':'牛','寅':'虎','卯':'兔','辰':'龍','巳':'蛇','午':'馬','未':'羊','申':'猴','酉':'雞','戌':'狗','亥':'豬'};
+function lunar(d){
+  const parts=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).formatToParts(d);
+  const g=t=>(parts.find(p=>p.type===t)||{}).value;
+  const yn=g('yearName')||'';const day=parseInt(g('day'),10);
+  return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
+}
+
+const TIERS=[[120,1.78,1.78],[330,2.26,2.55],[500,3.13,3.80],[700,4.24,5.14],[1000,5.27,6.44],[Infinity,7.03,8.86]];
+let em='bill';
+function bill(k,m,s){let rest=k,prev=0,total=0,rows=[];for(const [cap,n,su] of TIERS){const top=cap*m;const q=Math.max(0,Math.min(rest,top-prev));if(q>0){const r=s?su:n;rows.push([prev,Math.min(top,prev+q),q,r]);total+=q*r;rest-=q}prev=top;if(rest<=0)break}return {total,rows}}
+function marg(k,s){for(const [cap,n,su] of TIERS)if(k<=cap)return s?su:n;return s?8.86:7.03}
+document.querySelectorAll('#emode button').forEach(b=>b.onclick=()=>{em=b.dataset.m;document.querySelectorAll('#emode button').forEach(x=>x.classList.toggle('on',x===b));$('billbox').style.display=em==='bill'?'':'none';$('appbox').style.display=em==='app'?'':'none';calc()});
+$('apps').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('watt').value=b.dataset.w;$('hrs').value=b.dataset.h;document.querySelectorAll('#apps button').forEach(x=>x.classList.toggle('on',x===b));calc()};
+['watt','hrs','days','kwh'].forEach(id=>$(id).addEventListener('input',calc));['season','months','base'].forEach(id=>$(id).addEventListener('change',calc));
+function calc(){const s=$('season').value==='s';
+ if(em==='bill'){const k=num('kwh'),m=+$('months').value;if(!k||k<=0){show('<span class="sub">填電費單上的用電度數。</span>');return}
+  const r=bill(k,m,s);let h=`<div class="sub">${m===2?'這兩個月':'這個月'}電費約</div><div class="big">${fmt(r.total)} 元</div><div class="sub">平均每度 ${fmt(r.total/k,2)} 元</div><table><tr><th>級距</th><th>度數</th><th>每度</th><th>金額</th></tr>`;
+  r.rows.forEach(x=>h+=`<tr><td>${fmt(x[0])}～${x[1]===Infinity?'':fmt(x[1])} 度</td><td>${fmt(x[2],0)}</td><td>${x[3]}</td><td>${fmt(x[2]*x[3])} 元</td></tr>`);
+  h+=`</table><p class="sub">${m===2?'兩個月一期的帳單，每個級距的度數也是 2 倍。':''}依台電住宅「非時間電價」（累進電價）估算，不含公共電費等其他費用；帳單跨越夏月和非夏月時，台電會按天數分段計算，實際以帳單為準。</p>`;show(h);return}
+ const w=num('watt'),hr=num('hrs'),d=num('days')||30;if(!w||!hr){show('<span class="sub">選一個電器，或填功率和每天使用時數。</span>');return}
+ const kwhm=w*hr*d/1000,r=marg(+$('base').value+kwhm/2,s),cost=kwhm*r;
+ show(`<div class="sub">這台電器每個月大約多花</div><div class="big">${fmt(cost)} 元</div>
+ <div class="kpis"><div class="kpi"><small>每月用電</small><b>${fmt(kwhm,1)} 度</b></div><div class="kpi"><small>每天</small><b>${fmt(cost/d,1)} 元</b></div><div class="kpi"><small>這一級每度電價</small><b>${r} 元</b></div></div>
+ <p class="sub">計算方式：功率（瓦）× 每天小時 × 天數 ÷ 1000 = 度數，再乘上你家用電級距的每度電價。冷氣開到 26～28 度、搭配電風扇，通常能明顯省電。</p>`)}
+calc();
+
+(function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
+ const up=()=>{const v=e.value.trim();if(!v){t.textContent='可輸入 2017/3/1、20170301 或民國 106/3/1';t.style.color='';return}const d=parseDate(v);
+  if(d){t.textContent='＝ '+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日（民國 '+(d.getFullYear()-1911)+' 年）';t.style.color='var(--accent)'}else{t.textContent='看不懂這個日期，請用 2017/3/1 的格式';t.style.color='var(--danger)'}};
+ e.addEventListener('input',up);e.addEventListener('change',up);e._up=up;up()})})();
+(function(){
+const card=document.querySelector('.card');if(!card||card.querySelector('[data-custom]'))return;
+const key='twtools:'+location.pathname;
+const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
+const qs=new URLSearchParams(location.search);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s)||qs.has(e.id))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
+const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
+let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));
+const run=()=>{save();const g=sig();if(g===last)return;if(typeof calc==='function'&&ready()){last=g;calc()}};
+els.forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
+card.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [id,v]=b.dataset.set.split('=');const el=document.getElementById(id);if(el){el.value=v;run()}}));
+if(typeof calc==='function'&&ready()){last=sig();calc()}
+})();
+function copyLink(b){const u=location.href;const done=()=>{b.textContent='已複製連結 ✓';setTimeout(()=>b.textContent='複製連結',2000)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>{prompt('複製這個連結：',u)})}else{prompt('複製這個連結：',u)}}
+</script>
+</body></html>

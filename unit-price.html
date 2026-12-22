@@ -1,22 +1,40 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>比價計算機｜第二件 6 折、買二送一、大包裝，哪個最划算</title><meta name="description" content="全聯、家樂福、藥妝店的促銷太多看不懂？輸入價格、容量和促銷方式（第二件幾折、買幾送幾、打幾折），自動換算真正的單價，告訴你哪個最划算、要買幾件才算到優惠。">
+<title>比價計算機｜衛生紙、鮮奶、洗衣精怎麼買最划算（第二件 6 折、買二送一都能算）</title><meta name="description" content="全聯、家樂福、好市多、藥妝店的商品和促銷太多看不懂？選好要比的東西，填上價格和容量，自動換算成「每 100 毫升」「每抽」這種真正的單價，連第二件 6 折、買二送一都幫你算進去。">
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/unit-price.html">
-<meta property="og:title" content="比價計算機｜第二件 6 折、買二送一、大包裝，哪個最划算"><meta property="og:description" content="全聯、家樂福、藥妝店的促銷太多看不懂？輸入價格、容量和促銷方式（第二件幾折、買幾送幾、打幾折），自動換算真正的單價，告訴你哪個最划算、要買幾件才算到優惠。"><meta property="og:type" content="website">
+<meta property="og:title" content="比價計算機｜衛生紙、鮮奶、洗衣精怎麼買最划算（第二件 6 折、買二送一都能算）"><meta property="og:description" content="全聯、家樂福、好市多、藥妝店的商品和促銷太多看不懂？選好要比的東西，填上價格和容量，自動換算成「每 100 毫升」「每抽」這種真正的單價，連第二件 6 折、買二送一都幫你算進去。"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "比價計算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "全聯、家樂福、藥妝店的促銷太多看不懂？輸入價格、容量和促銷方式（第二件幾折、買幾送幾、打幾折），自動換算真正的單價，告訴你哪個最划算、要買幾件才算到優惠。"}</script>
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "比價計算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "全聯、家樂福、好市多、藥妝店的商品和促銷太多看不懂？選好要比的東西，填上價格和容量，自動換算成「每 100 毫升」「每抽」這種真正的單價，連第二件 6 折、買二送一都幫你算進去。"}</script>
 </head><body>
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
-<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 比價計算器</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><div><h1>比價計算器</h1></div></div><p class="lead">全聯、家樂福、藥妝店的促銷太多看不懂？輸入價格、容量和促銷方式（第二件幾折、買幾送幾、打幾折），自動換算真正的單價，告訴你哪個最划算、要買幾件才算到優惠。</p>
+<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 比價計算器</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><div><h1>比價計算器</h1></div></div><p class="lead">全聯、家樂福、好市多、藥妝店的商品和促銷太多看不懂？選好要比的東西，填上價格和容量，自動換算成「每 100 毫升」「每抽」這種真正的單價，連第二件 6 折、買二送一都幫你算進去。</p>
 <div class="card">
-<div class="row"><div><label for="unit">比較單位</label><select id="unit"><option value="g">克 / 毫升（以每 100 計）</option><option value="pc">個 / 包 / 片 / 抽（以每 1 計）</option></select></div></div>
+<div class="step"><b>1</b>要比什麼？</div>
+<div class="scen" id="scen">
+ <button type="button" data-u="ml" data-n="鮮奶、飲料">🥛 鮮奶飲料</button>
+ <button type="button" data-u="sheet" data-n="衛生紙">🧻 衛生紙</button>
+ <button type="button" data-u="ml" data-n="洗衣精、洗髮精">🧴 洗衣精／洗髮精</button>
+ <button type="button" data-u="g" data-n="米、零食、肉">🍚 米／零食／肉</button>
+ <button type="button" data-u="pc" data-n="尿布、雞蛋、電池">🥚 尿布／雞蛋／電池</button>
+</div>
+<div class="row"><div><label for="unit">比較單位</label><select id="unit">
+ <option value="ml">毫升（mL）</option><option value="l">公升（L）</option><option value="g">公克（g）</option><option value="kg">公斤（kg）</option>
+ <option value="sheet">抽／張（衛生紙）</option><option value="pc">個／片／顆／包</option></select>
+ <small class="hint" id="unithint"></small></div></div>
+<div class="step"><b>2</b>填上商品資料</div>
 <div id="items"></div>
 <div class="result" id="out"><span class="sub">至少填兩個商品的價格和容量。</span></div>
 <p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
 <div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Funit-price.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
 <div class="ad-slot" aria-hidden="true">廣告</div>
 <article>
+<h2>比價小技巧</h2>
+<ul><li><b>衛生紙</b>：看「總抽數」最準。一串 12 包、每包 100 抽，就是 1,200 抽。另外留意每抽的大小和層數。</li>
+<li><b>鮮奶、飲料</b>：936 毫升和 1 公升（1,000 毫升）看起來差不多，換算成每 100 毫升才看得出差別。</li>
+<li><b>洗衣精、洗髮精</b>：補充包通常比瓶裝便宜很多，但要看清楚是不是濃縮配方，用量會不一樣。</li>
+<li><b>大包裝</b>：量販包不一定比較便宜，促銷期間的小包裝有時反而更划算。</li></ul>
+
 <h2>台灣常見促銷，換算成「真正打幾折」</h2>
 <table><tr><th>促銷</th><th>等於打幾折</th></tr>
 <tr><td>第二件 6 折</td><td>兩件平均 8 折</td></tr><tr><td>第二件半價</td><td>兩件平均 75 折</td></tr>
@@ -29,7 +47,7 @@
 <li>大包裝便宜，但如果用不完、放到過期，反而浪費。</li><li>衛生紙可用「每抽」或「每張」計算比較精準。</li></ul>
 </article>
 <div class="ad-slot" aria-hidden="true">廣告</div>
-<h2>其他好用工具</h2><ul class="related"><li><a href="leave-2027.html">2027 請假攻略</a></li><li><a href="overtime.html">加班費試算</a></li><li><a href="severance.html">被資遣了怎麼辦</a></li><li><a href="annual-leave.html">特休天數試算</a></li><li><a href="mortgage.html">房貸試算</a></li><li><a href="split.html">旅遊分帳</a></li><li><a href="gas.html">油錢分攤計算</a></li></ul></div></main>
+<h2>其他好用工具</h2><ul class="related"><li><a href="leave-2027.html">2027 請假攻略</a></li><li><a href="overtime.html">加班費試算</a></li><li><a href="severance.html">被資遣了怎麼辦</a></li><li><a href="annual-leave.html">特休天數試算</a></li><li><a href="mortgage.html">房貸試算</a></li><li><a href="split.html">旅遊分帳</a></li><li><a href="gas.html">油錢分攤計算</a></li><li><a href="electricity.html">電費試算</a></li><li><a href="installment.html">分期付款真實利率</a></li><li><a href="savings.html">存錢目標計算</a></li><li><a href="red-envelope.html">紅包要包多少</a></li></ul></div></main>
 <footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© 2026 台灣生活小工具・計算結果僅供參考</div></footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -53,28 +71,43 @@ function lunar(d){
   return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
 }
 
-const N=3,L='ABC';
-$('items').innerHTML=[0,1,2].map(i=>`<div class="otrow" style="display:block"><b>商品 ${L[i]}${i===2?'（選填）':''}</b>
-<div class="promo" style="margin-top:6px"><div><label for="p${i}">單件售價（元）</label><input id="p${i}" inputmode="decimal"${i===2?' data-opt':''}></div><div><label for="q${i}">每件容量／數量</label><input id="q${i}" inputmode="decimal"${i===2?' data-opt':''}></div>
-<div><label for="k${i}">促銷</label><select id="k${i}"><option value="none">沒有促銷</option><option value="second">第二件打折</option><option value="bxgy">買幾送幾</option><option value="off">全部打折</option></select></div>
-<div><label for="v${i}" id="lv${i}">—</label><input id="v${i}" inputmode="decimal" data-opt placeholder=""></div></div></div>`).join('');
+const U={ml:{n:'毫升',per:100,pl:'每 100 毫升',base:1,ph:'例如 936'},l:{n:'公升',per:1,pl:'每 1 公升',base:1,ph:'例如 2'},
+ g:{n:'公克',per:100,pl:'每 100 公克',base:1,ph:'例如 500'},kg:{n:'公斤',per:1,pl:'每 1 公斤',base:1,ph:'例如 3'},
+ sheet:{n:'抽',per:100,pl:'每 100 抽',base:1,ph:'例如 1200'},pc:{n:'個',per:1,pl:'每 1 個',base:1,ph:'例如 30'}};
+const L='ABC',NM=['例如 全聯 鮮奶','例如 家樂福 量販包','例如 好市多 大容量'];
+$('items').innerHTML=[0,1,2].map(i=>`<div class="item"><div class="hd"><b>${L[i]}</b><input id="n${i}" placeholder="${NM[i]}${i===2?'（選填）':''}" maxlength="20" aria-label="商品 ${L[i]} 名稱" data-opt></div>
+<div class="promo"><div><label for="p${i}">單件售價（元）</label><input id="p${i}" inputmode="decimal" placeholder="例如 89"${i===2?' data-opt':''}></div>
+<div><label for="q${i}" class="ql">每件容量</label><div class="qty"><input id="q${i}" inputmode="decimal"${i===2?' data-opt':''}><span class="u"></span></div></div>
+<div><label for="k${i}">有促銷嗎？</label><select id="k${i}"><option value="none">沒有促銷</option><option value="second">第二件打折</option><option value="bxgy">買幾送幾</option><option value="off">全部打折</option></select></div>
+<div><label for="v${i}" id="lv${i}">—</label><input id="v${i}" inputmode="decimal" data-opt></div></div></div>`).join('');
+function setUnit(){const u=U[$('unit').value];
+ document.querySelectorAll('.qty .u').forEach(e=>e.textContent=u.n);
+ document.querySelectorAll('.ql').forEach(e=>e.textContent=$('unit').value==='sheet'?'每件總抽數':'每件容量（'+u.n+'）');
+ for(let i=0;i<3;i++)$('q'+i).placeholder=u.ph;
+ $('unithint').textContent=`會換算成「${u.pl}」多少錢來比較`+($('unit').value==='sheet'?'。衛生紙請填一整串的總抽數（每包抽數 × 包數）':'');
+ document.querySelectorAll('#scen button').forEach(b=>b.classList.toggle('on',b.dataset.u===$('unit').value))}
+$('unit').addEventListener('change',()=>{setUnit();calc()});
+$('scen').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('unit').value=b.dataset.u;$('unit').dispatchEvent(new Event('change'))};
 function lab(i){const k=$('k'+i).value,lb=$('lv'+i),v=$('v'+i);v.disabled=k==='none';
  lb.textContent={none:'—',second:'第二件打幾折（例如 6）',bxgy:'買幾送幾（例如 2+1）',off:'打幾折（例如 8、75）'}[k];v.placeholder={none:'',second:'6',bxgy:'2+1',off:'8'}[k]}
 const rate=v=>{v=parseFloat(v);if(!(v>0))return null;return v<10?v/10:v<100?v/100:null};
-for(let i=0;i<N;i++){$('k'+i).addEventListener('change',()=>{lab(i)});lab(i)}
-function item(i){const p=num('p'+i),q=num('q'+i);if(!(p>0&&q>0))return null;const k=$('k'+i).value,v=$('v'+i).value.trim();let cnt=1,cost=p,txt='單買 1 件';
- if(k==='second'){const r=rate(v);if(r===null)return {err:`商品 ${L[i]} 的折數看不懂`};cnt=2;cost=p+p*r;txt=`買 2 件（第二件 ${v} 折）`}
- else if(k==='bxgy'){const m=v.match(/^(\d+)\s*[+＋送]\s*(\d+)$/);if(!m)return {err:`商品 ${L[i]} 請用「2+1」的格式`};const b=+m[1],g=+m[2];cnt=b+g;cost=p*b;txt=`買 ${b} 送 ${g}（${cnt} 件付 ${b} 件的錢）`}
- else if(k==='off'){const r=rate(v);if(r===null)return {err:`商品 ${L[i]} 的折數看不懂`};cost=p*r;txt=`打 ${v} 折`}
- return {n:L[i],u:cost/(q*cnt),cost,cnt,txt,single:p/q}}
-function calc(){const per=$('unit').value==='g'?100:1,un=$('unit').value==='g'?'每 100 克／毫升':'每個';const its=[];
- for(let i=0;i<N;i++){const x=item(i);if(x&&x.err){show(`<span class="err">${x.err}</span>`);return}if(x)its.push(x)}
+for(let i=0;i<3;i++){$('k'+i).addEventListener('change',()=>lab(i));lab(i)}
+function item(i){const p=num('p'+i),q=num('q'+i);if(!(p>0&&q>0))return null;const nm=$('n'+i).value.trim()||'商品 '+L[i];const k=$('k'+i).value,v=$('v'+i).value.trim();let cnt=1,cost=p,txt='單買 1 件';
+ if(k==='second'){const r=rate(v);if(r===null)return {err:`${nm} 的折數看不懂`};cnt=2;cost=p+p*r;txt=`買 2 件（第二件 ${v} 折）`}
+ else if(k==='bxgy'){const m=v.match(/^(\d+)\s*[+＋送]\s*(\d+)$/);if(!m)return {err:`${nm} 請用「2+1」的格式`};const b=+m[1],g=+m[2];cnt=b+g;cost=p*b;txt=`買 ${b} 送 ${g}（${cnt} 件付 ${b} 件的錢）`}
+ else if(k==='off'){const r=rate(v);if(r===null)return {err:`${nm} 的折數看不懂`};cost=p*r;txt=`打 ${v} 折`}
+ return {n:nm,u:cost/(q*cnt),cost,cnt,txt}}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function calc(){const u=U[$('unit').value];const its=[];
+ for(let i=0;i<3;i++){const x=item(i);if(x&&x.err){show(`<span class="err">${esc(x.err)}</span>`);return}if(x)its.push(x)}
  if(its.length<2){show('<span class="sub">至少填兩個商品的價格和容量。</span>');return}
- its.sort((a,b)=>a.u-b.u);const b=its[0];
- let h=`<div class="big">商品 ${b.n} 最划算</div><div class="sub">${b.txt}，${un} ${fmt(b.u*per,2)} 元</div><table><tr><th>商品</th><th>怎麼買</th><th>${un}</th><th></th></tr>`;
- its.forEach(x=>h+=`<tr><td>${x.n}</td><td>${x.txt}<div class="sub">要付 ${fmt(x.cost)} 元</div></td><td>${fmt(x.u*per,2)} 元</td><td>${x===b?'<b>最便宜</b>':'貴 '+fmt((x.u/b.u-1)*100,1)+'%'}</td></tr>`);
- h+='</table>';const pr=its.filter(x=>x.cnt>1);if(pr.length)h+=`<p class="sub">⚠ 促銷要買到 ${pr.map(x=>`商品 ${x.n} ${x.cnt} 件`).join('、')} 才有這個單價，只買 1 件不算。用不完、會過期的東西，便宜也別多買。</p>`;
+ its.sort((a,b)=>a.u-b.u);const b=its[0],w=its[its.length-1];
+ let h=`<div class="sub">最划算的是</div><div class="big">${esc(b.n)}</div><div class="sub">${b.txt}，${u.pl} ${fmt(b.u*u.per,2)} 元</div>`;
+ h+=`<div class="kpis">`+its.map(x=>`<div class="kpi ${x===b?'hot':''}"><small>${esc(x.n)}</small><b>${fmt(x.u*u.per,2)} 元</b><small>${u.pl}・${x===b?'最便宜':'貴 '+fmt((x.u/b.u-1)*100,1)+'%'}</small></div>`).join('')+`</div>`;
+ if(w!==b){const same=w.cost/w.u;h+=`<p>同樣的量，買「${esc(b.n)}」比「${esc(w.n)}」大約省 <b>${fmt((w.u-b.u)*same)} 元</b>。</p>`}
+ const pr=its.filter(x=>x.cnt>1);if(pr.length)h+=`<p class="sub">⚠ 促銷要買到 ${pr.map(x=>`${esc(x.n)} ${x.cnt} 件`).join('、')} 才有這個單價，只買 1 件不算。用不完、會過期的東西，便宜也別多買。</p>`;
  show(h)}
+setUnit();
 
 (function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
  const up=()=>{const v=e.value.trim();if(!v){t.textContent='可輸入 2017/3/1、20170301 或民國 106/3/1';t.style.color='';return}const d=parseDate(v);
