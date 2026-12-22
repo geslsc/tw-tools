@@ -321,12 +321,20 @@ $('members').addEventListener('click',e=>{const t=e.target,S=T();
 $('sharers').onclick=e=>{const b=e.target,S=T();if(b.dataset.all){sel=new Set(S.members.map(m=>m.id))}else if(b.dataset.sh!==undefined){const id=b.dataset.sh;sel.has(id)?sel.delete(id):sel.add(id)}else return;drawMembers()};
 function resetForm(){clearExtra();editId=null;$('it').value='';$('am').value='';$('adde').textContent='記下這筆';$('cancele').style.display='none';$('formtitle').textContent='記一筆花費'}
 $('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const it=$('it'),v=it.value.trim(),k=NK[q];if(kind===k){setKind('');if(v===q)it.value='';return}if(!v||NK[v])it.value=q;setKind(k);jumpTo($('am'))};
-// 自動跳到欄位：先把欄位放到畫面上方（標題列下面），再叫出鍵盤；手機看到欄位沒被蓋住，就不會再推一次
+// 自動跳到欄位（手機）：iPhone 如果在同一瞬間「捲動＋叫出鍵盤」，會用舊位置再推一次畫面，造成亂跳。
+// 所以先讓一個固定在目標位置的隱形輸入格叫出鍵盤，頁面捲好之後，再把游標交給真正的欄位。
 const headB=()=>{const h=document.querySelector('header.top');return h?Math.max(0,h.getBoundingClientRect().bottom):0},touch=()=>matchMedia('(pointer:coarse)').matches;
-function jumpTo(e){if(!e)return;if(touch()){const y=e.getBoundingClientRect().top-headB()-80;window.scrollBy({top:y,behavior:'instant'})}e.focus({preventScroll:true})}
-// 直接打開網站時（不是包在別的頁面裡），鍵盤出來後再檢查一次；真的被蓋住才移動
-if(window.visualViewport&&window.top===window.self&&touch()){const V=window.visualViewport;let tm=0;V.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{const e=document.activeElement;if(!e||e.tagName!=='INPUT'||!$('splitapp').contains(e)||V.height>innerHeight-120)return;
- const b=e.getBoundingClientRect(),t=b.top-V.offsetTop,hb=Math.max(0,headB()-V.offsetTop);if(t<hb||b.bottom-V.offsetTop>V.height-8)window.scrollBy({top:t-hb-80,behavior:'instant'})},250)})}
+const VV=window.visualViewport,KBAR=70; // KBAR：iPhone 鍵盤上方那條浮動工具列的高度
+function fixPos(e){if(!e||document.activeElement!==e)return;const o=VV?VV.offsetTop:0,H=VV?VV.height:innerHeight,kb=H<innerHeight-120,b=e.getBoundingClientRect(),t=b.top-o,hb=Math.max(0,headB()-o);
+ if(t<hb+4||(kb&&b.bottom-o>H-KBAR))window.scrollBy({top:t-hb-80,behavior:'instant'})}
+function jumpTo(e){if(!e)return;if(!touch()){e.focus();return}
+ const old=document.getElementById('kbghost');if(old)old.remove();
+ const top=headB()+80,g=document.createElement('input');g.id='kbghost';g.type='text';g.inputMode=e.inputMode||'text';g.tabIndex=-1;g.autocomplete='off';g.setAttribute('aria-hidden','true');
+ g.style.cssText=`position:fixed;top:${top}px;left:24px;width:60px;height:44px;opacity:0;font-size:16px;border:0;padding:0;pointer-events:none;z-index:-1`;
+ document.body.appendChild(g);g.focus({preventScroll:true});window.scrollBy({top:e.getBoundingClientRect().top-top,behavior:'instant'});
+ setTimeout(()=>{if(document.activeElement===g){e.focus({preventScroll:true});if(g.value){e.value+=g.value;e.dispatchEvent(new Event('input',{bubbles:true}))}}g.remove();if(window.top===window.self)setTimeout(()=>fixPos(e),650)},150)}
+// 自己點欄位時由手機處理；鍵盤出來後只檢查一次，真的被蓋住才移動（包在別的頁面裡時不處理）
+if(VV&&window.top===window.self&&touch()){let tm=0;VV.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{const e=document.activeElement;if(e&&e.tagName==='INPUT'&&$('splitapp').contains(e))fixPos(e)},300)})}
 $('svc').onclick=e=>{const v=e.target.dataset.sv;if(v!==undefined)setSv(v)};
 $('kbox').addEventListener('input',e=>{const k=e.target.dataset.d;if(k==='qty'||k==='unit'){const v=Math.round(nv($('d_qty').value)*nv($('d_unit').value));if(v>0)$('am').value=v}calcForm()});
 $('am').addEventListener('input',calcForm);
