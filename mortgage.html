@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>房貸試算｜本息平均攤還 每月月付金、總利息 計算（含寬限期）</title><meta name="description" content="輸入貸款金額、年利率與年期，算出每月房貸月付金與總利息，可設定寬限期，買房前先算清楚。">
+<title>房貸試算｜月付金、本金利息走勢、提前還款能省多少、收入負擔比</title><meta name="description" content="輸入貸款金額、利率與年期，算出每月房貸和總利息；再看每 5 年本金利息的變化、提前還一筆錢能省多少利息，以及以你的收入來說負擔重不重。">
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/mortgage.html">
-<meta property="og:title" content="房貸試算｜本息平均攤還 每月月付金、總利息 計算（含寬限期）"><meta property="og:description" content="輸入貸款金額、年利率與年期，算出每月房貸月付金與總利息，可設定寬限期，買房前先算清楚。"><meta property="og:type" content="website">
+<meta property="og:title" content="房貸試算｜月付金、本金利息走勢、提前還款能省多少、收入負擔比"><meta property="og:description" content="輸入貸款金額、利率與年期，算出每月房貸和總利息；再看每 5 年本金利息的變化、提前還一筆錢能省多少利息，以及以你的收入來說負擔重不重。"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "房貸試算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入貸款金額、年利率與年期，算出每月房貸月付金與總利息，可設定寬限期，買房前先算清楚。"}</script>
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "房貸試算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入貸款金額、利率與年期，算出每月房貸和總利息；再看每 5 年本金利息的變化、提前還一筆錢能省多少利息，以及以你的收入來說負擔重不重。"}</script>
 </head><body>
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
-<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 房貸試算</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div><h1>房貸試算</h1></div></div><p class="lead">輸入貸款金額、年利率與年期，算出每月房貸月付金與總利息，可設定寬限期，買房前先算清楚。</p>
+<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 房貸試算</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div><h1>房貸試算</h1></div></div><p class="lead">輸入貸款金額、利率與年期，算出每月房貸和總利息；再看每 5 年本金利息的變化、提前還一筆錢能省多少利息，以及以你的收入來說負擔重不重。</p>
 <div class="card">
+<div class="step"><b>1</b>貸款條件</div>
 <div class="row">
  <div><label for="amt">貸款金額（萬元）</label><input id="amt" inputmode="decimal" placeholder="例如 1000"><small class="hint">單位是「萬」，貸 1,200 萬就填 1200</small></div>
  <div><label for="rate">年利率（%）</label><input id="rate" inputmode="decimal" placeholder="例如 2.2"></div>
@@ -17,8 +18,15 @@
  <div><label for="grace">寬限期（年）</label><input id="grace" inputmode="numeric" value="0"><small class="hint">沒有寬限期填 0</small></div>
 </div>
 <div class="chips"><button type="button" data-set="yrs=20">20 年</button><button type="button" data-set="yrs=30">30 年</button><button type="button" data-set="yrs=40">40 年</button><button type="button" data-set="grace=0">無寬限期</button><button type="button" data-set="grace=3">寬限 3 年</button><button type="button" data-set="grace=5">寬限 5 年</button></div>
-<button onclick="calc()">計算</button>
-<div class="result" id="out"><span class="sub">輸入後按「計算」。</span></div>
+<div class="step"><b>2</b>負擔得起嗎？（選填）</div>
+<div class="row"><div><label for="inc">家庭每月收入（元）</label><input id="inc" inputmode="decimal" placeholder="例如 90000" data-opt></div></div>
+<div class="step"><b>3</b>想提前還款？（選填）</div>
+<div class="row">
+ <div><label for="pyr">第幾年後還</label><input id="pyr" inputmode="numeric" placeholder="例如 5" data-opt></div>
+ <div><label for="pamt">一次還多少（萬元）</label><input id="pamt" inputmode="decimal" placeholder="例如 100" data-opt></div>
+ <div><label for="pmode">還完之後</label><select id="pmode"><option value="term">年期不變，月付變少</option><option value="pay">月付不變，提早還完</option></select></div>
+</div>
+<div class="result" id="out"><span class="sub">填貸款金額和利率就會自動計算。</span></div>
 <p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
 <div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Fmortgage.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
 <div class="ad-slot" aria-hidden="true">廣告</div>
@@ -41,8 +49,12 @@ const $=id=>document.getElementById(id);
 const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
 const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
 const show=(html)=>{$('out').innerHTML=html};
-const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-const parseDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+String(t.getDate()).padStart(2,'0')};
+const parseDate=v=>{if(!v)return null;let s=String(v).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^民國\s*/,'').replace(/[年月.\-－／\s]+/g,'/').replace(/日$/,'').replace(/\/+$/,'');
+ let y,m,d;const p=s.split('/');
+ if(p.length===1){const t=p[0];if(/^\d{8}$/.test(t)){y=+t.slice(0,4);m=+t.slice(4,6);d=+t.slice(6)}else if(/^\d{7}$/.test(t)){y=+t.slice(0,3);m=+t.slice(3,5);d=+t.slice(5)}else if(/^\d{6}$/.test(t)){y=+t.slice(0,2);m=+t.slice(2,4);d=+t.slice(4)}else return null}
+ else if(p.length===3&&p.every(x=>/^\d+$/.test(x))){[y,m,d]=p.map(Number)}else return null;
+ if(y<1000)y+=1911;if(y<1900||y>2100)return null;const r=new Date(y,m-1,d);if(r.getFullYear()!==y||r.getMonth()!==m-1||r.getDate()!==d)return null;return r};
 const DAY=86400000;
 const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
 const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
@@ -54,22 +66,48 @@ function lunar(d){
   return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
 }
 
-function pmt(P,r,n){return r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)}
+function pmt(P,r,n){return n<=0?0:(r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1))}
+function sched(P,r,N,G,pre){// 每月 [本金,利息]
+ let B=P,rows=[],pay=pmt(P,r,N-G),newPay=null,endM=N;
+ for(let m=1;m<=N;m++){const it=B*r;const pr=m<=G?0:Math.min(B,pay-it);B-=pr;rows.push([pr,it]);
+  if(pre&&m===pre.m){const before=B;B=Math.max(0,B-pre.x);rows[rows.length-1][0]+=before-B;if(pre.mode==='term'&&B>0.5){pay=pmt(B,r,N-m)}newPay=pay}
+  if(m>G&&B<=0.5){endM=m;break}}
+ return {rows,interest:rows.reduce((s,x)=>s+x[1],0),pay:pmt(P,r,N-G),newPay,endM}}
 function calc(){const amt=num('amt'),rate=num('rate'),yrs=Math.floor(num('yrs')||0),g=Math.floor(num('grace')||0);
- if(!amt||rate===null||rate<0||yrs<1||g<0||g>=yrs){show('<span class="note">請確認金額、利率、年期；寬限期要小於年期</span>');return}
- const P=amt*10000,r=rate/100/12,n=(yrs-g)*12;const interestOnly=P*r;const m=pmt(P,r,n);
- const total=interestOnly*g*12+m*n;const interest=total-P;
+ if(!amt||rate===null||rate<0||yrs<1){show('<span class="sub">填貸款金額和利率就會自動計算。</span>');return}
+ if(g<0||g>=yrs){show('<span class="err">寬限期要小於貸款年期</span>');return}
+ const P=amt*10000,r=rate/100/12,N=yrs*12,G=g*12;const base=sched(P,r,N,G,null);const io=P*r;
  let h='';
- if(g>0){h+=`<div class="sub">寬限期 ${g} 年內，每月只繳利息</div><div class="big">${fmt(interestOnly)} 元/月</div><div class="sub" style="margin-top:8px">寬限期後 ${yrs-g} 年，每月本息</div><div class="big">${fmt(m)} 元/月</div>`}
- else{h+=`<div class="big">每月 ${fmt(m)} 元</div>`}
- h+=`<table><tr><td>貸款本金</td><td>${fmt(P)} 元</td></tr><tr><td>總利息</td><td>${fmt(interest)} 元</td></tr><tr><th>總還款</th><th>${fmt(total)} 元</th></tr></table>`;
+ if(g>0)h+=`<div class="sub">寬限期 ${g} 年內每月只繳利息</div><div class="big">${fmt(io)} 元/月</div><div class="sub" style="margin-top:6px">寬限期後每月本息</div><div class="big">${fmt(base.pay)} 元/月</div>`;
+ else h+=`<div class="sub">每月要繳</div><div class="big">${fmt(base.pay)} 元</div>`;
+ h+=`<div class="kpis"><div class="kpi"><small>貸款本金</small><b>${fmt(P)} 元</b></div><div class="kpi"><small>總利息</small><b>${fmt(base.interest)} 元</b></div><div class="kpi"><small>總共要還</small><b>${fmt(P+base.interest)} 元</b></div></div>`;
+ // 每 5 年本金/利息
+ const grp=[];for(let i=0;i<base.rows.length;i+=60){const sl=base.rows.slice(i,i+60);grp.push([i/12+1,Math.min((i+60)/12,yrs),sl.reduce((s,x)=>s+x[0],0),sl.reduce((s,x)=>s+x[1],0)])}
+ const mx=Math.max(...grp.map(x=>x[2]+x[3]));
+ h+=`<h3>每 5 年繳的錢，本金和利息各多少</h3><div class="legend"><span><i style="background:var(--accent)"></i>本金</span><span><i style="background:var(--warm)"></i>利息</span></div><div class="bars">`+grp.map(x=>`<div class="bar"><span>第 ${x[0]}～${x[1]} 年</span><div class="track" style="width:${((x[2]+x[3])/mx*100).toFixed(1)}%" title="本金 ${fmt(x[2])}、利息 ${fmt(x[3])}"><span class="p" style="width:${(x[2]/(x[2]+x[3])*100).toFixed(1)}%"></span><span class="i" style="flex:1"></span></div></div>`).join('')+`</div><p class="sub">前期繳的錢大多是利息，越後期本金比例越高，所以提前還款越早越省。</p>`;
+ // 負擔比
+ const inc=num('inc');if(inc){const ratio=Math.max(base.pay,io)/inc*100;const col=ratio<=30?'var(--accent)':ratio<=40?'var(--warm)':'var(--danger)';
+  h+=`<div class="sec"><h3 style="margin-top:0">負擔比：月付占收入 ${ratio.toFixed(1)}%</h3><div class="meter"><span style="width:${Math.min(100,ratio)}%;background:${col}"></span></div><p class="sub">${ratio<=30?'在常見建議的 1/3 以內，負擔相對安全。':ratio<=40?'超過收入 1/3，日常開銷和緊急預備金要多留意。':'超過收入 4 成，壓力很大，建議提高頭期款、延長年期或降低總價。'}</p></div>`}
+ // 提前還款
+ const py=Math.floor(num('pyr')||0),pa=num('pamt');
+ if(py&&pa){const m=py*12;
+  if(m<=G)h+=`<p class="note">提前還款的年份要在寬限期之後（第 ${g+1} 年以後）。</p>`;
+  else if(m>=N)h+=`<p class="note">提前還款的年份要在貸款年期之內。</p>`;
+  else{const pre=sched(P,r,N,G,{m,x:pa*10000,mode:$('pmode').value});const save=base.interest-pre.interest;
+   h+=`<div class="sec"><h3 style="margin-top:0">第 ${py} 年後提前還 ${fmt(pa)} 萬</h3><div class="kpis"><div class="kpi hot"><small>省下利息</small><b>${fmt(save)} 元</b></div>`+
+   ($('pmode').value==='term'?`<div class="kpi"><small>之後每月改繳</small><b>${fmt(pre.newPay||0)} 元</b></div>`:`<div class="kpi"><small>提早還完</small><b>${Math.floor((N-pre.endM)/12)} 年 ${(N-pre.endM)%12} 個月</b></div>`)+`</div><p class="sub">提前還款前，記得先問銀行有沒有違約金（綁約期），通常綁 1～3 年。</p></div>`}}
  h+=`<p class="sub">以「本息平均攤還」、固定利率試算，實際金額以銀行核定為準。</p>`;show(h)}
 
+(function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
+ const up=()=>{const v=e.value.trim();if(!v){t.textContent='可輸入 2017/3/1、20170301 或民國 106/3/1';t.style.color='';return}const d=parseDate(v);
+  if(d){t.textContent='＝ '+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日（民國 '+(d.getFullYear()-1911)+' 年）';t.style.color='var(--accent)'}else{t.textContent='看不懂這個日期，請用 2017/3/1 的格式';t.style.color='var(--danger)'}};
+ e.addEventListener('input',up);e.addEventListener('change',up);e._up=up;up()})})();
 (function(){
 const card=document.querySelector('.card');if(!card||card.querySelector('[data-custom]'))return;
 const key='twtools:'+location.pathname;
 const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
-try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const qs=new URLSearchParams(location.search);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s)||qs.has(e.id))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
 const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
 const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
 let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));

@@ -20,9 +20,10 @@
  <div><label for="am">金額（元）</label><input id="am" inputmode="decimal" placeholder="例如 2400"></div>
  <div><label for="pb">誰先付的</label><select id="pb"></select></div>
 </div>
+<div class="chips" id="quick"><button type="button" data-q="油錢">⛽ 油錢</button><button type="button" data-q="過路費">過路費</button><button type="button" data-q="停車費">停車費</button><button type="button" data-q="住宿">住宿</button><button type="button" data-q="餐費">餐費</button><button type="button" data-q="門票">門票</button></div>
 <label>分給誰</label>
 <div class="chips" id="sharers"></div>
-<details id="gasbox"><summary>開車？幫你算油錢</summary>
+<details id="gasbox"><summary>沒有加油收據？用里程估算油錢</summary><p class="sub" style="margin:8px 0 0">有加油收據的話，直接按上面的「⛽ 油錢」，填加油總金額就好。</p>
  <div class="row" style="margin-top:10px">
   <div><label for="gkm">總里程（公里）</label><input id="gkm" inputmode="decimal" placeholder="例如 300"></div>
   <div><label for="geff">油耗（公里/公升）</label><input id="geff" inputmode="decimal" placeholder="例如 12"></div>
@@ -49,7 +50,7 @@
 <p>假設 A 欠 B 500、B 又欠 C 500，其實只要 A 直接轉 500 給 C 就結清了。本工具會自動幫你把這種來回抵銷掉，大家少轉幾次帳。</p>
 <h2>常見問題</h2>
 <h3>有人只吃一部分怎麼辦？</h3><p>把那筆拆成兩筆記：共同的部分分給全部人，他另外點的部分只分給他自己。</p>
-<h3>開車的人要不要分油錢？</h3><p>看大家約定。展開「開車？幫你算油錢」，填里程、油耗、油價就會自動算好，記成一筆分給乘客即可；想讓駕駛免付，就把駕駛從「分給誰」取消。</p>
+<h3>油錢怎麼記？</h3><p>有加油收據最簡單：按「⛽ 油錢」，填這趟加油的總金額，記成一筆分給大家。沒有收據的話，展開「用里程估算油錢」，填里程、油耗、油價就會算好。想讓駕駛免付，就把駕駛從「分給誰」取消。</p>
 <h3>需要下載 App 嗎？</h3><p>不用。手機瀏覽器打開就能用，也可以加到手機主畫面，下次一鍵打開。</p>
 </article>
 <div class="ad-slot" aria-hidden="true">廣告</div>
@@ -60,8 +61,12 @@ const $=id=>document.getElementById(id);
 const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
 const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
 const show=(html)=>{$('out').innerHTML=html};
-const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-const parseDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+String(t.getDate()).padStart(2,'0')};
+const parseDate=v=>{if(!v)return null;let s=String(v).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^民國\s*/,'').replace(/[年月.\-－／\s]+/g,'/').replace(/日$/,'').replace(/\/+$/,'');
+ let y,m,d;const p=s.split('/');
+ if(p.length===1){const t=p[0];if(/^\d{8}$/.test(t)){y=+t.slice(0,4);m=+t.slice(4,6);d=+t.slice(6)}else if(/^\d{7}$/.test(t)){y=+t.slice(0,3);m=+t.slice(3,5);d=+t.slice(5)}else if(/^\d{6}$/.test(t)){y=+t.slice(0,2);m=+t.slice(2,4);d=+t.slice(4)}else return null}
+ else if(p.length===3&&p.every(x=>/^\d+$/.test(x))){[y,m,d]=p.map(Number)}else return null;
+ if(y<1000)y+=1911;if(y<1900||y>2100)return null;const r=new Date(y,m-1,d);if(r.getFullYear()!==y||r.getMonth()!==m-1||r.getDate()!==d)return null;return r};
 const DAY=86400000;
 const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
 const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
@@ -124,13 +129,19 @@ $('copytxt').onclick=function(){if(S.members.length<2||!S.exp.length)return;cons
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>prompt('複製以下文字：',t));else prompt('複製以下文字：',t)};
 let clrArm=false;$('clr').onclick=function(){if(!clrArm){clrArm=true;this.textContent='再按一次確認清空';setTimeout(()=>{clrArm=false;this.textContent='清空重來'},3000);return}
  S={members:[],exp:[]};sel=new Set();clrArm=false;this.textContent='清空重來';draw()};
+$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;$('it').value=q;$('am').focus()};
 draw();
 
+(function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
+ const up=()=>{const v=e.value.trim();if(!v){t.textContent='可輸入 2017/3/1、20170301 或民國 106/3/1';t.style.color='';return}const d=parseDate(v);
+  if(d){t.textContent='＝ '+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日（民國 '+(d.getFullYear()-1911)+' 年）';t.style.color='var(--accent)'}else{t.textContent='看不懂這個日期，請用 2017/3/1 的格式';t.style.color='var(--danger)'}};
+ e.addEventListener('input',up);e.addEventListener('change',up);e._up=up;up()})})();
 (function(){
 const card=document.querySelector('.card');if(!card||card.querySelector('[data-custom]'))return;
 const key='twtools:'+location.pathname;
 const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
-try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const qs=new URLSearchParams(location.search);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s)||qs.has(e.id))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
 const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
 const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
 let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));

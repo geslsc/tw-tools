@@ -1,28 +1,33 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>加班費試算｜平日、休息日、國定假日、例假日加班費怎麼算（勞基法第 24 條）</title><meta name="description" content="輸入月薪或時薪、加班日類型與時數，依勞動基準法自動算出加班費，並列出每一段時數的計算方式。">
+<title>加班費試算｜整月加班費一次算，檢查薪資單有沒有少給（勞基法第 24 條）</title><meta name="description" content="把這個月的加班一筆一筆填進來（平日、休息日、國定假日都可以），一次算出應領的加班費；再填薪資單上實際領到的金額，馬上知道公司有沒有少給、少多少，以及該怎麼處理。">
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/overtime.html">
-<meta property="og:title" content="加班費試算｜平日、休息日、國定假日、例假日加班費怎麼算（勞基法第 24 條）"><meta property="og:description" content="輸入月薪或時薪、加班日類型與時數，依勞動基準法自動算出加班費，並列出每一段時數的計算方式。"><meta property="og:type" content="website">
+<meta property="og:title" content="加班費試算｜整月加班費一次算，檢查薪資單有沒有少給（勞基法第 24 條）"><meta property="og:description" content="把這個月的加班一筆一筆填進來（平日、休息日、國定假日都可以），一次算出應領的加班費；再填薪資單上實際領到的金額，馬上知道公司有沒有少給、少多少，以及該怎麼處理。"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "加班費試算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入月薪或時薪、加班日類型與時數，依勞動基準法自動算出加班費，並列出每一段時數的計算方式。"}</script>
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "加班費試算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "把這個月的加班一筆一筆填進來（平日、休息日、國定假日都可以），一次算出應領的加班費；再填薪資單上實際領到的金額，馬上知道公司有沒有少給、少多少，以及該怎麼處理。"}</script>
 </head><body>
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
-<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 加班費試算</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></div><div><h1>加班費試算</h1></div></div><p class="lead">輸入月薪或時薪、加班日類型與時數，依勞動基準法自動算出加班費，並列出每一段時數的計算方式。</p>
+<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 加班費試算</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></div><div><h1>加班費試算</h1></div></div><p class="lead">把這個月的加班一筆一筆填進來（平日、休息日、國定假日都可以），一次算出應領的加班費；再填薪資單上實際領到的金額，馬上知道公司有沒有少給、少多少，以及該怎麼處理。</p>
 <div class="card">
-<div class="tabs" id="paytype"><button class="on" data-t="m">月薪制</button><button data-t="h">時薪制</button></div>
-<div class="row">
- <div><label for="pay" id="lpay">月薪（元）</label><input id="pay" inputmode="decimal" placeholder="例如 36000"><small class="hint">固定每月領的津貼、全勤獎金也要加進去</small></div>
- <div><label for="dt">加班的日子</label><select id="dt"><option value="w">平日（正常上班日）</option><option value="r">休息日（通常是週六）</option><option value="h">國定假日／特休日</option><option value="x">例假日（通常是週日）</option></select></div>
- <div><label for="hr" id="lhr">加班時數（下班後多做幾小時）</label><input id="hr" inputmode="decimal" placeholder="例如 2 或 1.5"><small class="hint">30 分鐘填 0.5</small></div>
+<div id="otapp" data-custom>
+<div class="tabs" id="paytype"><button type="button" data-t="m">月薪制</button><button type="button" data-t="h">時薪制</button></div>
+<div class="row"><div><label for="pay" id="lpay">月薪（元）</label><input id="pay" inputmode="decimal" placeholder="例如 36000"><small class="hint" id="payhint">固定每月領的津貼、全勤獎金也要加進去</small></div></div>
+<div class="step"><b>1</b>這個月的加班紀錄</div>
+<div id="rows"></div>
+<small class="hint">平日填「下班後多做幾小時」；休息日、國定假日填「當天總共做幾小時」。同樣的加班有好幾次，就填在「次」，例如平日加班 2 小時做了 8 次。</small>
+<p><button type="button" class="ghost" id="addrow">＋ 再加一種加班</button></p>
+<div class="step"><b>2</b>檢查薪資單（選填）</div>
+<div class="row"><div><label for="paid">薪資單上公司實際給的加班費（元）</label><input id="paid" inputmode="decimal" placeholder="填了幫你檢查有沒有少給"></div></div>
+<div class="result" id="out"></div>
 </div>
-<div class="chips"><button type="button" data-set="hr=1">1 小時</button><button type="button" data-set="hr=2">2 小時</button><button type="button" data-set="hr=4">4 小時</button><button type="button" data-set="hr=8">8 小時</button></div>
-<button onclick="calc()">計算</button>
-<div class="result" id="out"><span class="sub">輸入後按「計算」。</span></div>
 <p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
 <div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Fovertime.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
 <div class="ad-slot" aria-hidden="true">廣告</div>
 <article>
+<h2>怎麼用：一次算整個月</h2>
+<ol><li>選月薪制或時薪制，填薪水。</li><li>把這個月的加班分類填進來，例如「平日 2 小時 × 8 次」「休息日 8 小時 × 2 次」。</li><li>填薪資單上實際領到的加班費，馬上知道有沒有少給。</li></ol>
+
 <h2>加班費怎麼算？</h2>
 <p>先算出「平日每小時工資」，再依加班的日子和時數乘上法定倍率。月薪制的平日每小時工資 = 月薪 ÷ 30 ÷ 8。月薪裡如果有每月固定發的獎金（例如全勤獎金），也要算進去。</p>
 <table><tr><th>加班日</th><th>時段</th><th>倍率</th></tr>
@@ -44,8 +49,12 @@ const $=id=>document.getElementById(id);
 const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
 const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
 const show=(html)=>{$('out').innerHTML=html};
-const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-const parseDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+String(t.getDate()).padStart(2,'0')};
+const parseDate=v=>{if(!v)return null;let s=String(v).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^民國\s*/,'').replace(/[年月.\-－／\s]+/g,'/').replace(/日$/,'').replace(/\/+$/,'');
+ let y,m,d;const p=s.split('/');
+ if(p.length===1){const t=p[0];if(/^\d{8}$/.test(t)){y=+t.slice(0,4);m=+t.slice(4,6);d=+t.slice(6)}else if(/^\d{7}$/.test(t)){y=+t.slice(0,3);m=+t.slice(3,5);d=+t.slice(5)}else if(/^\d{6}$/.test(t)){y=+t.slice(0,2);m=+t.slice(2,4);d=+t.slice(4)}else return null}
+ else if(p.length===3&&p.every(x=>/^\d+$/.test(x))){[y,m,d]=p.map(Number)}else return null;
+ if(y<1000)y+=1911;if(y<1900||y>2100)return null;const r=new Date(y,m-1,d);if(r.getFullYear()!==y||r.getMonth()!==m-1||r.getDate()!==d)return null;return r};
 const DAY=86400000;
 const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
 const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
@@ -57,31 +66,53 @@ function lunar(d){
   return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
 }
 
-let pt='m';
-document.querySelectorAll('#paytype button').forEach(b=>b.onclick=()=>{pt=b.dataset.t;document.querySelectorAll('#paytype button').forEach(x=>x.classList.toggle('on',x===b));$('lpay').textContent=pt==='m'?'月薪（元）':'時薪（元）';$('pay').value='';$('pay').placeholder=pt==='m'?'例如 36000':'例如 196';$('pay').focus();show('<span class="sub">請輸入'+(pt==='m'?'月薪':'時薪')+'。</span>')});
-$('dt').onchange=()=>{$('lhr').textContent=$('dt').value==='w'?'加班時數（下班後多做幾小時）':'當天實際工作時數'};
+const TYPES={w:'平日',r:'休息日（通常週六）',h:'國定假日／特休日',x:'例假日（通常週日）'};
+let pt='m',rows=[{t:'w',h:'',n:1}];const KEY='twtools:ot';
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v){pt=v.pt==='h'?'h':'m';if(Array.isArray(v.rows)&&v.rows.length)rows=v.rows;$('pay').value=v.pay||'';$('paid').value=v.paid||''}}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({pt,rows,pay:$('pay').value,paid:$('paid').value}))}catch(_){}};
 function seg(h,a,b){return Math.max(0,Math.min(h,b)-a)}
-function calc(){const pay=num('pay'),h=num('hr'),t=$('dt').value;
- if(!pay||pay<=0||h===null||h<=0){show('<span class="note">請輸入薪資與時數</span>');return}
- const hw=pt==='m'?pay/30/8:pay;const rows=[];let warn='';
- if(t==='w'){if(h>4)warn='平日正常工時加上加班，一天不得超過 12 小時（加班最多 4 小時）。';
-  rows.push(['第 1～2 小時',seg(h,0,2),4/3,'4/3'],['第 3～4 小時',seg(h,2,4),5/3,'5/3'])}
- else if(t==='r'){if(h>12)warn='休息日出勤一天不得超過 12 小時。';
-  rows.push(['第 1～2 小時',seg(h,0,2),4/3,'1 又 1/3'],['第 3～8 小時',seg(h,2,8),5/3,'1 又 2/3'],['第 9～12 小時',seg(h,8,12),8/3,'2 又 2/3'])}
- else if(t==='h'){if(h>12)warn='一天工作不得超過 12 小時。';
-  rows.push(['8 小時內（加發一日工資）',h>0?8:0,1,'加倍發給'],['第 9～10 小時',seg(h,8,10),4/3,'4/3'],['第 11～12 小時',seg(h,10,12),5/3,'5/3'])}
- else{warn='例假日原則上不得要求出勤，只有天災、事變或突發事件才可以，而且事後必須補假休息。';
-  rows.push(['當日（加發一日工資）',8,1,'加倍發給'])}
- let total=0,tb='<table><tr><th>時段</th><th>時數</th><th>倍率</th><th>金額</th></tr>';
- rows.filter(r=>r[1]>0).forEach(r=>{const amt=hw*r[1]*r[2];total+=amt;tb+=`<tr><td>${r[0]}</td><td>${+r[1].toFixed(2)}</td><td>${r[3]}</td><td>${fmt(amt)} 元</td></tr>`});
- tb+='</table>';
- show(`<div class="big">加班費 ${fmt(total)} 元</div><div class="sub">平日每小時工資 ${fmt(hw,1)} 元${pt==='m'?'（月薪 ÷ 30 ÷ 8）':''}</div>${tb}${warn?`<p class="note">${warn}</p>`:''}<p class="sub">這是另外加發在原本薪資之外的金額。</p>`)}
+function one(t,h){const p=[];let w='';
+ if(t==='w'){if(h>4)w='平日加班一天最多 4 小時（正常工時加加班不得超過 12 小時）。';p.push([seg(h,0,2),4/3],[seg(h,2,4),5/3])}
+ else if(t==='r'){if(h>12)w='休息日出勤一天不得超過 12 小時。';p.push([seg(h,0,2),4/3],[seg(h,2,8),5/3],[seg(h,8,12),8/3])}
+ else if(t==='h'){if(h>12)w='一天工作不得超過 12 小時。';p.push([8,1],[seg(h,8,10),4/3],[seg(h,10,12),5/3])}
+ else{w='例假日原則上不得要求出勤，只有天災、事變或突發事件才可以，事後必須補假。';p.push([8,1])}
+ return [p.reduce((s,x)=>s+x[0]*x[1],0),w]}
+function drawTabs(){document.querySelectorAll('#paytype button').forEach(x=>x.classList.toggle('on',x.dataset.t===pt));$('lpay').textContent=pt==='m'?'月薪（元）':'時薪（元）';$('pay').placeholder=pt==='m'?'例如 36000':'例如 196';$('payhint').textContent=pt==='m'?'固定每月領的津貼、全勤獎金也要加進去':'填你的時薪'}
+function drawRows(){$('rows').innerHTML=rows.map((r,i)=>`<div class="otrow"><select data-i="${i}" data-k="t" aria-label="加班的日子">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}"${r.t===k?' selected':''}>${v}</option>`).join('')}</select><input data-i="${i}" data-k="h" inputmode="decimal" placeholder="時數" value="${r.h}" aria-label="時數"><span>小時 ×</span><input data-i="${i}" data-k="n" inputmode="numeric" value="${r.n}" aria-label="次數"><span>次</span>${rows.length>1?`<button type="button" class="plain" data-del="${i}">刪除</button>`:''}</div>`).join('')}
+function calc(){save();const pay=num('pay');
+ if(!pay||pay<=0){show('<span class="sub">先填'+(pt==='m'?'月薪':'時薪')+'，再填加班紀錄。</span>');return}
+ const hw=pt==='m'?pay/30/8:pay;let total=0,ws=new Set(),tb='',hrs=0,any=false;
+ rows.forEach(r=>{const h=parseFloat(r.h),n=Math.max(0,Math.floor(parseFloat(r.n)||0));if(!(h>0)||!n)return;any=true;
+  const [mult,w]=one(r.t,h);if(w)ws.add(w);const amt=hw*mult*n;total+=amt;if(r.t==='w'||r.t==='r')hrs+=h*n;
+  tb+=`<tr><td>${TYPES[r.t].replace(/（.*）/,'')}</td><td>${+h.toFixed(2)} 小時 × ${n} 次</td><td>${fmt(amt)} 元</td></tr>`});
+ if(!any){show('<span class="sub">填入加班時數就會自動計算。</span>');return}
+ if(hrs>46)ws.add(`你這個月平日加休息日共加班 ${+hrs.toFixed(1)} 小時。一般規定每月加班上限是 46 小時（經工會或勞資會議同意，才能 3 個月合計不超過 138 小時）。`);
+ let h=`<div class="sub">這個月應領加班費</div><div class="big">${fmt(total)} 元</div><div class="sub">平日每小時工資 ${fmt(hw,1)} 元${pt==='m'?'（月薪 ÷ 30 ÷ 8）':''}</div><table>${tb}</table>`;
+ const paid=num('paid');
+ if(paid!==null){const diff=total-paid;
+  if(diff>1)h+=`<div class="kpis"><div class="kpi hot"><small>公司可能少給</small><b>${fmt(diff)} 元</b></div></div>
+  <h3>少給了怎麼辦？</h3><ol><li><b>先確認算法</b>：問人資是怎麼算的，有沒有把加班換成補休、或是月薪裡已經約定包含加班費。</li><li><b>保留證據</b>：打卡紀錄、排班表、薪資單、主管要求加班的訊息都截圖存好。</li><li><b>申訴</b>：談不攏可以打勞動部 <b>1955</b> 專線諮詢，或向工作地的勞工局申訴、申請勞資爭議調解。加班費的請求權時效是 5 年。</li></ol>`;
+  else h+=`<div class="kpis"><div class="kpi"><small>檢查結果</small><b>有給足 ✓</b></div></div>`}
+ [...ws].forEach(w=>h+=`<p class="note">⚠ ${w}</p>`);
+ h+='<p class="sub">這是另外加發在原本薪資之外的金額。試算僅供參考。</p>';show(h)}
+document.querySelectorAll('#paytype button').forEach(b=>b.onclick=()=>{if(pt===b.dataset.t)return;pt=b.dataset.t;$('pay').value='';drawTabs();$('pay').focus();calc()});
+$('rows').addEventListener('input',e=>{const i=e.target.dataset.i,k=e.target.dataset.k;if(i===undefined)return;rows[+i][k]=e.target.value;calc()});
+$('rows').addEventListener('change',e=>{const i=e.target.dataset.i,k=e.target.dataset.k;if(i===undefined)return;rows[+i][k]=e.target.value;calc()});
+$('rows').addEventListener('click',e=>{const i=e.target.dataset.del;if(i===undefined)return;rows.splice(+i,1);drawRows();calc()});
+$('addrow').onclick=()=>{rows.push({t:'r',h:'',n:1});drawRows();calc();const ins=$('rows').querySelectorAll('input[data-k="h"]');ins[ins.length-1].focus()};
+$('pay').addEventListener('input',calc);$('paid').addEventListener('input',calc);
+drawTabs();drawRows();calc();
 
+(function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
+ const up=()=>{const v=e.value.trim();if(!v){t.textContent='可輸入 2017/3/1、20170301 或民國 106/3/1';t.style.color='';return}const d=parseDate(v);
+  if(d){t.textContent='＝ '+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日（民國 '+(d.getFullYear()-1911)+' 年）';t.style.color='var(--accent)'}else{t.textContent='看不懂這個日期，請用 2017/3/1 的格式';t.style.color='var(--danger)'}};
+ e.addEventListener('input',up);e.addEventListener('change',up);e._up=up;up()})})();
 (function(){
 const card=document.querySelector('.card');if(!card||card.querySelector('[data-custom]'))return;
 const key='twtools:'+location.pathname;
 const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
-try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const qs=new URLSearchParams(location.search);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s)||qs.has(e.id))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
 const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
 const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
 let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));

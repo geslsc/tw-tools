@@ -101,3 +101,23 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 footer a{color:var(--muted);margin-right:12px}
 @media (max-width:480px){h1,.hero h1{font-size:24px}.result .big{font-size:25px}.card{padding:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.otrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fafcfa;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.otrow select{flex:1 1 100%}.otrow input{width:76px;flex:none}.otrow span{font-size:14px;color:var(--muted)}
+.days{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 4px}
+.days i{font-style:normal;width:30px;height:34px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.1;background:var(--accent-soft);color:var(--accent-2)}
+.days i b{font-size:13px}.days i.lv{background:var(--warm);color:#fff}
+.plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.plan .ph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.plan .ph b{font-size:18px}
+.plan .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.plan .acts a,.plan .acts button{font-size:14px;min-height:38px;padding:7px 12px;border-radius:10px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-weight:700;border:0;display:inline-flex;align-items:center}
+.legend{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.bars{margin-top:8px}.bar{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.bar>span{white-space:nowrap}.bar .track{display:flex;height:18px;border-radius:6px;overflow:hidden;background:var(--line)}
+.bar .p{background:var(--accent)}.bar .i{background:var(--warm)}
+.meter{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0}.meter span{display:block;height:100%}
+.sec{border-top:1px dashed var(--line);margin-top:18px;padding-top:14px}
+.promo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ptable td{padding:6px 4px}.ptable input,.ptable select{padding:9px;font-size:16px}

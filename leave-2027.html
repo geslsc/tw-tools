@@ -16,6 +16,7 @@
  <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option><option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
  <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select></div>
 </div>
+<div class="legend"><span><i style="background:var(--accent-soft)"></i>本來就放假</span><span><i style="background:var(--warm)"></i>要請假的日子</span></div>
 <div class="result" id="out"></div>
 <p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
 <div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Fleave-2027.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
@@ -51,8 +52,12 @@ const $=id=>document.getElementById(id);
 const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
 const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
 const show=(html)=>{$('out').innerHTML=html};
-const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-const parseDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+String(t.getDate()).padStart(2,'0')};
+const parseDate=v=>{if(!v)return null;let s=String(v).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^民國\s*/,'').replace(/[年月.\-－／\s]+/g,'/').replace(/日$/,'').replace(/\/+$/,'');
+ let y,m,d;const p=s.split('/');
+ if(p.length===1){const t=p[0];if(/^\d{8}$/.test(t)){y=+t.slice(0,4);m=+t.slice(4,6);d=+t.slice(6)}else if(/^\d{7}$/.test(t)){y=+t.slice(0,3);m=+t.slice(3,5);d=+t.slice(5)}else if(/^\d{6}$/.test(t)){y=+t.slice(0,2);m=+t.slice(2,4);d=+t.slice(4)}else return null}
+ else if(p.length===3&&p.every(x=>/^\d+$/.test(x))){[y,m,d]=p.map(Number)}else return null;
+ if(y<1000)y+=1911;if(y<1900||y>2100)return null;const r=new Date(y,m-1,d);if(r.getFullYear()!==y||r.getMonth()!==m-1||r.getDate()!==d)return null;return r};
 const DAY=86400000;
 const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
 const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
@@ -77,18 +82,33 @@ function plans(k,mon){const n=DAYS.length,res=[];
   res.push({len:r-l+1,used,a,b,leave,names})}
  res.sort((x,y)=>y.len-x.len||x.a-y.a);const out=[];
  for(const x of res){if(out.some(p=>!(x.b<p.a||x.a>p.b)))continue;out.push(x);if(out.length>=6)break}return out}
-function calc(){const k=+$('k').value,mon=+$('mon').value;const ps=plans(k,mon);
+const ymd8=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+function strip(p){let h='';for(let d=new Date(p.a);d<=p.b;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)){const lv=p.leave.some(x=>+x===+d);h+=`<i class="${lv?'lv':''}"><b>${d.getDate()}</b>${WD[d.getDay()]}</i>`}return `<div class="days">${h}</div>`}
+function gcal(p){const end=new Date(p.b.getFullYear(),p.b.getMonth(),p.b.getDate()+1);const t=`連假 ${p.len} 天（請 ${p.used} 天）`;const det='要請假的日子：'+p.leave.map(f).join('、');
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates='+ymd8(p.a)+'/'+ymd8(end)+'&details='+encodeURIComponent(det+'\n（台灣生活小工具 2027 請假攻略）')}
+let PS=[];
+function ics(i){const p=PS[i];if(!p)return;const end=new Date(p.b.getFullYear(),p.b.getMonth(),p.b.getDate()+1);
+ const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//twtools//leave//ZH','BEGIN:VEVENT','UID:'+ymd8(p.a)+'-'+p.used+'@twtools','DTSTAMP:'+ymd8(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+ymd8(p.a),'DTEND;VALUE=DATE:'+ymd8(end),'SUMMARY:連假 '+p.len+' 天（請 '+p.used+' 天）','DESCRIPTION:要請假的日子：'+p.leave.map(f).join('、'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='連假-'+ymd8(p.a)+'.ics';document.body.appendChild(a);a.click();a.remove()}catch(_){}}
+try{const q=new URLSearchParams(location.search).get('k');if(q&&+q>=1&&+q<=8)$('k').value=String(Math.floor(+q))}catch(_){}
+function calc(){const k=+$('k').value,mon=+$('mon').value;const ps=plans(k,mon);PS=ps;
  if(!ps.length){show('<span class="sub">這個月份找不到適合的方案，換個月份試試。</span>');return}
- let h=`<div class="big">請 ${ps[0].used} 天，最多連休 ${ps[0].len} 天</div><table><tr><th>連休</th><th>期間</th><th>要請假的日子</th></tr>`;
- ps.forEach(p=>{h+=`<tr><td><b>${p.len} 天</b><div class="sub">請 ${p.used} 休 ${p.len}${p.names.length?'・'+p.names.join('、'):''}</div></td><td>${f(p.a)}～${f(p.b)}</td><td>${p.leave.map(f).join('<br>')}</td></tr>`});
- show(h+'</table><p class="sub">依政府行政機關辦公日曆表，民間企業請以公司行事曆為準。</p>')}
+ let h=`<div class="big">請 ${ps[0].used} 天，最多連休 ${ps[0].len} 天</div>`;
+ ps.forEach((p,i)=>{h+=`<div class="plan"><div class="ph"><b>連休 ${p.len} 天</b><span class="sub">請 ${p.used} 休 ${p.len}${p.names.length?'・'+p.names.join('、'):''}</span></div><div class="sub">${f(p.a)}～${f(p.b)}</div>${strip(p)}<div class="sub">要請假：${p.leave.map(f).join('、')}</div><div class="acts"><a href="${gcal(p)}" target="_blank" rel="noopener">加到 Google 日曆</a><button type="button" data-ics="${i}">下載到手機行事曆（.ics）</button></div></div>`});
+ show(h+'<p class="sub">依政府行政機關辦公日曆表，民間企業請以公司行事曆為準。</p>')}
+$('out').addEventListener('click',e=>{const i=e.target.dataset.ics;if(i!==undefined)ics(+i)});
 $('k').onchange=calc;$('mon').onchange=calc;calc();
 
+(function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
+ const up=()=>{const v=e.value.trim();if(!v){t.textContent='可輸入 2017/3/1、20170301 或民國 106/3/1';t.style.color='';return}const d=parseDate(v);
+  if(d){t.textContent='＝ '+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日（民國 '+(d.getFullYear()-1911)+' 年）';t.style.color='var(--accent)'}else{t.textContent='看不懂這個日期，請用 2017/3/1 的格式';t.style.color='var(--danger)'}};
+ e.addEventListener('input',up);e.addEventListener('change',up);e._up=up;up()})})();
 (function(){
 const card=document.querySelector('.card');if(!card||card.querySelector('[data-custom]'))return;
 const key='twtools:'+location.pathname;
 const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
-try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const qs=new URLSearchParams(location.search);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s)||qs.has(e.id))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
 const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
 const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
 let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));

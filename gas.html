@@ -1,28 +1,30 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>油錢計算機｜開車出遊油錢、過路費、停車費 分攤計算</title><meta name="description" content="輸入里程、油耗與油價，算出這趟車程的油錢，再加上過路費、停車費，自動平分給每位乘客。">
+<title>油錢分攤計算｜填加油金額或里程，算出開車出遊每人分多少</title><meta name="description" content="開車出遊的油錢、過路費、停車費怎麼分？有加油收據就直接填金額，沒有就用里程估算，自動算出每人要付多少。一群人輪流付錢的話，可以改用旅遊分帳。">
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/gas.html">
-<meta property="og:title" content="油錢計算機｜開車出遊油錢、過路費、停車費 分攤計算"><meta property="og:description" content="輸入里程、油耗與油價，算出這趟車程的油錢，再加上過路費、停車費，自動平分給每位乘客。"><meta property="og:type" content="website">
+<meta property="og:title" content="油錢分攤計算｜填加油金額或里程，算出開車出遊每人分多少"><meta property="og:description" content="開車出遊的油錢、過路費、停車費怎麼分？有加油收據就直接填金額，沒有就用里程估算，自動算出每人要付多少。一群人輪流付錢的話，可以改用旅遊分帳。"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "油錢分攤計算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入里程、油耗與油價，算出這趟車程的油錢，再加上過路費、停車費，自動平分給每位乘客。"}</script>
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "油錢分攤計算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "開車出遊的油錢、過路費、停車費怎麼分？有加油收據就直接填金額，沒有就用里程估算，自動算出每人要付多少。一群人輪流付錢的話，可以改用旅遊分帳。"}</script>
 </head><body>
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
-<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 油錢分攤計算</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3 20h12"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h4"/></svg></div><div><h1>油錢分攤計算</h1></div></div><p class="lead">輸入里程、油耗與油價，算出這趟車程的油錢，再加上過路費、停車費，自動平分給每位乘客。</p>
+<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 油錢分攤計算</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3 20h12"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h4"/></svg></div><div><h1>油錢分攤計算</h1></div></div><p class="lead">開車出遊的油錢、過路費、停車費怎麼分？有加油收據就直接填金額，沒有就用里程估算，自動算出每人要付多少。一群人輪流付錢的話，可以改用旅遊分帳。</p>
 <div class="card">
-<div class="row">
- <div><label for="km">單程距離（公里）</label><input id="km" inputmode="decimal" placeholder="例如 150"></div>
- <div><label for="eff">油耗（公里/公升）</label><input id="eff" inputmode="decimal" placeholder="例如 13"><small class="hint">一般轎車約 10～16，不知道就填 12</small></div>
- <div><label for="price">油價（元/公升）</label><input id="price" inputmode="decimal" placeholder="填當天油價"><small class="hint">看加油站牌價，92 或 95 無鉛</small></div>
+<div class="tabs" id="gmode"><button type="button" data-m="sum" class="on">我有加油金額</button><button type="button" data-m="km">用里程估算</button></div>
+<div class="row" id="sumbox"><div><label for="fuel">加油總金額（元）</label><input id="fuel" inputmode="decimal" placeholder="例如 1200"><small class="hint">這趟所有加油收據加起來</small></div></div>
+<div class="row" id="kmbox" style="display:none">
+ <div><label for="km">總里程（公里）</label><input id="km" inputmode="decimal" placeholder="例如 300"></div>
+ <div><label for="eff">油耗（公里/公升）</label><input id="eff" inputmode="decimal" placeholder="例如 12"><small class="hint">一般轎車約 10～16，不知道就填 12</small></div>
+ <div><label for="price">油價（元/公升）</label><input id="price" inputmode="decimal" placeholder="看加油站牌價"></div>
 </div>
 <div class="row">
  <div><label for="toll">過路費（元）</label><input id="toll" inputmode="decimal" value="0"></div>
  <div><label for="park">停車費（元）</label><input id="park" inputmode="decimal" value="0"></div>
  <div><label for="ppl">分攤人數</label><input id="ppl" inputmode="numeric" value="4"></div>
 </div>
-<p><label class="check"><input type="checkbox" id="rt" checked> 來回（距離 × 2）</label></p>
-<button onclick="calc()">計算</button>
-<div class="result" id="out"><span class="sub">輸入後按「計算」。</span></div>
+<p><label class="check"><input type="checkbox" id="drv"> 駕駛不用付（辛苦費）</label></p>
+<div class="result" id="out"><span class="sub">填好就會自動計算。</span></div>
+<p class="sub">一群人輪流付錢、還有住宿和餐費要分？用 <a href="split.html">旅遊分帳</a> 一次結清。</p>
 <p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
 <div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Fgas.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
 <div class="ad-slot" aria-hidden="true">廣告</div>
@@ -43,8 +45,12 @@ const $=id=>document.getElementById(id);
 const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
 const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
 const show=(html)=>{$('out').innerHTML=html};
-const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-const parseDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+String(t.getDate()).padStart(2,'0')};
+const parseDate=v=>{if(!v)return null;let s=String(v).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^民國\s*/,'').replace(/[年月.\-－／\s]+/g,'/').replace(/日$/,'').replace(/\/+$/,'');
+ let y,m,d;const p=s.split('/');
+ if(p.length===1){const t=p[0];if(/^\d{8}$/.test(t)){y=+t.slice(0,4);m=+t.slice(4,6);d=+t.slice(6)}else if(/^\d{7}$/.test(t)){y=+t.slice(0,3);m=+t.slice(3,5);d=+t.slice(5)}else if(/^\d{6}$/.test(t)){y=+t.slice(0,2);m=+t.slice(2,4);d=+t.slice(4)}else return null}
+ else if(p.length===3&&p.every(x=>/^\d+$/.test(x))){[y,m,d]=p.map(Number)}else return null;
+ if(y<1000)y+=1911;if(y<1900||y>2100)return null;const r=new Date(y,m-1,d);if(r.getFullYear()!==y||r.getMonth()!==m-1||r.getDate()!==d)return null;return r};
 const DAY=86400000;
 const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
 const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
@@ -56,19 +62,29 @@ function lunar(d){
   return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
 }
 
-function calc(){const km=num('km'),eff=num('eff'),pr=num('price'),toll=num('toll')||0,park=num('park')||0,ppl=Math.floor(num('ppl')||0);
- if(!km||!eff||!pr||ppl<1){show('<span class="note">請填寫距離、油耗、油價與人數</span>');return}
- const dist=km*($('rt').checked?2:1);const liters=dist/eff;const fuel=liters*pr;const total=fuel+toll+park;
- show(`<div class="big">每人 ${fmt(Math.ceil(total/ppl))} 元</div>
- <table><tr><td>總里程</td><td>${fmt(dist,1)} 公里</td></tr><tr><td>用油量</td><td>約 ${fmt(liters,1)} 公升</td></tr>
- <tr><td>油錢</td><td>${fmt(fuel)} 元</td></tr><tr><td>過路費＋停車費</td><td>${fmt(toll+park)} 元</td></tr>
- <tr><th>總花費</th><th>${fmt(total)} 元</th></tr></table>`)}
+let gm='sum';try{gm=localStorage.getItem('twtools:gasmode')==='km'?'km':'sum'}catch(_){}
+function setMode(m){gm=m;try{localStorage.setItem('twtools:gasmode',m)}catch(_){}document.querySelectorAll('#gmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('sumbox').style.display=m==='sum'?'grid':'none';$('kmbox').style.display=m==='km'?'grid':'none';calc()}
+document.querySelectorAll('#gmode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+function calc(){let fuel=null,extra='';
+ if(gm==='sum'){fuel=num('fuel')}else{const km=num('km'),eff=num('eff'),pr=num('price');if(km&&eff&&pr){fuel=km/eff*pr;extra=`約 ${fmt(km/eff,1)} 公升`}}
+ const toll=num('toll')||0,park=num('park')||0,ppl=Math.floor(num('ppl')||0),payers=ppl-($('drv').checked?1:0);
+ if(fuel===null||ppl<1){show('<span class="sub">填好就會自動計算。</span>');return}
+ if(payers<1){show('<span class="err">扣掉駕駛後沒有人可以分攤</span>');return}
+ const total=fuel+toll+park;
+ show(`<div class="sub">${$('drv').checked?`除了駕駛，${payers} 人`:`${ppl} 人`}平分</div><div class="big">每人 ${fmt(Math.ceil(total/payers))} 元</div>
+ <table><tr><td>油錢</td><td>${fmt(fuel)} 元${extra?`（${extra}）`:''}</td></tr><tr><td>過路費＋停車費</td><td>${fmt(toll+park)} 元</td></tr><tr><th>總花費</th><th>${fmt(total)} 元</th></tr></table>`)}
+setMode(gm);
 
+(function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
+ const up=()=>{const v=e.value.trim();if(!v){t.textContent='可輸入 2017/3/1、20170301 或民國 106/3/1';t.style.color='';return}const d=parseDate(v);
+  if(d){t.textContent='＝ '+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日（民國 '+(d.getFullYear()-1911)+' 年）';t.style.color='var(--accent)'}else{t.textContent='看不懂這個日期，請用 2017/3/1 的格式';t.style.color='var(--danger)'}};
+ e.addEventListener('input',up);e.addEventListener('change',up);e._up=up;up()})})();
 (function(){
 const card=document.querySelector('.card');if(!card||card.querySelector('[data-custom]'))return;
 const key='twtools:'+location.pathname;
 const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
-try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const qs=new URLSearchParams(location.search);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s)||qs.has(e.id))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
 const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
 const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
 let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));

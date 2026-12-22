@@ -1,21 +1,24 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>特休天數試算｜依勞基法第38條 年資換算特休幾天（週年制）</title><meta name="description" content="輸入到職日，依勞動基準法第 38 條計算你目前的特休天數、年資，以及下一次增加特休的日期。">
+<title>特休天數試算｜依勞基法算特休、今年還剩幾天、沒休完折現多少</title><meta name="description" content="輸入到職日，依勞基法第 38 條算出你有幾天特休；再填今年已經休了幾天，告訴你還剩幾天、沒休完可以換多少錢，並一鍵幫你用剩下的假排出最長連假。">
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/annual-leave.html">
-<meta property="og:title" content="特休天數試算｜依勞基法第38條 年資換算特休幾天（週年制）"><meta property="og:description" content="輸入到職日，依勞動基準法第 38 條計算你目前的特休天數、年資，以及下一次增加特休的日期。"><meta property="og:type" content="website">
+<meta property="og:title" content="特休天數試算｜依勞基法算特休、今年還剩幾天、沒休完折現多少"><meta property="og:description" content="輸入到職日，依勞基法第 38 條算出你有幾天特休；再填今年已經休了幾天，告訴你還剩幾天、沒休完可以換多少錢，並一鍵幫你用剩下的假排出最長連假。"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "特休天數試算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入到職日，依勞動基準法第 38 條計算你目前的特休天數、年資，以及下一次增加特休的日期。"}</script>
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "特休天數試算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入到職日，依勞基法第 38 條算出你有幾天特休；再填今年已經休了幾天，告訴你還剩幾天、沒休完可以換多少錢，並一鍵幫你用剩下的假排出最長連假。"}</script>
 </head><body>
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
-<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 特休天數試算</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M5 12a7 7 0 0 1 14 0z"/><path d="M12 12v8"/><path d="M4 21h16"/></svg></div><div><h1>特休天數試算</h1></div></div><p class="lead">輸入到職日，依勞動基準法第 38 條計算你目前的特休天數、年資，以及下一次增加特休的日期。</p>
+<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 特休天數試算</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M5 12a7 7 0 0 1 14 0z"/><path d="M12 12v8"/><path d="M4 21h16"/></svg></div><div><h1>特休天數試算</h1></div></div><p class="lead">輸入到職日，依勞基法第 38 條算出你有幾天特休；再填今年已經休了幾天，告訴你還剩幾天、沒休完可以換多少錢，並一鍵幫你用剩下的假排出最長連假。</p>
 <div class="card">
 <div class="row">
- <div><label for="start">到職日</label><input id="start" type="date"></div>
- <div><label for="calcd">計算日</label><input id="calcd" type="date"></div>
+ <div><label for="start">到職日</label><input id="start" type="text" class="dt" inputmode="numeric" autocomplete="off" placeholder="例如 2017/03/01"></div>
+ <div><label for="calcd">計算日</label><input id="calcd" type="text" class="dt" inputmode="numeric" autocomplete="off" placeholder="例如 2017/03/01"></div>
 </div>
-<button onclick="calc()">計算</button>
-<div class="result" id="out"><span class="sub">選擇到職日後按「計算」。</span></div>
+<div class="row">
+ <div><label for="used">這個年度已經休了幾天</label><input id="used" inputmode="decimal" value="0"></div>
+ <div><label for="pay">月薪（元，選填）</label><input id="pay" inputmode="decimal" placeholder="填了算沒休完能換多少錢" data-opt></div>
+</div>
+<div class="result" id="out"><span class="sub">填到職日後會自動計算。</span></div>
 <p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
 <div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Fannual-leave.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
 <div class="ad-slot" aria-hidden="true">廣告</div>
@@ -40,8 +43,12 @@ const $=id=>document.getElementById(id);
 const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isNaN(v)?null:v};
 const fmt=(n,d=0)=>Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
 const show=(html)=>{$('out').innerHTML=html};
-const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-const parseDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+String(t.getDate()).padStart(2,'0')};
+const parseDate=v=>{if(!v)return null;let s=String(v).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^民國\s*/,'').replace(/[年月.\-－／\s]+/g,'/').replace(/日$/,'').replace(/\/+$/,'');
+ let y,m,d;const p=s.split('/');
+ if(p.length===1){const t=p[0];if(/^\d{8}$/.test(t)){y=+t.slice(0,4);m=+t.slice(4,6);d=+t.slice(6)}else if(/^\d{7}$/.test(t)){y=+t.slice(0,3);m=+t.slice(3,5);d=+t.slice(5)}else if(/^\d{6}$/.test(t)){y=+t.slice(0,2);m=+t.slice(2,4);d=+t.slice(4)}else return null}
+ else if(p.length===3&&p.every(x=>/^\d+$/.test(x))){[y,m,d]=p.map(Number)}else return null;
+ if(y<1000)y+=1911;if(y<1900||y>2100)return null;const r=new Date(y,m-1,d);if(r.getFullYear()!==y||r.getMonth()!==m-1||r.getDate()!==d)return null;return r};
 const DAY=86400000;
 const diffDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
 const LUNAR_DAYS=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
@@ -56,23 +63,29 @@ function lunar(d){
 $('calcd').value=todayStr();
 function monthsBetween(a,b){let m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());if(b.getDate()<a.getDate())m--;return m}
 function daysFor(m){if(m<6)return 0;if(m<12)return 3;const y=Math.floor(m/12);if(y<2)return 7;if(y<3)return 10;if(y<5)return 14;if(y<10)return 15;return Math.min(30,15+(y-9))}
-function addMonths(d,m){const r=new Date(d.getFullYear(),d.getMonth()+m,d.getDate());return r}
-function nextStep(m){const steps=[6,12,24,36,60,120];for(const s of steps){if(m<s)return s}const y=Math.floor(m/12);return y>=24?null:(y+1)*12}
+function addMonths(d,m){return new Date(d.getFullYear(),d.getMonth()+m,d.getDate())}
+function nextStep(m){for(const s of [6,12,24,36,60,120]){if(m<s)return s}const y=Math.floor(m/12);return y>=24?null:(y+1)*12}
 function ymd(d){return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+'（民國 '+(d.getFullYear()-1911)+' 年）'}
 function calc(){const s=parseDate($('start').value),c=parseDate($('calcd').value);
- if(!s||!c||c<s){show('<span class="note">請確認日期（計算日要晚於到職日）</span>');return}
- const m=monthsBetween(s,c);const d=daysFor(m);const y=Math.floor(m/12),mm=m%12;
- let h=`<div class="sub">年資 ${y} 年 ${mm} 個月</div><div class="big">目前特休 ${d} 天</div>`;
- const ns=nextStep(m);
- if(ns!==null){const nd=addMonths(s,ns);h+=`<p class="sub">下一次：${ymd(nd)} 年資滿 ${ns<12?ns+' 個月':ns/12+' 年'}，特休變為 ${daysFor(ns)} 天</p>`}
- else{h+=`<p class="sub">已達法定上限 30 天</p>`}
- h+=`<p class="sub">以週年制（依到職日起算）計算。公司若採曆年制，會按比例分段給假，天數分配可能不同，請以公司規定為準。</p>`;show(h)}
+ if(!s||!c){show('<span class="sub">填到職日後會自動計算。</span>');return}
+ if(c<s){show('<span class="err">計算日要晚於到職日</span>');return}
+ const m=monthsBetween(s,c),d=daysFor(m),y=Math.floor(m/12),mm=m%12,used=Math.max(0,num('used')||0),left=Math.max(0,d-used),pay=num('pay');
+ let h=`<div class="sub">年資 ${y} 年 ${mm} 個月</div><div class="big">這個年度特休 ${d} 天</div>
+ <div class="kpis"><div class="kpi"><small>已休</small><b>${+used.toFixed(1)} 天</b></div><div class="kpi ${left?'hot':''}"><small>還剩</small><b>${+left.toFixed(1)} 天</b></div>${pay?`<div class="kpi"><small>沒休完可換</small><b>${fmt(pay/30*left)} 元</b></div>`:''}</div>`;
+ const ns=nextStep(m);if(ns!==null){const nd=addMonths(s,ns);h+=`<p class="sub">下一次：${ymd(nd)} 年資滿 ${ns<12?ns+' 個月':ns/12+' 年'}，特休變為 ${daysFor(ns)} 天</p>`}else h+=`<p class="sub">已達法定上限 30 天</p>`;
+ if(left>=1)h+=`<p><a href="leave-2027.html?k=${Math.min(8,Math.floor(left))}" style="font-weight:700">用剩下的 ${Math.min(8,Math.floor(left))} 天，幫我排 2027 最長連假 →</a></p>`;
+ h+=`<p class="sub">年度終結或離職時沒休完的特休，雇主要換成工資發給你（日薪 = 月薪 ÷ 30）；雙方協商也可以遞延到下一年度。以週年制計算，公司若採曆年制，請以公司規定為準。</p>`;show(h)}
 
+(function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
+ const up=()=>{const v=e.value.trim();if(!v){t.textContent='可輸入 2017/3/1、20170301 或民國 106/3/1';t.style.color='';return}const d=parseDate(v);
+  if(d){t.textContent='＝ '+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日（民國 '+(d.getFullYear()-1911)+' 年）';t.style.color='var(--accent)'}else{t.textContent='看不懂這個日期，請用 2017/3/1 的格式';t.style.color='var(--danger)'}};
+ e.addEventListener('input',up);e.addEventListener('change',up);e._up=up;up()})})();
 (function(){
 const card=document.querySelector('.card');if(!card||card.querySelector('[data-custom]'))return;
 const key='twtools:'+location.pathname;
 const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
-try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
+const qs=new URLSearchParams(location.search);
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s)||qs.has(e.id))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
 const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
 const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
 let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));
