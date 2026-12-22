@@ -122,10 +122,10 @@ function opDelExp(id){const S=T();
 // 本機帳本 → 開啟共編
 function goCloud(){const S=T();if(S.cloud)return;if(S.members.length<1){msg('smsg','先加入成員，再開啟共編');return}
  const b=$('gocloud');b.disabled=true;b.textContent='建立中…';const tid=rid(20);
- cloud().then(db=>{const ref=db.collection('trips').doc(tid);const batch=db.batch();
-  batch.set(ref,{name:S.name,members:S.members,createdAt:Date.now(),updatedAt:Date.now()});
-  S.exp.forEach(x=>batch.set(ref.collection('exp').doc(x.id),{item:x.item||'',amt:x.amt,by:x.by,to:x.to,t:x.t||Date.now()}));
-  return batch.commit()}).then(()=>{S.cloud=tid;save();startSync();draw();msg('smsg','已開啟多人共編！複製連結貼到 LINE 群組就好',true)})
+ cloud().then(db=>{const ref=db.collection('trips').doc(tid);
+  return ref.set({name:S.name,members:S.members,createdAt:Date.now(),updatedAt:Date.now()}).then(()=>{const batch=db.batch();
+   S.exp.forEach(x=>batch.set(ref.collection('exp').doc(x.id),{item:String(x.item||'').slice(0,30),amt:x.amt,by:x.by,to:x.to,t:x.t||Date.now()}));
+   return S.exp.length?batch.commit():null})}).then(()=>{S.cloud=tid;save();startSync();draw();msg('smsg','已開啟多人共編！複製連結貼到 LINE 群組就好',true)})
  .catch(e=>{b.disabled=false;b.textContent='開啟多人共編';const c=(e&&(e.code||e.message))||'unknown';const h=/admin-restricted|operation-not-allowed/.test(c)?'（雲端的匿名登入還沒開啟）':/permission/.test(c)?'（雲端權限設定有問題）':'';msg('smsg','開啟失敗，請檢查網路後再試一次'+h+'　錯誤代碼：'+c);try{console.error(e)}catch(_){}})}
 function joinLink(){const m=location.hash.match(/^#c=([A-Za-z0-9]{16,40})$/);if(!m)return false;const tid=m[1];
  let t=D.trips.find(x=>x.cloud===tid);if(!t){t=newTrip('共編帳本');t.cloud=tid;D.trips=D.trips.filter(x=>x.members.length||x.exp.length);D.trips.unshift(t)}

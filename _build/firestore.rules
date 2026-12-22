@@ -15,7 +15,7 @@ service cloud.firestore {
         allow read: if request.auth != null;
         allow delete: if request.auth != null;
         allow create, update: if request.auth != null
-          && exists(/databases/$(database)/documents/trips/$(tripId))
+          && existsAfter(/databases/$(database)/documents/trips/$(tripId))
           && request.resource.data.keys().hasOnly(['item', 'amt', 'by', 'to', 't'])
           && request.resource.data.item is string && request.resource.data.item.size() <= 30
           && request.resource.data.amt is number && request.resource.data.amt >= 0 && request.resource.data.amt <= 10000000
