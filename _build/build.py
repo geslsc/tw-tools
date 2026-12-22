@@ -473,6 +473,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v23_tools.py"
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v24_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v25_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v26_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v27_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v12_tools.py"),encoding="utf-8").read())
 
 POST = r"""
