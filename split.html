@@ -132,7 +132,7 @@ function setTag(s){const S=T(),e=$('ctag');if(!S.cloud){e.innerHTML='<span class
  e.innerHTML={wait:'<span class="cloudtag on"><span class="dot"></span>連線中…</span>',on:'<span class="cloudtag on"><span class="dot"></span>多人共編中・即時同步</span>',err:'<span class="cloudtag off"><span class="dot"></span>暫時連不上雲端，顯示上次的資料</span>',gone:'<span class="cloudtag off"><span class="dot"></span>找不到這本共編帳本</span>'}[s]||''}
 const tripRef=()=>db.collection('trips').doc(T().cloud);
 function tx(fn){return cloud().then(db=>db.runTransaction(async t=>{const r=tripRef(),d=await t.get(r);const v=d.exists?d.data():{name:T().name,members:[]};const nv=fn(v);if(nv===false)return false;nv.updatedAt=Date.now();t.set(r,nv,{merge:true});return true}))}
-const fail=id=>e=>msg(id,'雲端儲存失敗，請檢查網路後再試一次');
+const fail=id=>e=>msg(id,'雲端儲存失敗，請檢查網路後再試一次　錯誤代碼：'+((e&&(e.code||e.message))||'unknown'));
 // 共用操作：雲端帳本寫雲端，本機帳本寫手機
 function opAddMember(name){const S=T();const m={id:rid(8),name};
  if(S.cloud)return tx(v=>{if((v.members||[]).some(x=>x.name===name))return false;return {name:v.name,members:[...(v.members||[]),m]}}).then(ok=>{if(ok===false)msg('mmsg','已經有「'+name+'」了');else sel.add(m.id)}).catch(fail('mmsg'));
@@ -158,7 +158,7 @@ function goCloud(){const S=T();if(S.cloud)return;if(S.members.length<1){msg('sms
   batch.set(ref,{name:S.name,members:S.members,createdAt:Date.now(),updatedAt:Date.now()});
   S.exp.forEach(x=>batch.set(ref.collection('exp').doc(x.id),{item:x.item||'',amt:x.amt,by:x.by,to:x.to,t:x.t||Date.now()}));
   return batch.commit()}).then(()=>{S.cloud=tid;save();startSync();draw();msg('smsg','已開啟多人共編！複製連結貼到 LINE 群組就好',true)})
- .catch(()=>{b.disabled=false;b.textContent='開啟多人共編';msg('smsg','開啟失敗，請檢查網路後再試一次')})}
+ .catch(e=>{b.disabled=false;b.textContent='開啟多人共編';const c=(e&&(e.code||e.message))||'unknown';const h=/admin-restricted|operation-not-allowed/.test(c)?'（雲端的匿名登入還沒開啟）':/permission/.test(c)?'（雲端權限設定有問題）':'';msg('smsg','開啟失敗，請檢查網路後再試一次'+h+'　錯誤代碼：'+c);try{console.error(e)}catch(_){}})}
 function joinLink(){const m=location.hash.match(/^#c=([A-Za-z0-9]{16,40})$/);if(!m)return false;const tid=m[1];
  let t=D.trips.find(x=>x.cloud===tid);if(!t){t=newTrip('共編帳本');t.cloud=tid;D.trips=D.trips.filter(x=>x.members.length||x.exp.length);D.trips.unshift(t)}
  D.cur=t.id;save();try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}msg('smsg','已加入朋友的共編帳本，大家記的帳會即時同步',true);return true}
