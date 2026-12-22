@@ -33,7 +33,7 @@ QUICK = [("油錢", "⛽"), ("過路費", "🛣️"), ("停車費", "🅿️"), 
 a = SP["body"].index('<div class="chips" id="quick">'); b = SP["body"].index("</div>", a) + 6
 SP["body"] = SP["body"][:a] + '<div class="chips" id="quick">' + "".join(f'<button type="button" data-q="{q}">{i} {q}</button>' for q, i in QUICK) + "</div>" + SP["body"][b:]
 rep("body", '<label>分給誰</label>\n<div class="chips" id="sharers"></div>', PANELS + '\n<label id="sharelab">分給誰</label>\n<div class="chips" id="sharers"></div>')
-rep("body", "%%PARTS%%", '<div class="parts" id="partbox" style="display:none"><div id="parts"></div><div class="pacts"><button type="button" class="ghost" id="addpart">＋ 有人要分開算</button><button type="button" class="ghost" id="solo">各點各的</button></div></div>\n<div class="calc" id="calc" aria-live="polite"></div>')
+rep("body", "%%PARTS%%", '<div class="parts" id="partbox" style="display:none"><p class="phint" id="phint"></p><div id="parts"></div><div class="pacts"><button type="button" class="ghost" id="addpart">＋ 有人要分開算</button><button type="button" class="ghost" id="solo">各點各的</button></div></div>\n<div class="calc" id="calc" aria-live="polite"></div>')
 
 CSS += """
 /* ---- v21 旅遊分帳：情境欄位與分開算 ---- */
@@ -50,6 +50,7 @@ CSS += """
 .part input{padding:10px;font-size:16px}
 .part .px{background:transparent;color:var(--muted);padding:0;font-size:22px;font-weight:400}
 .part .chips{margin:4px 0 0}.part small{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+.phint{margin:0 0 8px;font-size:14px;color:var(--muted)}.phint:empty,.pf:empty{display:none}.pf{margin-top:6px;font-size:13px;color:var(--th);font-weight:600}
 .pacts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.pacts button{font-size:15px;padding:9px 14px}
 .calc:empty{display:none}.calc{border:1px solid var(--line);border-left:4px solid var(--th);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px}
 .calc.bad{border-color:var(--danger);color:var(--danger)}
@@ -115,10 +116,12 @@ const realParts=()=>parts.filter(p=>nv(p.a)>0).map(p=>({n:p.n.trim().slice(0,20)
 function packD(){const F=formNow(),f={};if(kind)[...KF[kind],'note'].forEach(k=>{const v=$('d_'+k).value.trim();if(v)f[k]=v});const s=realParts();
  if(!Object.keys(f).length&&!s.length&&!F.sv)return '';return JSON.stringify(Object.assign({k:kind,f,sv:F.sv,e:F.e,b:F.b,s},F.sv?{r:F.rt}:{}))}
 function drawParts(){const S=T(),ids=new Set(S.members.map(m=>m.id));parts.forEach(p=>{p.to=new Set([...p.to].filter(i=>ids.has(i)))});parts=parts.filter(p=>!p.o||p.to.size);
- $('parts').innerHTML=parts.map((p,i)=>p.o?`<div class="part solo"><div class="pl"><b>${esc(mName(S,[...p.to][0]))}</b><input data-pn="${i}" value="${esc(p.n)}" maxlength="20" placeholder="餐點" aria-label="點了什麼（可不填）"><input data-pa="${i}" value="${esc(p.a)}" inputmode="decimal" maxlength="9" placeholder="多少元" aria-label="多少元"><button type="button" class="px" data-px="${i}" aria-label="移除這一項">×</button></div></div>`
-  :`<div class="part"><div class="pl"><input data-pn="${i}" value="${esc(p.n)}" maxlength="20" placeholder="例如 酒、甜點" aria-label="分開算的項目名稱"><input data-pa="${i}" value="${esc(p.a)}" inputmode="decimal" maxlength="9" placeholder="多少元" aria-label="多少元"><button type="button" class="px" data-px="${i}" aria-label="移除這一項">×</button></div><small>這一項算誰的？（可以選很多人）</small><div class="chips">${S.members.map(m=>`<button type="button" class="${p.to.has(m.id)?'on':''}" data-pt="${i}" data-m="${m.id}">${esc(m.name)}</button>`).join('')}</div></div>`).join('');
+ $('parts').innerHTML=parts.map((p,i)=>p.o?`<div class="part solo"><div class="pl"><b>${esc(mName(S,[...p.to][0]))}</b><input data-pn="${i}" value="${esc(p.n)}" maxlength="20" placeholder="餐點" aria-label="點了什麼（可不填）"><input data-pa="${i}" value="${esc(p.a)}" inputmode="decimal" maxlength="9" placeholder="多少元" aria-label="多少元"><button type="button" class="px" data-px="${i}" aria-label="移除這一項">×</button></div><div class="pf" data-pf="${i}"></div></div>`
+  :`<div class="part"><div class="pl"><input data-pn="${i}" value="${esc(p.n)}" maxlength="20" placeholder="例如 酒、甜點" aria-label="分開算的項目名稱"><input data-pa="${i}" value="${esc(p.a)}" inputmode="decimal" maxlength="9" placeholder="多少元" aria-label="多少元"><button type="button" class="px" data-px="${i}" aria-label="移除這一項">×</button></div><div class="pf" data-pf="${i}"></div><small>這一項算誰的？（可以選很多人）</small><div class="chips">${S.members.map(m=>`<button type="button" class="${p.to.has(m.id)?'on':''}" data-pt="${i}" data-m="${m.id}">${esc(m.name)}</button>`).join('')}</div></div>`).join('');
  showParts();calcForm()}
 function calcForm(){const S=T(),c=$('calc'),F=formNow(),s=realParts(),sp=s.reduce((a,p)=>a+p.a,0);$('sharelab').lastChild.textContent=parts.length?'剩下的由誰平分':'分給誰';c.className='calc';
+ $('phint').textContent=kind==='meal'&&F.sv&&parts.length?'💡 填菜單上的原價就好，服務費會自動加':'';
+ document.querySelectorAll('#parts .pf').forEach(x=>{const p=parts[x.dataset.pf],a=p?nv(p.a):0;x.textContent=F.sv&&a>0?`加 ${F.rt}% 服務費後是 ${fmt(a*(100+F.rt)/100)} 元`:''});
  if(!(F.amt>0)||!(s.length||F.sv||F.fee)){c.innerHTML='';return}
  if(sp>F.b+.5){c.className='calc bad';c.textContent=`分開算的加起來是 ${fmt(sp)} 元，比帳單的 ${fmt(F.b)} 元還多，請檢查一下。`;return}
  const o=shareOf({amt:F.amt,to:[...sel],d:JSON.stringify({b:F.b,s})},S.members.map(m=>m.id))||{};

@@ -258,6 +258,7 @@ footer a{color:var(--muted);margin-right:12px}
 .part input{padding:10px;font-size:16px}
 .part .px{background:transparent;color:var(--muted);padding:0;font-size:22px;font-weight:400}
 .part .chips{margin:4px 0 0}.part small{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+.phint{margin:0 0 8px;font-size:14px;color:var(--muted)}.phint:empty,.pf:empty{display:none}.pf{margin-top:6px;font-size:13px;color:var(--th);font-weight:600}
 .pacts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.pacts button{font-size:15px;padding:9px 14px}
 .calc:empty{display:none}.calc{border:1px solid var(--line);border-left:4px solid var(--th);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px}
 .calc.bad{border-color:var(--danger);color:var(--danger)}
