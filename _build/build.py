@@ -445,19 +445,21 @@ function calc(){const b=parseDate($('bd').value),o=parseDate($('on').value);if(!
 """)
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"new_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v3_tools.py"),encoding="utf-8").read())
 
 POST = r"""
 (function(){
-const card=document.querySelector('.card');if(!card)return;
+const card=document.querySelector('.card');if(!card||card.querySelector('[data-custom]'))return;
 const key='twtools:'+location.pathname;
 const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
 try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
 const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
 const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
-const run=()=>{save();if(typeof calc==='function'&&ready())calc()};
+let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));
+const run=()=>{save();const g=sig();if(g===last)return;if(typeof calc==='function'&&ready()){last=g;calc()}};
 els.forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
 card.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [id,v]=b.dataset.set.split('=');const el=document.getElementById(id);if(el){el.value=v;run()}}));
-if(typeof calc==='function'&&ready())calc();
+if(typeof calc==='function'&&ready()){last=sig();calc()}
 })();
 function copyLink(b){const u=location.href;const done=()=>{b.textContent='已複製連結 ✓';setTimeout(()=>b.textContent='複製連結',2000)};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>{prompt('複製這個連結：',u)})}else{prompt('複製這個連結：',u)}}
@@ -476,7 +478,7 @@ def page(title, desc, path, inner, script="", jsonld=None):
 <!-- ADSENSE_HEAD -->
 <link rel="stylesheet" href="style.css">{ld}
 </head><body>
-<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a><nav><a href="index.html">全部工具</a></nav></div></header>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
 <main><div class="wrap">{inner}</div></main>
 <footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© {datetime.date.today().year} {SITE_NAME}・計算結果僅供參考</div></footer>
 {js}
@@ -490,7 +492,7 @@ def build():
         others = [o for o in TOOLS if o["slug"] != t["slug"]]
         rel = "".join(f'<li><a href="{o["slug"]}.html">{o["name"]}</a></li>' for o in others)
         share_url = urllib.parse.quote(SITE_URL.rstrip("/") + "/" + t["slug"] + ".html", safe="")
-        inner = f"""<div class="crumb"><a href="index.html">全部工具</a> › {t['name']}</div><h1>{t['name']}</h1><p class="lead">{t['desc']}</p>
+        inner = f"""<div class="crumb"><a href="index.html">全部工具</a> › {t['name']}</div><div class="pagehead"><div class="ico">{ICONS.get(t['slug'],'')}</div><div><h1>{t['name']}</h1></div></div><p class="lead">{t['desc']}</p>
 <div class="card">{t['body']}<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
 <div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url={share_url}" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
 {AD}
@@ -504,8 +506,8 @@ def build():
         w(t["slug"] + ".html", page(t["title"], t["desc"], t["slug"] + ".html", inner, t["script"], ld))
     GROUPS = [("上班族必備", ["leave-2027","annual-leave","overtime","severance"]), ("生活理財", ["mortgage","split","gas","unit-price"])]
     bys = {t["slug"]: t for t in TOOLS}
-    tiles = "".join(f'<section class="group"><h2>{g}</h2><div class="grid">' + "".join(f'<a class="tile" href="{bys[s]["slug"]}.html"><b>{bys[s]["name"]}</b><small>{bys[s]["short"]}</small></a>' for s in ss if s in bys) + '</div></section>' for g, ss in GROUPS)
-    idx = f"""<h1>台灣生活小工具</h1><p class="lead">上班族和小家庭的試算工具：請假怎麼排、加班費和資遣費該拿多少、房貸和分帳怎麼算。免費、免下載，手機就能用。</p>
+    tiles = "".join(f'<section class="group"><h2>{g}</h2><div class="grid">' + "".join(f'<a class="tile" href="{bys[s]["slug"]}.html"><span class="ico">{ICONS.get(s,"")}</span>{('<span class="badge">'+BADGE[s]+'</span>') if s in BADGE else ''}<b>{bys[s]["name"]}</b><small>{bys[s]["short"]}</small></a>' for s in ss if s in bys) + '</div></section>' for g, ss in GROUPS)
+    idx = f"""<section class="hero"><h1>算清楚，再做決定</h1><p>上班族和小家庭的生活小幫手：請假怎麼排最划算、被資遣該拿多少錢、出去玩怎麼分帳。不只算數字，還告訴你下一步該做什麼。免費、免下載，手機就能用。</p></section>
 {tiles}{AD}
 <h2>為什麼做這個網站？</h2><p>生活中常常需要算一下：特休該怎麼排最划算、加班費有沒有給足、被資遣該拿多少、聚餐每人付多少。本站把這些常用計算整理成簡單的小工具，不用註冊、不用下載，所有計算都在你的瀏覽器裡完成，不會上傳你輸入的資料。</p>"""
     w("index.html", page(f"{SITE_NAME}｜2027 請假攻略、加班費、資遣費、特休 免費線上試算",

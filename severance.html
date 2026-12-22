@@ -1,49 +1,62 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>資遣費試算｜勞退新制、舊制資遣費怎麼算，附預告期間</title><meta name="description" content="輸入平均工資與年資，依勞工退休金條例與勞動基準法自動計算資遣費，新制、舊制年資都能算，並告訴你雇主應提前幾天預告。">
+<title>被資遣怎麼辦｜資遣費、預告工資、失業給付一次算＋離職待辦清單（2027 新制）</title><meta name="description" content="輸入薪水和日期，一次算出資遣費、預告工資和失業給付能領多少，並依你的日期排出「被資遣後該做的事」待辦清單，照著做就不會漏掉該拿的錢。">
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/severance.html">
-<meta property="og:title" content="資遣費試算｜勞退新制、舊制資遣費怎麼算，附預告期間"><meta property="og:description" content="輸入平均工資與年資，依勞工退休金條例與勞動基準法自動計算資遣費，新制、舊制年資都能算，並告訴你雇主應提前幾天預告。"><meta property="og:type" content="website">
+<meta property="og:title" content="被資遣怎麼辦｜資遣費、預告工資、失業給付一次算＋離職待辦清單（2027 新制）"><meta property="og:description" content="輸入薪水和日期，一次算出資遣費、預告工資和失業給付能領多少，並依你的日期排出「被資遣後該做的事」待辦清單，照著做就不會漏掉該拿的錢。"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "資遣費試算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入平均工資與年資，依勞工退休金條例與勞動基準法自動計算資遣費，新制、舊制年資都能算，並告訴你雇主應提前幾天預告。"}</script>
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "被資遣了怎麼辦", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入薪水和日期，一次算出資遣費、預告工資和失業給付能領多少，並依你的日期排出「被資遣後該做的事」待辦清單，照著做就不會漏掉該拿的錢。"}</script>
 </head><body>
-<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html">台灣<span>生活</span>小工具</a><nav><a href="index.html">全部工具</a></nav></div></header>
-<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 資遣費試算</div><h1>資遣費試算</h1><p class="lead">輸入平均工資與年資，依勞工退休金條例與勞動基準法自動計算資遣費，新制、舊制年資都能算，並告訴你雇主應提前幾天預告。</p>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
+<main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 被資遣了怎麼辦</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div><div><h1>被資遣了怎麼辦</h1></div></div><p class="lead">輸入薪水和日期，一次算出資遣費、預告工資和失業給付能領多少，並依你的日期排出「被資遣後該做的事」待辦清單，照著做就不會漏掉該拿的錢。</p>
 <div class="card">
+<div class="step"><b>1</b>薪水</div>
 <div class="row">
- <div><label for="avg">平均月薪（元）</label><input id="avg" inputmode="decimal" placeholder="例如 42000"><small class="hint">薪水每月差不多的話直接填月薪；有加班費、獎金的話，用最近 6 個月薪水總和 ÷ 6</small></div>
- <div><label for="s">到職日</label><input id="s" type="date"><small class="hint">2005/7/1 前到職的人，填 2005/7/1，舊制年資在下方另外填</small></div>
- <div><label for="e">離職日（資遣日）</label><input id="e" type="date"></div>
+ <div><label for="avg">平均月薪（元）</label><input id="avg" inputmode="decimal" placeholder="例如 42000"><small class="hint">薪水每月差不多就直接填月薪；有加班費、固定津貼的話，用最近 6 個月薪水總和 ÷ 6</small></div>
+ <div><label for="ins">勞保／就保月投保薪資（元）</label><input id="ins" inputmode="decimal" placeholder="不知道可先空著" data-opt><small class="hint">看薪資單上的勞保投保級距；空著會用月薪估算（上限 45,800 元）</small></div>
 </div>
-<p><label class="check"><input type="checkbox" id="hasold"> 我在 2005/7/1 之前就在同一家公司（有保留舊制年資）</label></p>
+<div class="step"><b>2</b>日期</div>
+<div class="row">
+ <div><label for="s">到職日</label><input id="s" type="date"><small class="hint">2005/7/1 前到職的人，這裡填 2005/7/1，舊制年資在下面另外填</small></div>
+ <div><label for="nd">公司通知你的日期</label><input id="nd" type="date"></div>
+ <div><label for="e">最後上班日</label><input id="e" type="date"></div>
+</div>
+<div class="step"><b>3</b>你的狀況</div>
+<div class="row">
+ <div><label for="age">離職時年齡</label><input id="age" inputmode="numeric" placeholder="例如 38"></div>
+ <div><label for="dep">扶養沒有工作收入的家人</label><select id="dep"><option value="0">沒有</option><option value="1">1 人</option><option value="2">2 人以上</option></select><small class="hint">配偶、父母、未成年子女或身障子女</small></div>
+</div>
+<p><label class="check"><input type="checkbox" id="hasold"> 我在 2005/7/1 之前就在這家公司（有保留舊制年資）</label></p>
 <div class="row" id="oldbox" style="display:none">
  <div><label for="oy">舊制年資：年</label><input id="oy" inputmode="numeric" value="0"></div>
  <div><label for="om">月</label><input id="om" inputmode="numeric" value="0"></div>
  <div><label for="od">日</label><input id="od" inputmode="numeric" value="0"></div>
 </div>
-<button onclick="calc()">計算</button>
-<div class="result" id="out"><span class="sub">輸入後按「計算」。</span></div>
+<div class="result" id="out"><span class="sub">填完上面三個步驟，下面會出現你能拿多少錢和待辦清單。</span></div>
 <p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
 <div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Fseverance.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
 <div class="ad-slot" aria-hidden="true">廣告</div>
 <article>
-<h2>資遣費怎麼算？</h2>
-<p><b>勞退新制</b>（2005 年 7 月 1 日以後的年資）：每滿 1 年發給 0.5 個月平均工資，未滿 1 年依比例計算，<b>最高 6 個月</b>。</p>
-<p><b>勞退舊制</b>（保留的舊制年資）：每滿 1 年發給 1 個月平均工資，剩餘月數依比例計算，未滿 1 個月以 1 個月計。</p>
-<p>同時有新、舊制年資的人，兩段分開算再加總。</p>
-<h2>平均工資是什麼？</h2>
-<p>平均工資是離職前 6 個月的工資總額除以 6。要算進去的包括本薪、每月固定的津貼和獎金、加班費等經常性給與；年終獎金、三節獎金這類非經常性的通常不算。</p>
-<h2>資遣預告期間</h2>
-<table><tr><th>年資</th><th>雇主應提前預告</th></tr>
-<tr><td>3 個月以上、未滿 1 年</td><td>10 日</td></tr><tr><td>1 年以上、未滿 3 年</td><td>20 日</td></tr><tr><td>3 年以上</td><td>30 日</td></tr></table>
-<p>預告期間內，勞工每週可以請 2 天有薪的謀職假。</p>
+<h2>被資遣可以拿到哪些錢？</h2>
+<p>被資遣時，錢有兩個來源：<b>公司給的</b>（資遣費、預告工資、特休折現）和<b>政府給的</b>（失業給付，從就業保險發）。很多人只知道資遣費，漏領了後面幾項。</p>
+<table class="nw2"><tr><th>項目</th><th>誰給</th><th>怎麼算</th></tr>
+<tr><td>資遣費</td><td>公司</td><td>新制每滿 1 年給 0.5 個月平均工資，最多 6 個月；舊制每滿 1 年給 1 個月</td></tr>
+<tr><td>預告工資</td><td>公司</td><td>年資 3 個月～1 年要提前 10 天通知、1～3 年 20 天、3 年以上 30 天；不夠的天數要補發工資</td></tr>
+<tr><td>特休折現</td><td>公司</td><td>沒休完的特休要換成工資</td></tr>
+<tr><td>失業給付</td><td>政府</td><td>月投保薪資的 60%，扶養家人每人加 10%（最多加 20%）；最長 6 個月，45 歲以上最長 9 個月</td></tr>
+<tr><td>健保費補助</td><td>政府</td><td>領失業給付期間，本人和隨同加保眷屬自付的健保費全額補助</td></tr></table>
+<h2>2027 年失業給付新制</h2>
+<p>《就業保險法》修正案已在 2026 年 11 月三讀，預計 2027 年 1 月 1 日上路。和被資遣的人最有關的兩點：</p>
+<ul><li><b>等待期縮短</b>：辦理求職登記後，原本要等 14 天沒有推介工作才開始給付，新制縮短為 7 天。</li>
+<li><b>投保薪資上限提高</b>：就保投保薪資將和勞保脫鉤，上限從 45,800 元提高到至少 5 萬元，高薪族失業給付會變多。實際級距以勞動部公告為準。</li></ul>
 <h2>常見問題</h2>
-<h3>資遣費什麼時候要給？</h3><p>新制資遣費應在終止勞動契約後 30 日內發給。</p>
-<h3>被資遣可以領失業給付嗎？</h3><p>符合就業保險資格的話可以，記得向雇主要「非自願離職證明書」，再到就業服務站辦理。</p>
-<p class="sub">資料依據：勞工退休金條例第 12 條、勞動基準法第 16、17 條。勞動部有官方資遣費試算可交叉確認。</p>
+<h3>公司叫我「自願離職」，可以嗎？</h3><p>如果是公司要你走，就不該寫自願離職。寫成自願離職會拿不到資遣費，也不能請領失業給付。不要隨便簽名，先向勞工局或 1955 專線諮詢。</p>
+<h3>領失業給付期間可以打工嗎？</h3><p>可以，但每月收入要申報。打工收入加上失業給付超過最低工資的部分，會從失業給付扣除。</p>
+<h3>提前找到工作，失業給付就沒了嗎？</h3><p>還沒領完就找到工作、並且穩定就業 3 個月以上，可以申請「提早就業獎助津貼」，領回一部分還沒領的失業給付。</p>
+<p class="sub">資料依據：勞動基準法第 16、17、38 條，勞工退休金條例第 12 條，就業保險法第 11、16、19-1 條，勞動部及勞保局公開資訊。</p>
 </article>
 <div class="ad-slot" aria-hidden="true">廣告</div>
-<h2>其他好用工具</h2><ul class="related"><li><a href="leave-2027.html">2027 請假攻略</a></li><li><a href="overtime.html">加班費試算</a></li><li><a href="annual-leave.html">特休天數試算</a></li><li><a href="mortgage.html">房貸試算</a></li><li><a href="split.html">分帳計算器</a></li><li><a href="gas.html">油錢分攤計算</a></li><li><a href="unit-price.html">比價計算器</a></li></ul></div></main>
+<h2>其他好用工具</h2><ul class="related"><li><a href="leave-2027.html">2027 請假攻略</a></li><li><a href="overtime.html">加班費試算</a></li><li><a href="annual-leave.html">特休天數試算</a></li><li><a href="mortgage.html">房貸試算</a></li><li><a href="split.html">旅遊分帳</a></li><li><a href="gas.html">油錢分攤計算</a></li><li><a href="unit-price.html">比價計算器</a></li></ul></div></main>
 <footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© 2026 台灣生活小工具・計算結果僅供參考</div></footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -63,34 +76,72 @@ function lunar(d){
   return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
 }
 
-$('e').value=todayStr();
 $('hasold').onchange=()=>{$('oldbox').style.display=$('hasold').checked?'grid':'none'};
+const WDN='日一二三四五六';
+const fd=d=>`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}（${WDN[d.getDay()]}）`;
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 function ymd(a,b){let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();
  if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return [y,m,d]}
-function notice(y,m){const mo=y*12+m;if(mo<3)return '未滿 3 個月：法律未規定預告期間';if(mo<12)return '應於 10 日前預告';if(y<3)return '應於 20 日前預告';return '應於 30 日前預告'}
-function calc(){const avg=num('avg'),s=parseDate($('s').value),e=parseDate($('e').value);
- if(!avg||!s||!e||e<=s){show('<span class="note">請輸入平均工資，並確認離職日晚於到職日</span>');return}
- const [y,m,d]=ymd(s,e);let base=0.5*(y+(m+d/30)/12);let capped=false;if(base>6){base=6;capped=true}
- const newAmt=avg*base;let h='',oldAmt=0,oldBase=0;
- if($('hasold').checked){const oy=Math.floor(num('oy')||0),om=Math.floor(num('om')||0),od=Math.floor(num('od')||0);
-  oldBase=oy+(om+(od>0?1:0))/12;oldAmt=avg*oldBase}
- const total=newAmt+oldAmt;
- h+=`<div class="big">資遣費約 ${fmt(total)} 元</div><table>`;
- h+=`<tr><td>新制年資</td><td>${y} 年 ${m} 個月 ${d} 天</td></tr><tr><td>新制基數</td><td>${base.toFixed(4)} 個月${capped?'（已達上限 6 個月）':''}</td></tr><tr><td>新制資遣費</td><td>${fmt(newAmt)} 元</td></tr>`;
- if(oldBase>0)h+=`<tr><td>舊制基數</td><td>${oldBase.toFixed(4)} 個月</td></tr><tr><td>舊制資遣費</td><td>${fmt(oldAmt)} 元</td></tr>`;
- h+=`</table><p><b>預告期間：</b>${notice(y,m)}。雇主沒有預告的話，要另外發給預告期間的工資。</p><p class="sub">試算僅供參考，實際金額以雇主核算或勞工局認定為準。</p>`;show(h)}
+function noticeDays(y,m){const mo=y*12+m;if(mo<3)return 0;if(mo<12)return 10;if(y<3)return 20;return 30}
+function calc(){const avg=num('avg'),s=parseDate($('s').value),nd=parseDate($('nd').value),e=parseDate($('e').value),age=num('age'),dep=+$('dep').value;
+ if(!avg||!s||!nd||!e||age===null){show('<span class="sub">填完上面三個步驟，下面會出現你能拿多少錢和待辦清單。</span>');return}
+ if(e<=s){show('<span class="err">最後上班日要晚於到職日</span>');return}
+ if(nd>e){show('<span class="err">通知日期不能晚於最後上班日</span>');return}
+ const [y,m,d]=ymd(s,e);
+ // 資遣費
+ let base=0.5*(y+(m+d/30)/12),capped=false;if(base>6){base=6;capped=true}
+ let sev=avg*base,oldBase=0;
+ if($('hasold').checked){const oy=Math.floor(num('oy')||0),om=Math.floor(num('om')||0),od=Math.floor(num('od')||0);oldBase=oy+(om+(od>0?1:0))/12;sev+=avg*oldBase}
+ // 預告工資
+ const need=noticeDays(y,m),got=diffDays(nd,e),short=Math.max(0,need-got),noticePay=avg/30*short;
+ // 失業給付
+ let ins=num('ins');const insGuess=!ins;if(!ins)ins=Math.min(avg,45800);
+ const rate=0.6+0.1*Math.min(dep,2),months=age>=45?9:6,ui=Math.round(ins*rate),uiTotal=ui*months;
+ const newLaw=e>=new Date(2027,0,1),wait=newLaw?7:14;
+ const eligibleYear=(y*12+m)>=12;
+ const total=sev+noticePay;
+ let h=`<div class="sub">公司應該給你的錢</div><div class="big">${fmt(total)} 元</div>
+ <div class="kpis"><div class="kpi"><small>資遣費</small><b>${fmt(sev)} 元</b></div>
+ <div class="kpi ${short?'hot':''}"><small>預告工資</small><b>${fmt(noticePay)} 元</b></div>
+ <div class="kpi"><small>失業給付（政府發）</small><b>每月 ${fmt(ui)} 元</b></div>
+ <div class="kpi"><small>失業給付最多可領</small><b>${months} 個月，共 ${fmt(uiTotal)} 元</b></div></div>`;
+ h+=`<details><summary>看計算細節</summary><table>
+ <tr><td>新制年資</td><td>${y} 年 ${m} 個月 ${d} 天</td></tr>
+ <tr><td>資遣費基數</td><td>新制 ${base.toFixed(4)} 個月${capped?'（已達上限 6 個月）':''}${oldBase?`＋舊制 ${oldBase.toFixed(4)} 個月`:''}</td></tr>
+ <tr><td>法定預告期間</td><td>${need?need+' 天':'年資未滿 3 個月，不用預告'}</td></tr>
+ <tr><td>公司實際提前通知</td><td>${got} 天${short?`，<b>少了 ${short} 天</b>，要補發這幾天的工資`:'，有符合規定'}</td></tr>
+ <tr><td>失業給付算法</td><td>月投保薪資 ${fmt(ins)} 元${insGuess?'（用月薪估算）':''} × ${Math.round(rate*100)}%${dep?`（含扶養加給 ${Math.min(dep,2)*10}%）`:''}</td></tr>
+ </table></details>`;
+ if(!eligibleYear)h+=`<p class="note">⚠ 失業給付要在離職前 3 年內，就業保險年資合計滿 1 年。你在這家公司未滿 1 年，如果之前的工作也有就保年資，可以合併計算。</p>`;
+ // 待辦清單
+ const pay30=addD(e,30);
+ const items=[
+  [fd(nd),'收到資遣通知','請公司用書面寫清楚：資遣原因、最後上班日、資遣費金額。從這天起到最後上班日，每週可以請最多 2 天「有薪謀職假」去面試。'],
+  ['最後上班日前',`向公司要兩份文件`,'①「非自願離職證明書」（申請失業給付一定要）②「服務證明書」。也確認特休沒休完的天數要折現、最後一個月薪水怎麼算。'],
+  [fd(e),'最後上班日','公司會幫你退勞保、就保、健保。記下退保日期。'],
+  [fd(pay30),'資遣費最晚入帳日','新制資遣費要在離職後 30 天內發。超過還沒拿到，打勞動部 1955 專線或找勞工局。'],
+  ['離職後盡快（最晚 2 年內）','申請失業給付','帶身分證、存摺封面、非自願離職證明，到住家附近的就業服務站辦「求職登記」，或在「台灣就業通」網站線上申請。'],
+  [`求職登記後 ${wait} 天`,'開始領失業給付',`${wait} 天內沒有推介到工作，就開始按月領。之後每個月要回去做一次「失業再認定」，才會繼續發。`],
+  ['離職後 1 個月內','處理健保','健保不能斷保。可以先依附在配偶或父母名下當眷屬，或到戶籍所在的區公所投保。領失業給付期間，本人和隨同加保眷屬自付的健保費由政府全額補助，不用另外申請。'],
+ ];
+ h+=`<h3 style="margin-top:18px">你的待辦清單</h3><ul class="timeline">`+items.map((it,i)=>`<li><div class="when">${it[0]}</div><label class="todo"><input type="checkbox" class="td" data-i="${i}"><span><span class="what">${it[1]}</span><br><span class="how">${it[2]}</span></span></label></li>`).join('')+`</ul>`;
+ h+=`<p class="sub">公司不給離職證明或對資遣原因有爭議，可以向勞工局申請協處。試算僅供參考，實際金額以雇主核算、勞保局核定為準。</p>`;
+ show(h);
+ try{const done=JSON.parse(localStorage.getItem('twtools:sev-todo')||'[]');document.querySelectorAll('.td').forEach(c=>{c.checked=done.includes(+c.dataset.i);c.onchange=()=>{const v=[...document.querySelectorAll('.td')].filter(x=>x.checked).map(x=>+x.dataset.i);try{localStorage.setItem('twtools:sev-todo',JSON.stringify(v))}catch(_){}}})}catch(_){}
+}
 
 (function(){
-const card=document.querySelector('.card');if(!card)return;
+const card=document.querySelector('.card');if(!card||card.querySelector('[data-custom]'))return;
 const key='twtools:'+location.pathname;
 const els=[...card.querySelectorAll('input,select')].filter(e=>e.id);
 try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.id in s))return;if(e.type==='checkbox')e.checked=s[e.id];else e.value=s[e.id];e.dispatchEvent(new Event('change'))})}catch(_){}
 const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
 const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
-const run=()=>{save();if(typeof calc==='function'&&ready())calc()};
+let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));
+const run=()=>{save();const g=sig();if(g===last)return;if(typeof calc==='function'&&ready()){last=g;calc()}};
 els.forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
 card.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [id,v]=b.dataset.set.split('=');const el=document.getElementById(id);if(el){el.value=v;run()}}));
-if(typeof calc==='function'&&ready())calc();
+if(typeof calc==='function'&&ready()){last=sig();calc()}
 })();
 function copyLink(b){const u=location.href;const done=()=>{b.textContent='已複製連結 ✓';setTimeout(()=>b.textContent='複製連結',2000)};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>{prompt('複製這個連結：',u)})}else{prompt('複製這個連結：',u)}}
