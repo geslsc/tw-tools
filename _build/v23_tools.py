@@ -65,7 +65,7 @@ def updates_html():
     by = {t["slug"]: t for t in TOOLS}
     n = "".join(f'<a class="nw th-{s}" href="{s}.html"><span class="ico">{ICONS.get(s,"")}</span><span><small>{d}・{by[s]["name"]}</small><b>{t}</b><span>{x}</span></span></a>' for d, s, t, x in NEWS)
     return f"""<button type="button" class="nbar" id="nbar" hidden><span class="nt">NEW</span><span>{NEWS_BAR}</span><i>看更新 ›</i></button>
-<section class="deck" id="deck" aria-label="工具介紹">{"".join(CARDS).replace('class="hc"','class="hc on"',1)}</section>
+<div class="deck" id="deck" role="region" aria-label="工具介紹">{"".join(CARDS).replace('class="hc"','class="hc on"',1)}</div>
 <div class="dnav" id="dnav" hidden><button type="button" id="dprev" aria-label="看上一個">‹</button><span class="dc" id="dnum"></span><button type="button" id="dnext">看下一個 ›</button></div>
 <div class="nwrap" id="nwrap" hidden><div class="nsheet" role="dialog" aria-modal="true" aria-labelledby="nh"><div class="nhd"><h2 id="nh">🔔 最近更新</h2><button type="button" id="nx" aria-label="關閉">✕</button></div>{n}</div></div>
 <script>(function(){{var $=function(i){{return document.getElementById(i)}},get=function(k){{try{{return localStorage.getItem(k)}}catch(e){{return null}}}},set=function(k,v){{try{{localStorage.setItem(k,v)}}catch(e){{}}}};
