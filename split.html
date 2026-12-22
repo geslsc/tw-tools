@@ -115,17 +115,27 @@ function lunar(d){
   return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
 }
 
-let goT=0,goR=0;
-function goStop(){clearTimeout(goT);cancelAnimationFrame(goR);goT=0}
+let goT=0,goR=0,goG=null,goV=null;const goVV=window.visualViewport;
+function goStop(){clearTimeout(goT);cancelAnimationFrame(goR);if(goV){goVV.removeEventListener('resize',goV);goV=null}if(goG){const g=goG;goG=null;g.remove()}}
 addEventListener('touchstart',goStop,{passive:true});
+const goInput=e=>!!e&&e.id!=='kbghost'&&e.getClientRects().length>0&&(e.tagName==='TEXTAREA'||e.tagName==='INPUT'&&!/^(checkbox|radio|button|submit|file|range)$/.test(e.type));
 // pin=1：一定停在固定位置；不給 pin：欄位已經在看得清楚的地方就不捲
 function goField(e,pin){if(!e)return;goStop();if(!matchMedia('(pointer:coarse)').matches){e.focus();return}
- const h=document.querySelector('header.top'),hb=h?h.offsetHeight:0,b=e.getBoundingClientRect(),d=b.top-hb-140;
+ const h=document.querySelector('header.top'),hb=h?h.offsetHeight:0,b=e.getBoundingClientRect(),dist=()=>e.getBoundingClientRect().top-hb-140;
  e.classList.remove('hi');void e.offsetWidth;e.classList.add('hi');
- if(Math.abs(d)<6||(!pin&&b.top>hb+20&&b.bottom<innerHeight*.45)){e.focus({preventScroll:true});return}
- const y0=scrollY,y1=Math.max(0,Math.min(y0+d,document.documentElement.scrollHeight-innerHeight)),T=matchMedia('(prefers-reduced-motion:reduce)').matches?0:320;let t0=0;
- const step=t=>{t0=t0||t;const k=T?Math.min(1,(t-t0)/T):1;window.scrollTo({top:y0+(y1-y0)*(1-Math.pow(1-k,3)),behavior:'instant'});if(k<1)goR=requestAnimationFrame(step)};goR=requestAnimationFrame(step);
- goT=setTimeout(()=>{if(e.isConnected)e.focus({preventScroll:true})},T+130)}
+ if(Math.abs(dist())<6||(!pin&&b.top>hb+20&&b.bottom<innerHeight*.45)){e.focus({preventScroll:true});return}
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,T=calm?0:320,open=goInput(document.activeElement);
+ const land=()=>{const g=goG;goG=null;if(e.isConnected){e.focus({preventScroll:true});if(g&&g.value){e.value+=g.value;e.dispatchEvent(new Event('input',{bubbles:true}))}}if(g)g.remove()};
+ const glide=()=>{clearTimeout(goT);if(goV){goVV.removeEventListener('resize',goV);goV=null}if(!e.isConnected){goStop();return}
+  const y0=scrollY,y1=Math.max(0,Math.min(y0+dist(),document.documentElement.scrollHeight-innerHeight));let t0=0;
+  const step=t=>{t0=t0||t;const k=T?Math.min(1,(t-t0)/T):1;window.scrollTo({top:y0+(y1-y0)*(1-Math.pow(1-k,3)),behavior:'instant'});if(k<1)goR=requestAnimationFrame(step);else goT=setTimeout(land,120)};goR=requestAnimationFrame(step)};
+ if(open){glide();return}
+ const g=goG=document.createElement('input');g.id='kbghost';g.type='text';g.inputMode=e.inputMode||'text';g.tabIndex=-1;g.autocomplete='off';g.setAttribute('aria-hidden','true');
+ g.style.cssText=`position:fixed;top:${hb+140}px;left:24px;width:60px;height:44px;opacity:0;font-size:16px;border:0;padding:0;margin:0;pointer-events:none;z-index:-1`;
+ document.body.appendChild(g);g.focus({preventScroll:true});
+ // 直接打開網站時，鍵盤高度停止變化就開始捲；包在別的頁面裡偵測不到，就等固定時間
+ goT=setTimeout(glide,window.top===window.self?700:520);
+ if(goVV&&window.top===window.self){goV=()=>{clearTimeout(goT);goT=setTimeout(glide,140)};goVV.addEventListener('resize',goV)}}
 const FB_CFG={"apiKey": "AIzaSyDz5FoP93LTpa9GgHljWGcLae-9f2_e9c0", "authDomain": "kuaisuan-split.firebaseapp.com", "projectId": "kuaisuan-split", "storageBucket": "kuaisuan-split.firebasestorage.app", "messagingSenderId": "967286054143", "appId": "1:967286054143:web:eafdf773bb39103cf800ca"};
 
 const KEY='twtools:trips',OLD='twtools:trip';
