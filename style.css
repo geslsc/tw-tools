@@ -270,6 +270,15 @@ footer a{color:var(--muted);margin-right:12px}
 /* 字小於 16px 的輸入格，iPhone 點下去會自動放大整個畫面 */
 @media (pointer:coarse){input,select,textarea,.pill input,.stl input{font-size:16px!important}}
 
+/* ---- v23 首頁最近更新 ---- */
+.ups{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 16px 4px;margin:14px 0 4px}
+.ups h2{font-size:16px;margin:0 0 2px}
+.up{display:flex;align-items:center;gap:12px;padding:10px 0;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}
+.ups h2+.up{border-top:0}
+.up .ico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--th-soft);color:var(--th)}.up .ico svg{width:20px;height:20px}
+.up .ut{flex:1;min-width:0;line-height:1.45}.up .ut b{display:block;font-size:15px}.up .ut span{display:block;font-size:14px;color:var(--muted)}
+.up time{flex:none;font-size:13px;color:var(--muted)}.up:hover b{color:var(--th)}
+
 /* ---- v12 介面美化 ---- */
 .pagehead{position:relative;background:linear-gradient(135deg,var(--th-soft,#e3f2ea),#fff 70%);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;overflow:hidden;align-items:center}
 .pagehead::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--th,#0f7a5a);opacity:.08}

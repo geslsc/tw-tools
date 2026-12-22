@@ -469,6 +469,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v19_tools.py"
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v20_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v21_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v22_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v23_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v12_tools.py"),encoding="utf-8").read())
 
 POST = r"""
@@ -570,6 +571,7 @@ def build():
     bys = {t["slug"]: t for t in TOOLS}
     tiles = "".join(f'<section class="group"><h2>{g}</h2><div class="grid">' + "".join(f'<a class="tile th-{s}" href="{bys[s]["slug"]}.html"><span class="ico">{ICONS.get(s,"")}</span>{('<span class="badge">'+BADGE[s]+'</span>') if s in BADGE else ''}<b>{bys[s]["name"]}</b><small>{bys[s]["short"]}</small></a>' for s in ss if s in bys) + '</div></section>' for g, ss in GROUPS)
     idx = f"""<section class="hero"><h1>算清楚，再做決定</h1><p>上班族和小家庭的生活小幫手：請假怎麼排最划算、被資遣該拿多少錢、出去玩怎麼分帳。不只算數字，還告訴你下一步該做什麼。免費、免下載，手機就能用。</p><div class="htags"><span>🆓 完全免費</span><span>📱 手機就能用</span><span>🔒 資料不上傳</span><span>⚖️ 依最新法規</span></div></section>
+{updates_html()}
 {tiles}{AD}
 <h2>為什麼做這個網站？</h2><p>生活中常常需要算一下：特休該怎麼排最划算、加班費有沒有給足、冷氣一個月要多少電費、紅包該包多少、分期到底划不划算。本站把這些常用計算整理成簡單的小工具，不用註冊、不用下載，所有計算都在你的瀏覽器裡完成，不會上傳你輸入的資料。</p>"""
     w("index.html", page(f"{SITE_NAME}｜2027 請假攻略、加班費、資遣費、特休 免費線上試算",
