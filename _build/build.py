@@ -525,7 +525,7 @@ def page(title, desc, path, inner, script="", jsonld=None):
 <link rel="canonical" href="{canon}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css">{ld}
+<link rel="stylesheet" href="style.css?v={__import__('hashlib').md5((CSS+FB_CSS).encode()).hexdigest()[:8]}">{ld}
 </head><body class="th-{path[:-5] if path.endswith('.html') else 'home'}">
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
 <main><div class="wrap">{inner}</div></main>
