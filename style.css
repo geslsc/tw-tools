@@ -277,6 +277,7 @@ footer a{color:var(--muted);margin-right:12px}
 .ups h2+.up{border-top:0}
 .up .ico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--th-soft);color:var(--th)}.up .ico svg{width:20px;height:20px}
 .up .ut{flex:1;min-width:0;line-height:1.45}.up .ut b{display:block;font-size:15px}.up .ut span{display:block;font-size:14px;color:var(--muted)}
+.up{align-items:flex-start}.up .ico{font-size:19px}.up .ut em{display:inline-block;font-style:normal;font-weight:700;font-size:13.5px;color:var(--th);margin-top:3px}
 .up time{flex:none;font-size:13px;color:var(--muted)}.up:hover b{color:var(--th)}
 
 /* ---- v25 旅遊分帳：外幣與公費 ---- */
