@@ -451,6 +451,7 @@ function calc(){const b=parseDate($('bd').value),o=parseDate($('on').value);if(!
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"new_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v3_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v4_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v5_tools.py"),encoding="utf-8").read())
 
 POST = r"""
 (function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
