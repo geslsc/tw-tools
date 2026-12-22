@@ -202,6 +202,19 @@ footer a{color:var(--muted);margin-right:12px}
 .hist .hrec{border-top:1px solid var(--line)}
 .hist input[type=search]{margin-bottom:6px;font-size:16px}
 
+.transfer{flex-wrap:wrap}
+.transfer .pbtn{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.transfer .pbtn button{font-size:13px;padding:6px 10px;min-height:36px;border-radius:9px}
+.transfer .ppart{flex-basis:100%;display:flex;gap:6px;align-items:center;margin-top:8px}
+.transfer .ppart input{width:120px;font-size:16px;padding:6px 8px}
+.paid{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#eefaf3;border:1px solid #bfe7cf;border-radius:12px;padding:8px 12px;margin:6px 0;font-size:14.5px}
+.paid .amt{font-weight:700;color:#1b7a46}
+.paid small{color:var(--muted)}
+.paid button{margin-left:auto;font-size:13px;padding:4px 10px;min-height:34px}
+.exp.pay{background:#f3fbf6}
+.exp.pay .t{color:#1b7a46}
+.allpaid{background:#eefaf3;border-radius:12px;padding:12px 14px;font-weight:700;color:#1b7a46;margin:12px 0}
+
 /* ---- v12 介面美化 ---- */
 .pagehead{position:relative;background:linear-gradient(135deg,var(--th-soft,#e3f2ea),#fff 70%);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;overflow:hidden;align-items:center}
 .pagehead::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--th,#0f7a5a);opacity:.08}
