@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/unit-price.html">
 <meta property="og:title" content="比價計算機｜買菜、保養品、日本藥妝哪裡買划算，拍照讀價格、外幣自動換算台幣"><meta property="og:description" content="市場、超市、藥妝店、網購，或日本、韓國買的價格放在一起比：拍包裝讀容量、拍標價讀價格，外幣自動換算台幣（可加海外刷卡手續費）。連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=a05cb16e"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "比價計算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "市場、超市、藥妝店、網購，或日本、韓國買的價格放在一起比：拍包裝讀容量、拍標價讀價格，外幣自動換算台幣（可加海外刷卡手續費）。連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。"}</script>
+<link rel="stylesheet" href="style.css?v=bd383290"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "比價計算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "市場、超市、藥妝店、網購，或日本、韓國買的價格放在一起比：拍包裝讀容量、拍標價讀價格，外幣自動換算台幣（可加海外刷卡手續費）。連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。"}</script>
 </head><body class="th-unit-price">
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
 <main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 比價計算器</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><div><h1>比價計算器</h1><div class="ptags"><span>📷 拍照讀價格</span><span>💱 外幣換算台幣</span><span>🏷️ 促銷也能算</span></div></div></div><p class="lead">市場、超市、藥妝店、網購，或日本、韓國買的價格放在一起比：拍包裝讀容量、拍標價讀價格，外幣自動換算台幣（可加海外刷卡手續費）。連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。</p>
@@ -31,9 +31,11 @@
 <div class="ocrm" id="ocr" hidden><div class="ocrbox" role="dialog" aria-modal="true" aria-labelledby="ocrt">
 <div class="ocrhd"><b id="ocrt">拍包裝</b><button type="button" class="plain" id="ocrx">關閉</button></div>
 <p class="sub" id="ocrh"></p>
+<p class="ocrtip">📌 拍價格標籤時<b>靠近一點</b>，讓標籤佔畫面一半以上最準。整排貨架的照片字太小，很難讀。</p>
 <div class="ocrc"><canvas id="ocrcv" aria-label="照片，可以用手指框選"></canvas></div>
 <div class="ocrbtns" id="ocrbtns"><button type="button" id="ocrgo">辨識框起來的地方</button><button type="button" class="ghost" id="ocrall">辨識整張</button><button type="button" class="plain" id="ocrre">換一張照片</button></div>
 <div class="fxr" id="ocrcur" style="margin-top:10px"><label for="ocrcs" style="margin:0">這個價格是</label><select id="ocrcs" style="width:auto"></select></div>
+<div class="addcur" id="ocrac" hidden><label style="margin-top:0">要換成哪個幣別？</label><input placeholder="打國家或幣別，例如 捷克、克朗、CZK" maxlength="20" aria-label="搜尋幣別"><div class="acl"></div><p style="margin:8px 0 0"><button type="button" class="plain" data-acx>取消</button></p></div>
 <p class="msg" id="ocrmsg" role="status"></p><div class="ocrcand" id="ocrcand"></div>
 <div id="osug"></div>
 <details class="sub" style="margin-top:10px"><summary>看辨識到的文字</summary><pre id="ocrraw"></pre></details>
@@ -257,7 +259,7 @@ function toks(s){s=String(s||'').toLowerCase();const t=new Set();(s.match(/[a-z]
  ['ml','g','kg','l','cc','mg','x'].forEach(u=>t.delete(u));return t}
 function kwOf(L2){return L2.map(l=>l.t).join(' ').replace(new RegExp('\\d+(?:\\.\\d+)?\\s*'+UNITRE+'(?![a-zA-Z])','g'),' ').replace(/[^A-Za-z0-9\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af ]+/g,' ').replace(/\s+/g,' ').trim().slice(0,160)}
 function nameGuess(L2){const ok=L2.filter(l=>{const t=l.t.replace(/\s+/g,' ').trim();if(t.length<2||t.length>24)return false;if(new RegExp('\\d+(?:\\.\\d+)?\\s*'+UNITRE).test(t))return false;
-  const good=(t.match(/[A-Za-z\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af0-9 \-]/g)||[]).length;if(/[$¥₩€£]|原價|原价|特價|特价|定價|售價|價格|税込|税抜|NT|元|円/.test(t))return false;return good/t.length>=.85&&/[A-Za-z]{3,}|[\u3400-\u9fff]{2,}/.test(t)}).sort((a,b)=>b.h-a.h);
+  const good=(t.match(/[A-Za-z\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af0-9 \-]/g)||[]).length;if(/[$¥₩€£]|原價|原价|特價|特价|定價|售價|價格|税込|税抜|NT|元|円|Kč|Kc|AKCE|\d[,.]\d{2}(?!\d)/.test(t))return false;return good/t.length>=.85&&/[A-Za-z]{3,}|[\u3400-\u9fff]{2,}/.test(t)}).sort((a,b)=>b.h-a.h);
  return ok.slice(0,2).map(l=>l.t.trim()).join(' ').slice(0,20)}
 function findHist(text,exId){const q=toks(text);if(q.size<1)return [];const inUse=new Set(S.items.map(x=>x.src).filter(Boolean));
  return H.filter(r=>r.id!==exId&&!inUse.has(r.id)).map(r=>{const rt=toks(r.n+' '+(r.ocr||''));let hit=0;q.forEach(w=>{if(rt.has(w))hit++});return {r,s:hit/Math.min(q.size,Math.max(rt.size,1))}}).filter(x=>x.s>=.5).sort((a,b)=>b.s-a.s||b.r.t-a.r.t).slice(0,3).map(x=>x.r)}
@@ -334,9 +336,17 @@ const endDrag=()=>{if(!OC.drag)return;OC.drag=null;if(OC.sel&&(OC.sel.w<12||OC.s
 cv().addEventListener('pointerup',endDrag);cv().addEventListener('pointercancel',endDrag);
 function openOcr(){const pk=OC.mode==='pkg';OC.pick={};$('ocrt').textContent=OC.mode==='both'?'📷 拍照：讀價格和容量':pk?'📷 拍包裝：讀容量':'📷 拍標價：讀價格';
  $('ocrh').textContent=OC.mode==='both'?'價格標籤、包裝都可以拍，也可以把兩個拍在同一張。按「辨識整張」就會一起找；讀錯的話，用手指框出數字再辨識一次會準很多。':pk?'用手指在照片上框出容量，例如「500ml」「60 粒」「200ml × 3 入」。框得剛好最準，也可以直接辨識整張。':'用手指框出價格數字，框得剛好最準。標籤上有原價和特價的話，等一下可以自己點選。';
- $('ocrcand').innerHTML='';$('ocrraw').textContent='';omsg('');$('osug').innerHTML='';OC.ng='';OC.hs=[];OC.retry=0;OC.force='';$('ocrcur').style.display=pk?'none':'';$('ocrbtns').style.display='';$('ocrcs').innerHTML=curList().map(c=>`<option value="${c[0]}"${(S.items[OC.i].c!=='TWD'?S.items[OC.i].c:defCur())===c[0]?' selected':''}>${esc(c[1])}${c[2]&&c[0]!=='TWD'?'（'+esc(c[2].trim())+'）':''}</option>`).join('');$('ocrgo').disabled=true;$('ocr').hidden=false;document.body.style.overflow='hidden'}
-function closeOcr(){$('ocr').hidden=true;document.body.style.overflow='';OC.base=null}
-$('ocrx').onclick=closeOcr;$('ocr').addEventListener('click',e=>{if(e.target===$('ocr'))closeOcr()});
+ $('ocrcand').innerHTML='';$('ocrraw').textContent='';omsg('');$('osug').innerHTML='';OC.ng='';OC.hs=[];OC.retry=0;OC.force='';OC.userCur='';OC.sparse=0;$('ocrcur').style.display=pk?'none':'';$('ocrbtns').style.display='';$('ocrcs').innerHTML=curList().map(c=>`<option value="${c[0]}"${(S.items[OC.i].c!=='TWD'?S.items[OC.i].c:defCur())===c[0]?' selected':''}>${esc(c[1])}${c[2]&&c[0]!=='TWD'?'（'+esc(c[2].trim())+'）':''}</option>`).join('')+'<option value="__more">＋ 其他幣別…</option>';$('ocrac').hidden=true;OC.prevCur=$('ocrcs').value;$('ocrgo').disabled=true;$('ocr').hidden=false;document.body.style.overflow='hidden'}
+function closeOcr(){$('ocr').hidden=true;document.body.style.overflow='';OC.base=null;OC.full=null;$('ocrac').hidden=true}
+$('ocrx').onclick=closeOcr;
+function setOcrCur(c){if(![...$('ocrcs').options].some(o=>o.value===c))$('ocrcs').querySelector('option[value="__more"]').insertAdjacentHTML('beforebegin',`<option value="${c}">${esc(CM[c][1])}</option>`);$('ocrcs').value=c;OC.prevCur=c;$('ocrac').hidden=true;
+ const want=c==='JPY'?'jpn':c==='KRW'?'kor':'eng';if(OC.base&&(OC.cands||OC.pc)&&!LANGS.startsWith(want)&&!ocrBusy){OC.retry=1;OC.force='';omsg('換成這個幣別的辨識語言，重新讀一次…');runOcr(!!OC.lastSel)}}
+$('ocrcs').addEventListener('change',e=>{const v=e.target.value;if(v!=='__more')OC.userCur=v;if(v==='__more'){e.target.value=OC.prevCur||'TWD';const d=$('ocrac');d.hidden=false;d.querySelector('input').value='';acList(d);d.querySelector('input').focus();return}setOcrCur(v)});
+$('ocrac').querySelector('input').addEventListener('input',()=>acList($('ocrac')));
+$('ocrac').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.acx!==undefined){$('ocrac').hidden=true;return}
+ if(t.dataset.acc){const c=t.dataset.acc;OC.userCur=c;if(t.dataset.acn&&!CM[c]){CM[c]=[c,c,'',2,''];S.cc[c]=c}if(!CUR.some(b=>b[0]===c)&&!S.xc.includes(c))S.xc.push(c);save();if(!S.cc[c]&&!autoRate(c))loadFx(true);setOcrCur(c);return}
+ if(t.dataset.acself){const n=$('ocrac').querySelector('input').value.trim().slice(0,12);if(!n)return;let k='X1';for(let j=1;CM[k];j++)k='X'+j;S.cc[k]=n;CM[k]=[k,n,'',2,''];S.xc.push(k);save();OC.userCur=k;setOcrCur(k)}});$('ocr').addEventListener('click',e=>{if(e.target===$('ocr'))closeOcr()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ocr').hidden)closeOcr()});
 $('ocrre').onclick=()=>{$('ocrf').value='';$('ocrf').click()};
 $('items').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
@@ -347,12 +357,13 @@ $('items').addEventListener('click',e=>{const b=e.target.closest('[data-cam]');i
 $('ocrf').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
  let im;try{im=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){try{im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)})}catch(__){alert('這張照片打不開，請換一張');return}}
  const W=im.width,H=im.height,k=Math.min(1,2000/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
- OC.base=c;OC.sel=null;
+ const kf=Math.min(1,4000/Math.max(W,H)),fc=document.createElement('canvas');fc.width=Math.round(W*kf);fc.height=Math.round(H*kf);fc.getContext('2d').drawImage(im,0,0,fc.width,fc.height);
+ OC.base=c;OC.full=fc;OC.sel=null;
  const t=document.createElement('canvas'),tk=96/Math.max(c.width,c.height);t.width=Math.round(c.width*tk);t.height=Math.round(c.height*tk);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
  S.items[OC.i].img=t.toDataURL('image/jpeg',.6);save();drawItems();
  openOcr();paint()});
 function prep(src,sel){let x=0,y=0,w=src.width,h=src.height;if(sel){x=sel.x;y=sel.y;w=sel.w;h=sel.h}
- const sc=sel?Math.min(4,Math.max(1,140/h)):1,c=document.createElement('canvas');c.width=Math.round(w*sc)+40;c.height=Math.round(h*sc)+40;
+ const sc=sel?Math.min(6,Math.max(1,260/h)):1,c=document.createElement('canvas');c.width=Math.round(w*sc)+40;c.height=Math.round(h*sc)+40;
  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(src,x,y,w,h,20,20,w*sc,h*sc);
  const d=g.getImageData(0,0,c.width,c.height),a=d.data,hist=new Array(256).fill(0);
  for(let i=0;i<a.length;i+=4){const v=Math.round(a[i]*.299+a[i+1]*.587+a[i+2]*.114);a[i]=v;hist[v]++}
@@ -379,7 +390,7 @@ function parsePkg(L2){const out=[],seen=new Set(),add=(q,u,lab,h,pr)=>{q=Math.ro
  if(!out.length){const nums=[...all.matchAll(/\d+(?:\.\d+)?/g)].map(m=>+m[0]).filter(v=>v>0&&v<100000);[...new Set(nums)].slice(0,6).forEach(v=>out.push({q:v,u:S.items[OC.i].u,lab:`${v}（單位自己選）`,s:0}))}
  return out.slice(0,6)}
 const PRE=[['NT$','TWD'],['NTD','TWD'],['US$','USD'],['HK$','HKD'],['NZ$','NZD'],['C$','CAD'],['A$','AUD'],['S$','SGD'],['R$','BRL'],['MOP','MOP'],['RMB','CNY'],['RM','MYR'],['CHF','CHF'],['Rp','IDR'],['S/','PEN'],['¥','JPY'],['₩','KRW'],['€','EUR'],['£','GBP'],['฿','THB'],['₫','VND'],['₺','TRY'],['₱','PHP'],['₹','INR'],['₪','ILS'],['₽','RUB'],['W','KRW'],['$','']];
-const SUF=[['元','TWD'],['円','JPY'],['圓','TWD'],['원','KRW'],['₫','VND'],['Kč','CZK'],['Kcv','CZK'],['Kc','CZK'],['Ft','HUF'],['zł','PLN'],['zl','PLN'],['€','EUR'],['CHF','CHF'],['kr','KR'],['Kr','KR'],['lei','RON'],['лв','BGN'],['₺','TRY'],['TL','TRY'],['₽','RUB'],['руб','RUB'],['บาท','THB'],['baht','THB']];
+const SUF=[['元','TWD'],['円','JPY'],['圓','TWD'],['원','KRW'],['₫','VND'],['Kč','CZK'],['Kcv','CZK'],['KcY','CZK'],['Kcy','CZK'],['Kč.','CZK'],['Kc','CZK'],['Ft','HUF'],['zł','PLN'],['zl','PLN'],['€','EUR'],['CHF','CHF'],['kr','KR'],['Kr','KR'],['lei','RON'],['лв','BGN'],['₺','TRY'],['TL','TRY'],['₽','RUB'],['руб','RUB'],['บาท','THB'],['baht','THB']];
 const rx=a=>a.map(s=>s[0]).sort((x,y)=>y.length-x.length).map(s=>s.replace(/[$.*+?^(){}|[\]\\\/]/g,'\\$&')).join('|');
 const TAGRE=new RegExp('('+rx(PRE)+')?\\s*(\\d{1,3}(?:[,.\\u00a0 ]\\d{3})+|\\d+)(?![\\d])(?:[.,](\\d{1,2})(?!\\d))?\\s*('+rx(SUF)+')?(?![A-Za-z\\d])','g');
 function curOf(sym,list){const c=(list.find(s=>s[0]===sym)||[])[1];if(c==='KR')return ['SEK','NOK','DKK','ISK'].includes(TZC)?TZC:'SEK';return c||''}
@@ -395,17 +406,19 @@ function parseTag(L2){const out=[],seen=new Set(),maxH=Math.max(1,...L2.map(l=>l
    out.push({v,cur,s,lab:fmt(v,m[3]?2:0),hint:/原價|原价|定價|本体/.test(t)?'原價':/特價|優惠|促銷|会員|會員|税込/.test(t)?(/税込/.test(t)?'含稅價':'特價'):(cur&&cur!=='TWD'&&CM[cur]?CM[cur][1]:'')})}});
  out.sort((a,b)=>b.s-a.s);return out.slice(0,6)}
 async function runOcr(useSel){if(!OC.base||ocrBusy)return;ocrBusy=true;$('ocrgo').disabled=$('ocrall').disabled=true;$('ocrcand').innerHTML='';omsg('準備辨識程式…');
- try{const w=await getWorker();await needLangs(w);const img=prep(OC.base,useSel?OC.sel:null);const r=await w.recognize(img,{},{blocks:true,text:true});try{localStorage.setItem('twtools:ocrok','1')}catch(_){}
+ try{const w=await getWorker();await needLangs(w);OC.lastSel=useSel;const F=OC.full||OC.base,rk=F.width/OC.base.width,s0=OC.sel;const img=useSel&&s0?prep(F,{x:s0.x*rk,y:s0.y*rk,w:s0.w*rk,h:s0.h*rk}):prep(OC.base,null);
+  try{await w.setParameters({tessedit_pageseg_mode:useSel?'6':OC.sparse?'11':'6'})}catch(_){}const r=await w.recognize(img,{},{blocks:true,text:true});try{localStorage.setItem('twtools:ocrok','1')}catch(_){}
   const L2=lines(r.data);$('ocrraw').textContent=L2.map(l=>l.t).join('\n')||'（沒有讀到文字）';
   const cs=OC.mode==='pkg'?[]:parseTag(L2).filter(c=>OC.mode!=='both'||c.v>=10||c.cur);OC.cands=cs;OC.pc=OC.mode==='tag'?[]:parsePkg(L2).filter(c=>OC.mode==='pkg'||!/單位自己選/.test(c.lab));
   if(OC.mode!=='pkg'){const all=L2.map(l=>l.t).join(' ');const sy=(cs.find(c=>c.cur)||{}).cur;
-   const scr=/[\uac00-\ud7af]{1,}/.test(all)&&!/[\u3040-\u30ff]/.test(all)?'KRW':/[\u3040-\u30ff]|税込|税抜|円|本体|価格/.test(all)?'JPY':'';
+   const jl=LANGS.startsWith('jpn'),kl=LANGS.startsWith('kor');const kr=kl?/원/.test(all):/[\uac00-\ud7af]{2,}/.test(all)&&!/[\u3040-\u30ff]/.test(all);const jp=jl?/税込|税抜|円|本体価格/.test(all):/[\u3040-\u30ff]{2,}|税込|税抜|円|本体|価格/.test(all);const scr=kr?'KRW':jp?'JPY':'';
    const dc=sy||scr||TZC||(S.items[OC.i].c!=='TWD'?S.items[OC.i].c:'');
-   if(dc&&CM[dc]){if(![...$('ocrcs').options].some(o=>o.value===dc))$('ocrcs').insertAdjacentHTML('beforeend',`<option value="${dc}">${esc(CM[dc][1])}</option>`);$('ocrcs').value=dc;
+   if(dc&&CM[dc]&&!OC.userCur){if(![...$('ocrcs').options].some(o=>o.value===dc))$('ocrcs').insertAdjacentHTML('beforeend',`<option value="${dc}">${esc(CM[dc][1])}</option>`);$('ocrcs').value=dc;
     if((dc==='JPY'&&!LANGS.startsWith('jpn')||dc==='KRW'&&!LANGS.startsWith('kor'))&&!OC.retry){OC.retry=1;omsg(dc==='JPY'?'看起來是日本的標價，改用日文辨識再讀一次…':'看起來是韓國的標價，改用韓文辨識再讀一次…');setTimeout(()=>runOcr(useSel),0);return}
     $('ocrcur').querySelector('label').textContent=sy?'看標價上的符號，這個價格是':TZC&&dc===TZC?`手機時區在${TZN}，這個價格是`:'這個價格是'}}
   if(OC.mode!=='tag'){S.items[OC.i].ocr=kwOf(L2);save();const g=nameGuess(L2);OC.ng=g;const hs=findHist(S.items[OC.i].ocr+' '+g,S.items[OC.i].id);OC.hs=hs;renderOsug(hs)}
   if(OC.mode!=='pkg'&&!cs.length&&(OC.mode==='tag'||!OC.pc.length)&&!OC.retry&&!LANGS.startsWith('jpn')){OC.retry=1;OC.force='jpn';omsg('第一次沒讀到價格，換成日文辨識再試一次…');setTimeout(()=>runOcr(useSel),0);return}
+  if(!useSel&&!cs.length&&!OC.pc.length&&!OC.sparse){OC.sparse=1;OC.force='';omsg('字比較小，換一種方式再找一次…');setTimeout(()=>runOcr(false),0);return}
   const pc=OC.pc,chip=(c,j,k)=>`<button type="button" data-${k}="${j}">${esc(c.lab)}${c.hint?`<small>${esc(c.hint)}</small>`:''}</button>`;
   if(!cs.length&&!pc.length){omsg(useSel?'沒有讀到數字。試試看框大一點、拍近一點、避開反光，或關掉後直接手動輸入。':'沒有讀到數字。用手指框出數字的位置再辨識一次，通常會準很多。')}
   else{omsg(OC.mode==='both'?'點一下正確的價格和容量就會填進去（排前面的可能性最高）：':OC.mode==='pkg'?'點一下正確的容量就會填進去（排第一個的可能性最高）：':'點一下正確的價格就會填進去（字最大的排前面）：');
