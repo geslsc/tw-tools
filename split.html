@@ -94,7 +94,7 @@ function lunar(d){
   const yn=g('yearName')||'';const day=parseInt(g('day'),10);
   return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
 }
-const FB_CFG=null;
+const FB_CFG={"apiKey": "AIzaSyDz5FoP93LTpa9GgHljWGcLae-9f2_e9c0", "authDomain": "kuaisuan-split.firebaseapp.com", "projectId": "kuaisuan-split", "storageBucket": "kuaisuan-split.firebasestorage.app", "messagingSenderId": "967286054143", "appId": "1:967286054143:web:eafdf773bb39103cf800ca"};
 
 const KEY='twtools:trips',OLD='twtools:trip';
 const rid=(n=20)=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';let s='';const r=new Uint32Array(n);(self.crypto||{}).getRandomValues?crypto.getRandomValues(r):r.forEach((_,i)=>r[i]=Math.random()*4e9);r.forEach(x=>s+=a[x%a.length]);return s};
