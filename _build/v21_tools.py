@@ -21,7 +21,7 @@ GAS = SP["body"][a:b]; SP["body"] = SP["body"][:a] + "%%PARTS%%" + SP["body"][b:
 GAS = GAS.replace("沒有加油收據？用里程估算油錢", "沒有收據？用里程估算油錢").replace('<p class="sub" style="margin:8px 0 0">有加油收據的話，直接按上面的「⛽ 油錢」，填加油總金額就好。</p>', "")
 
 PANELS = '<div class="kbox" id="kbox" style="display:none"><div class="kh"><b id="ktitle"></b><span class="sub">補充資料，都可以不填</span></div>' + \
- _p("meal", '<label>服務費</label><div class="chips" id="svc"><button type="button" data-sv="">沒有</button><button type="button" data-sv="in">已含 10%</button><button type="button" data-sv="add">另加 10%</button></div>' + _row(_t("shop", "店名", "例如 阿婆海產"), _s("meal", "哪一餐", ["早餐", "午餐", "下午茶", "晚餐", "宵夜"]))) + \
+ _p("meal", '<label>服務費</label><div class="chips" id="svc"><button type="button" class="on" data-sv="">沒有</button><button type="button" data-sv="in">已含 10%</button><button type="button" data-sv="add">另加 10%</button></div>' + _row(_t("shop", "店名", "例如 阿婆海產"), _s("meal", "哪一餐", ["早餐", "午餐", "下午茶", "晚餐", "宵夜"]))) + \
  _p("stay", _row(_t("hotel", "住哪裡", "例如 海景民宿"), _s("bf", "早餐", ["有早餐", "沒有早餐"])) + _row(_t("nights", "住幾晚", "例如 2", 3, True), _t("rooms", "幾間房", "例如 2", 3, True), _t("fee", "清潔費等加收（元）", "會加進總金額", 8, True))) + \
  _p("gas", _row(_t("liter", "加了幾公升", "例如 35.5", 7, True), _t("station", "加油站", "例如 中油 恆春站")) + GAS) + \
  _p("toll", _row(_t("road", "路段", "例如 台北到高雄"), _s("dir", "去程還是回程", ["去程", "回程", "來回"]))) + \
