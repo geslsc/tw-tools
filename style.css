@@ -244,6 +244,25 @@ footer a{color:var(--muted);margin-right:12px}
 .ocrtip{background:#fff8e6;border-radius:10px;padding:8px 12px;font-size:13.5px;margin:8px 0 0}
 #ocrac{margin-top:8px}
 
+/* ---- v21 旅遊分帳：情境欄位與分開算 ---- */
+.kbox{background:var(--th-soft,#fdebf1);border-radius:14px;padding:12px 14px 14px;margin:0 0 14px}
+.kh{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:8px}.kh b{color:var(--th)}.kh .sub{font-size:13px;color:var(--muted)}
+.kbox .row{grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr))}
+.kbox .chips{margin-bottom:12px}.kbox details{background:#fff}
+#quick button.on{border-color:var(--th);background:var(--th-soft);color:var(--th);font-weight:700}
+.part{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
+.part .pl{display:grid;grid-template-columns:minmax(0,1fr) 112px 44px;gap:8px;align-items:center}
+.part.solo{padding:8px 12px}.part.solo .pl{grid-template-columns:minmax(2.5em,auto) minmax(0,1fr) 88px 32px}
+.part .pl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:6em}
+.part input{padding:10px;font-size:16px}
+.part .px{background:transparent;color:var(--muted);padding:0;font-size:22px;font-weight:400}
+.part .chips{margin:4px 0 0}.part small{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+.pacts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.pacts button{font-size:15px;padding:9px 14px}
+.calc:empty{display:none}.calc{border:1px solid var(--line);border-left:4px solid var(--th);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.calc.bad{border-color:var(--danger);color:var(--danger)}
+.calc .who{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:4px}.calc .who b{font-variant-numeric:tabular-nums}
+.exp .x{font-size:13px;color:var(--ink);margin-top:2px;overflow-wrap:anywhere}
+
 /* ---- v12 介面美化 ---- */
 .pagehead{position:relative;background:linear-gradient(135deg,var(--th-soft,#e3f2ea),#fff 70%);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;overflow:hidden;align-items:center}
 .pagehead::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--th,#0f7a5a);opacity:.08}
