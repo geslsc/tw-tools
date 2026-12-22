@@ -22,7 +22,7 @@ GAS = GAS.replace("沒有加油收據？用里程估算油錢", "沒有收據？
 
 PANELS = '<div class="kbox" id="kbox" style="display:none"><div class="kh"><b id="ktitle"></b><span class="sub">補充資料，都可以不填</span></div>' + \
  _p("meal", '<label>服務費</label><div class="chips" id="svc"><button type="button" class="on" data-sv="">沒有</button><button type="button" data-sv="in">已含</button><button type="button" data-sv="add">另加</button><span class="svr" id="svr" style="display:none"><input id="svrate" value="10" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="服務費幾趴"> %</span></div>' + _row(_t("shop", "店名", "例如 阿婆海產"), _s("meal", "哪一餐", ["早餐", "午餐", "下午茶", "晚餐", "宵夜"]))) + \
- _p("stay", _row(_t("hotel", "住哪裡", "例如 海景民宿"), _s("bf", "早餐", ["有早餐", "沒有早餐"])) + _row(_t("nights", "住幾晚", "例如 2", 3, True), _t("rooms", "幾間房", "例如 2", 3, True), _t("fee", "清潔費等加收（元）", "會加進總金額", 8, True))) + \
+ _p("stay", _row(_t("hotel", "住哪裡", "例如 海景民宿"), _s("bf", "早餐", ["有早餐", "沒有早餐"])) + _row(_t("nights", "住幾晚", "例如 2", 3, True), _t("rooms", "幾間房", "例如 2", 3, True), _t("fee", "清潔費等加收（元）", "例如 400", 8, True))) + \
  _p("gas", _row(_t("liter", "加了幾公升", "例如 35.5", 7, True), _t("station", "加油站", "例如 中油 恆春站")) + GAS) + \
  _p("toll", _row(_t("road", "路段", "例如 台北到高雄"), _s("dir", "去程還是回程", ["去程", "回程", "來回"]))) + \
  _p("park", _row(_t("place", "停在哪裡", "例如 墾丁大街"), _t("dur", "停多久", "例如 3 小時", 20))) + \
@@ -130,20 +130,18 @@ function loadExtra(x){clearExtra();const d=dOf(x);if(!d){setKind(NK[x.item]||'')
 // ---------- 畫面
 """)
 rep("script", "function resetForm(){editId=null;", "function resetForm(){clearExtra();editId=null;")
-rep("script", "$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;$('it').value=q;$('am').focus()};", r"""$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const it=$('it'),v=it.value.trim(),k=NK[q];if(kind===k){setKind('');if(v===q)it.value='';return}if(!v||NK[v])it.value=q;setKind(k);$('am').focus()};
-// 手機鍵盤彈出時，把正在填的欄位捲到看得到的地方（標題列下方），下一格也盡量露出來
-(function(){const app=$('splitapp'),V=window.visualViewport;let cur=null,tm=0;if(!matchMedia('(pointer:coarse)').matches&&!/kbtest/.test(location.search))return;
- const typing=e=>e&&e.matches&&e.matches('input:not([readonly])')&&app.contains(e);
- function see(){if(!cur||document.activeElement!==cur)return;const vh=V?V.height:innerHeight,h=vh<innerHeight-120?vh:Math.min(vh,innerHeight*.5),o=V?V.offsetTop:0,hd=document.querySelector('header.top'),hb=hd?Math.max(0,hd.getBoundingClientRect().bottom-o):0,b=cur.getBoundingClientRect(),t=b.top-o;
-  if(t>=hb+34&&b.bottom-o<=h*.6)return;window.scrollBy({top:t-hb-44,behavior:'smooth'})}
- const later=d=>{clearTimeout(tm);tm=setTimeout(see,d)};
- app.addEventListener('focusin',e=>{cur=typing(e.target)?e.target:null;if(cur){later(350);const c=cur;setTimeout(()=>{if(cur===c)see()},900)}});app.addEventListener('focusout',()=>{cur=null;clearTimeout(tm)});
- if(V)V.addEventListener('resize',()=>{if(cur)later(80)})})();
+rep("script", "$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;$('it').value=q;$('am').focus()};", r"""$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const it=$('it'),v=it.value.trim(),k=NK[q];if(kind===k){setKind('');if(v===q)it.value='';return}if(!v||NK[v])it.value=q;setKind(k);jumpTo($('am'))};
+// 自動跳到欄位：先把欄位放到畫面上方（標題列下面），再叫出鍵盤；手機看到欄位沒被蓋住，就不會再推一次
+const headB=()=>{const h=document.querySelector('header.top');return h?Math.max(0,h.getBoundingClientRect().bottom):0},touch=()=>matchMedia('(pointer:coarse)').matches;
+function jumpTo(e){if(!e)return;if(touch()){const y=e.getBoundingClientRect().top-headB()-80;window.scrollBy({top:y,behavior:'instant'})}e.focus({preventScroll:true})}
+// 直接打開網站時（不是包在別的頁面裡），鍵盤出來後再檢查一次；真的被蓋住才移動
+if(window.visualViewport&&window.top===window.self&&touch()){const V=window.visualViewport;let tm=0;V.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{const e=document.activeElement;if(!e||e.tagName!=='INPUT'||!$('splitapp').contains(e)||V.height>innerHeight-120)return;
+ const b=e.getBoundingClientRect(),t=b.top-V.offsetTop,hb=Math.max(0,headB()-V.offsetTop);if(t<hb||b.bottom-V.offsetTop>V.height-8)window.scrollBy({top:t-hb-80,behavior:'instant'})},250)})}
 $('svc').onclick=e=>{const v=e.target.dataset.sv;if(v!==undefined)setSv(v)};
 $('kbox').addEventListener('input',e=>{const k=e.target.dataset.d;if(k==='qty'||k==='unit'){const v=Math.round(nv($('d_qty').value)*nv($('d_unit').value));if(v>0)$('am').value=v}calcForm()});
 $('am').addEventListener('input',calcForm);
-$('addpart').onclick=()=>{if(parts.length>=40)return;if(T().members.length<2){msg('emsg','先加入至少 2 個人');return}parts.push({n:'',a:'',to:new Set(),o:0});drawParts();const i=$('parts').querySelector(`[data-pn="${parts.length-1}"]`);if(i)i.focus()};
-$('solo').onclick=()=>{T().members.forEach(m=>parts.push({n:'',a:'',to:new Set([m.id]),o:1}));drawParts();const i=$('parts').querySelector('.solo [data-pa]');if(i)i.focus()};
+$('addpart').onclick=()=>{if(parts.length>=40)return;if(T().members.length<2){msg('emsg','先加入至少 2 個人');return}parts.push({n:'',a:'',to:new Set(),o:0});drawParts();const i=$('parts').querySelector(`[data-pn="${parts.length-1}"]`);jumpTo(i)};
+$('solo').onclick=()=>{T().members.forEach(m=>parts.push({n:'',a:'',to:new Set([m.id]),o:1}));drawParts();const i=$('parts').querySelector('.solo [data-pa]');jumpTo(i)};
 $('parts').addEventListener('input',e=>{const d=e.target.dataset;if(d.pn!==undefined)parts[d.pn].n=e.target.value;if(d.pa!==undefined)parts[d.pa].a=e.target.value;calcForm()});
 $('parts').addEventListener('click',e=>{const d=e.target.dataset;if(d.px!==undefined){parts.splice(+d.px,1);drawParts()}else if(d.pt!==undefined){const t=parts[d.pt].to;t.has(d.m)?t.delete(d.m):t.add(d.m);e.target.classList.toggle('on',t.has(d.m));calcForm()}});""")
 rep("script", "$('adde').onclick=()=>{const S=T(),amt=num('am');msg('emsg','');", "$('adde').onclick=()=>{const S=T(),F=formNow(),amt=F.e>0?F.amt:0;msg('emsg','');")
