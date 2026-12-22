@@ -2,12 +2,12 @@
 # v23：首頁「最近更新」＋標籤直接寫多了什麼功能
 # 以後有新功能：在 UPDATES 最上面加一行（日期, 工具代號, 一句話，18 字以內），首頁只顯示前 3 筆
 UPDATES = [
- ("12/23", "split", "酒錢、各點各的都能分開算"),
+ ("12/23", "split", "能記外幣、收公費、酒錢分開算"),
  ("12/22", "unit-price", "拍標價讀價格，外幣換台幣"),
  ("12/22", "leave-2027", "請假天數最多能排到 30 天"),
 ]
 BADGE.clear()
-BADGE.update({"split": "酒錢分開算", "unit-price": "拍照讀價格", "leave-2027": "最多排 30 天", "severance": "失業給付也能算",
+BADGE.update({"split": "外幣、公費都能記", "unit-price": "拍照讀價格", "leave-2027": "最多排 30 天", "severance": "失業給付也能算",
               "electricity": "新工具", "red-envelope": "新工具", "installment": "新工具", "savings": "新工具"})
 def updates_html():
     by = {t["slug"]: t for t in TOOLS}

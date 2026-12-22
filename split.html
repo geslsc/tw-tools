@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/split.html">
 <meta property="og:title" content="旅遊分帳｜揪團出遊一起記帳、即時同步，自動算出誰該轉給誰（免下載 App）"><meta property="og:description" content="出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=769f7bb4"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "旅遊分帳", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"}</script>
+<link rel="stylesheet" href="style.css?v=861fa1cd"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "旅遊分帳", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"}</script>
 </head><body class="th-split">
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
 <main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 旅遊分帳</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.8 0 5 2.2 5 5"/></svg></div><div><h1>旅遊分帳</h1><div class="ptags"><span>👥 多人一起記帳</span><span>⛽ 油錢分攤</span><span>🔗 一個連結分享</span></div></div></div><p class="lead">出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。</p>
@@ -22,14 +22,23 @@
 <div class="pills" id="members"></div>
 <small class="hint">點名字可以改名，按 × 可以移除</small>
 <p class="msg" id="mmsg"></p>
+<div id="fundinfo"></div>
+<button type="button" class="plain" id="fundopen" style="display:none"></button>
+<div class="fundform" id="fundform" style="display:none"><b>💰 收公費</b>
+ <div class="row" style="margin-top:8px"><div><label for="fam">每個人繳多少</label><div class="amw"><input id="fam" inputmode="decimal" placeholder="例如 3000"><select id="fcur" class="cursel" aria-label="幣別"></select></div></div>
+ <div><label for="fkeep">公費放在誰那裡（可不選）</label><select id="fkeep"></select></div></div>
+ <div class="fxr" id="ffxr" style="display:none"><span id="ffxu"></span><input id="frate" inputmode="decimal" maxlength="10" autocomplete="off" aria-label="匯率"><span>台幣</span><small id="ffxn"></small></div>
+ <label>誰繳了</label><div class="chips" id="fwho"></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="fsave">記下公費</button><button type="button" class="plain" id="fcancel">取消</button></div><p class="msg" id="fmsg"></p></div>
 
 <div class="step"><b>2</b><span id="formtitle">記一筆花費</span></div>
 <div class="chips" id="quick"><button type="button" data-q="油錢">⛽ 油錢</button><button type="button" data-q="過路費">🛣️ 過路費</button><button type="button" data-q="停車費">🅿️ 停車費</button><button type="button" data-q="住宿">🏨 住宿</button><button type="button" data-q="餐費">🍜 餐費</button><button type="button" data-q="門票">🎫 門票</button></div>
 <div class="row">
  <div><label for="it">項目</label><input id="it" placeholder="例如 晚餐、住宿" maxlength="20"></div>
- <div><label for="am">金額（元）</label><input id="am" inputmode="decimal" placeholder="例如 2400"></div>
+ <div><label for="am">金額</label><div class="amw"><input id="am" inputmode="decimal" placeholder="例如 2400"><select id="cur" class="cursel" aria-label="幣別"></select></div></div>
  <div><label for="pb">誰先付的</label><select id="pb"></select></div>
 </div>
+<div class="fxr" id="fxr" style="display:none"><span id="fxu"></span><input id="rate" inputmode="decimal" maxlength="10" autocomplete="off" aria-label="匯率"><span>台幣</span><small id="fxn"></small></div>
 <div class="kbox" id="kbox" style="display:none"><div class="kh"><b id="ktitle"></b><span class="sub">補充資料，都可以不填</span></div><div class="kp" data-kp="meal" style="display:none"><label>服務費</label><div class="chips" id="svc"><button type="button" class="on" data-sv="">沒有</button><button type="button" data-sv="in">已含</button><button type="button" data-sv="add">另加</button><span class="svr" id="svr" style="display:none"><input id="svrate" value="10" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="服務費幾趴"> %</span></div><div class="row"><div><label for="d_shop">店名</label><input id="d_shop" data-d="shop" placeholder="例如 阿婆海產" maxlength="30" autocomplete="off"></div><div><label for="d_meal">哪一餐</label><select id="d_meal" data-d="meal"><option value="">不填</option><option>早餐</option><option>午餐</option><option>下午茶</option><option>晚餐</option><option>宵夜</option></select></div></div></div><div class="kp" data-kp="stay" style="display:none"><div class="row"><div><label for="d_hotel">住哪裡</label><input id="d_hotel" data-d="hotel" placeholder="例如 海景民宿" maxlength="30" autocomplete="off"></div><div><label for="d_bf">早餐</label><select id="d_bf" data-d="bf"><option value="">不填</option><option>有早餐</option><option>沒有早餐</option></select></div></div><div class="row"><div><label for="d_nights">住幾晚</label><input id="d_nights" data-d="nights" placeholder="例如 2" maxlength="3" autocomplete="off" inputmode="decimal"></div><div><label for="d_rooms">幾間房</label><input id="d_rooms" data-d="rooms" placeholder="例如 2" maxlength="3" autocomplete="off" inputmode="decimal"></div><div><label for="d_fee">清潔費等加收（元）</label><input id="d_fee" data-d="fee" placeholder="例如 400" maxlength="8" autocomplete="off" inputmode="decimal"></div></div></div><div class="kp" data-kp="gas" style="display:none"><div class="row"><div><label for="d_liter">加了幾公升</label><input id="d_liter" data-d="liter" placeholder="例如 35.5" maxlength="7" autocomplete="off" inputmode="decimal"></div><div><label for="d_station">加油站</label><input id="d_station" data-d="station" placeholder="例如 中油" maxlength="30" autocomplete="off"></div></div><details id="gasbox"><summary>沒有收據？用里程估算油錢</summary>
  
  <div class="row" style="margin-top:10px">
@@ -86,6 +95,8 @@ fetch("https://script.google.com/macros/s/AKfycbxWDhtJjSw8HrhBXkIt3DxgMmFR1l8LR4
 <h3>有人喝酒、有人不喝，怎麼分？</h3><p>先填整張帳單的總金額，按「🍜 餐費」，再按「＋ 有人要分開算」，填酒錢多少、選有喝的人。剩下的錢會自動由大家平分。例如 4 個人吃了 3,000 元，其中 800 元的酒只有 2 個人喝，喝酒的人每人付 950 元，沒喝的每人付 550 元。</p>
 <h3>餐點是各點各的怎麼辦？</h3><p>按「🍜 餐費」，再按「各點各的」，每個人會有自己的一格，填他點了多少錢就好。一起吃的小菜不用填，會自動由大家平分。</p>
 <h3>餐廳有收服務費怎麼算？</h3><p>按「🍜 餐費」，總金額裡已經有服務費就選「已含」，還沒加就選「另加」。預設是 10%，店家收的不一樣可以直接改數字。有分開算的項目時，填菜單上的價錢就好，服務費會照每個人吃的比例加上去。</p>
+<h3>出國玩，花的是外幣怎麼記？</h3><p>在金額旁邊選幣別，填當地的金額就好。匯率會自動帶入，也可以改成你換錢的匯率；存檔後就固定，不會每天變。結算會同時顯示台幣和外幣，按「✓ 已轉帳」時可以選用哪一種錢還。</p>
+<h3>大家先繳公費（公積金）怎麼記？</h3><p>按「💰 有收公費嗎？」，填每個人繳多少。之後記花費時，「誰先付的」選「💰 公費」，餘額會自動扣。不夠就再收一次；沒用完的，結算時會跟個人代墊的錢一起算好，告訴你該退給誰多少。</p>
 <h3>油錢怎麼記？</h3><p>有加油收據最簡單：按「⛽ 油錢」，填這趟加油的總金額，記成一筆分給大家。沒有收據的話，按「⛽ 油錢」後展開「用里程估算油錢」。想讓駕駛免付，就把駕駛從「分給誰」取消。</p>
 <h3>為什麼有人不能移除？</h3><p>有記帳紀錄的人不能直接移除，避免帳算錯。先把跟他有關的花費修改或刪除，就能移除了；只是名字打錯的話，點名字改名就好。</p>
 <h3>資料會不見嗎？</h3><p>還沒開共編的帳本存在你這支手機的瀏覽器裡，換手機或清除瀏覽器資料就會不見。開啟多人共編的帳本會存在雲端，換手機也能用共編連結找回來，建議把連結傳給自己備份。</p>
@@ -153,7 +164,7 @@ if(!D||!Array.isArray(D.trips)||!D.trips.length){D={cur:null,trips:[]};
 D.trips.forEach(migrate);
 const T=()=>D.trips.find(t=>t.id===D.cur)||D.trips[0];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(_){}};
-const mName=(S,id)=>{const m=S.members.find(x=>x.id===id);return m?m.name:'（已移除）'};
+const mName=(S,id)=>{if(id===FUND)return '💰 公費';const m=S.members.find(x=>x.id===id);return m?m.name:'（已移除）'};
 let sel=new Set(),editId=null,editName=null;
 
 // ---------- 雲端（Firebase）
@@ -227,31 +238,31 @@ function setKind(k){kind=k;if(k!=='meal'&&parts.length){const n=parts.filter(p=>
  document.querySelectorAll('#quick button').forEach(b=>b.classList.toggle('on',NK[b.dataset.q]===k));calcForm()}
 function setSv(v){sv=v;document.querySelectorAll('#svc button').forEach(b=>b.classList.toggle('on',b.dataset.sv===v));$('svr').style.display=v?'':'none';calcForm()}
 // 表單目前的數字：e 填的金額、b 服務費前的金額、amt 最後總金額
-function formNow(){const e=Math.round(nv($('am').value)),fee=kind==='stay'?Math.max(0,Math.round(nv($('d_fee').value))):0,rt=Math.min(100,Math.max(0,nv($('svrate').value))),v=kind==='meal'&&rt>0?sv:'',sub=e+fee;
- return {e,fee,sv:v,rt,b:v==='in'?Math.round(sub*1e4/(100+rt))/100:sub,amt:v==='add'?Math.round(sub*(100+rt)/100):sub}}
+function formNow(){const c=curNow(),x=rateNow(),e=rdc(nv($('am').value),c),fee=kind==='stay'?Math.max(0,rdc(nv($('d_fee').value),c)):0,rt=Math.min(100,Math.max(0,nv($('svrate').value))),v=kind==='meal'&&rt>0?sv:'',sub=e+fee;
+ const amt=v==='add'?rdc(sub*(100+rt)/100,c):sub;return {c,x,e,fee,sv:v,rt,b:v==='in'?Math.round(sub*1e4/(100+rt))/100:sub,amt,tw:c==='TWD'?amt:Math.round(amt*x*100)/100}}
 const realParts=()=>parts.filter(p=>nv(p.a)>0).map(p=>({n:p.n.trim().slice(0,20),a:Math.round(nv(p.a)*100)/100,to:[...p.to],o:p.o?1:0}));
 function packD(){const F=formNow(),f={};if(kind)[...KF[kind],'note'].forEach(k=>{const v=$('d_'+k).value.trim();if(v)f[k]=v});const s=realParts();
- if(!Object.keys(f).length&&!s.length&&!F.sv)return '';return JSON.stringify(Object.assign({k:kind,f,sv:F.sv,e:F.e,b:F.b,s},F.sv?{r:F.rt}:{}))}
+ const fc=F.c!=='TWD';if(!Object.keys(f).length&&!s.length&&!F.sv&&!fc)return '';return JSON.stringify(Object.assign({k:kind,f,sv:F.sv,e:F.e,b:F.b,s},F.sv?{r:F.rt}:{},fc?{c:F.c,x:F.x,a:F.amt,m:rateM}:{}))}
 function drawParts(){const S=T(),ids=new Set(S.members.map(m=>m.id));parts.forEach(p=>{p.to=new Set([...p.to].filter(i=>ids.has(i)))});parts=parts.filter(p=>!p.o||p.to.size);
  $('parts').innerHTML=parts.map((p,i)=>p.o?`<div class="part solo"><div class="pl"><b>${esc(mName(S,[...p.to][0]))}</b><input data-pn="${i}" value="${esc(p.n)}" maxlength="20" placeholder="餐點" aria-label="點了什麼（可不填）"><input data-pa="${i}" value="${esc(p.a)}" inputmode="decimal" maxlength="9" placeholder="多少元" aria-label="多少元"><button type="button" class="px" data-px="${i}" aria-label="移除這一項">×</button></div><div class="pf" data-pf="${i}"></div></div>`
   :`<div class="part"><div class="pl"><input data-pn="${i}" value="${esc(p.n)}" maxlength="20" placeholder="例如 酒、甜點" aria-label="分開算的項目名稱"><input data-pa="${i}" value="${esc(p.a)}" inputmode="decimal" maxlength="9" placeholder="多少元" aria-label="多少元"><button type="button" class="px" data-px="${i}" aria-label="移除這一項">×</button></div><div class="pf" data-pf="${i}"></div><small>這一項算誰的？（可以選很多人）</small><div class="chips">${S.members.map(m=>`<button type="button" class="${p.to.has(m.id)?'on':''}" data-pt="${i}" data-m="${m.id}">${esc(m.name)}</button>`).join('')}</div></div>`).join('');
  showParts();calcForm()}
 function calcForm(){const S=T(),c=$('calc'),F=formNow(),s=realParts(),sp=s.reduce((a,p)=>a+p.a,0);$('sharelab').lastChild.textContent=parts.length?'剩下的由誰平分':'分給誰';c.className='calc';
  $('phint').textContent=kind==='meal'&&F.sv&&parts.length?'💡 填菜單上的原價就好，服務費會自動加':'';
- document.querySelectorAll('#parts .pf').forEach(x=>{const p=parts[x.dataset.pf],a=p?nv(p.a):0;x.textContent=F.sv&&a>0?`加 ${F.rt}% 服務費後是 ${fmt(a*(100+F.rt)/100)} 元`:''});
- if(!(F.amt>0)||!(s.length||F.sv||F.fee)){c.innerHTML='';return}
- if(sp>F.b+.5){c.className='calc bad';c.textContent=`分開算的加起來是 ${fmt(sp)} 元，比帳單的 ${fmt(F.b)} 元還多，請檢查一下。`;return}
+ document.querySelectorAll('#parts .pf').forEach(x=>{const p=parts[x.dataset.pf],a=p?nv(p.a):0;x.textContent=F.sv&&a>0?`加 ${F.rt}% 服務費後是 ${mon(a*(100+F.rt)/100,F.c)}`:''});
+ if(!(F.amt>0)||!(s.length||F.sv||F.fee||F.c!=='TWD')){c.innerHTML='';return}
+ if(sp>F.b+.5){c.className='calc bad';c.textContent=`分開算的加起來是 ${mon(sp,F.c)}，比帳單的 ${mon(F.b,F.c)}還多，請檢查一下。`;return}
  const o=shareOf({amt:F.amt,to:[...sel],d:JSON.stringify({b:F.b,s})},S.members.map(m=>m.id))||{};
- c.innerHTML=`這筆總共 <b>${fmt(F.amt)} 元</b>${F.sv?`（含服務費 ${fmt(F.amt-F.b)} 元）`:''}${F.fee?`（含加收 ${fmt(F.fee)} 元）`:''}${s.length?`<br>分開算 ${fmt(sp)} 元，剩下 ${fmt(Math.max(0,F.b-sp))} 元平分${F.sv?'，服務費照比例加':''}`:''}<div class="who">${S.members.filter(m=>o[m.id]>0).map(m=>`<span>${esc(m.name)} <b>${fmt(o[m.id])}</b></span>`).join('')}</div>`}
-function clearExtra(){document.querySelectorAll('[data-d]').forEach(e=>{e.value=''});$('svrate').value='10';$('gasmsg').textContent='';parts=[];setKind('');setSv('');drawParts()}
-function loadExtra(x){clearExtra();const d=dOf(x);if(!d){setKind(NK[x.item]||'');return}setKind(d.k);$('svrate').value=d.r;setSv(d.sv);[...(KF[d.k]||[]),'note'].forEach(k=>{if(d.f[k])$('d_'+k).value=d.f[k]});
+ c.innerHTML=`這筆總共 <b>${mon(F.amt,F.c)}</b>${F.c!=='TWD'?(F.x>0?`，約 <b>${fmt(F.tw)} 元</b>台幣`:'，請填匯率'):''}${F.sv?`（含服務費 ${mon(F.amt-F.b,F.c)}）`:''}${F.fee?`（含加收 ${mon(F.fee,F.c)}）`:''}${s.length?`<br>分開算 ${mon(sp,F.c)}，剩下 ${mon(Math.max(0,F.b-sp),F.c)} 平分${F.sv?'，服務費照比例加':''}`:''}<div class="who">${S.members.filter(m=>o[m.id]>0).map(m=>`<span>${esc(m.name)} <b>${F.c==='TWD'?fmt(o[m.id]):mon(o[m.id],F.c)}</b></span>`).join('')}</div>`}
+function clearExtra(){document.querySelectorAll('[data-d]').forEach(e=>{e.value=''});$('svrate').value='10';$('gasmsg').textContent='';parts=[];curTouched=false;setCur(defCur());setKind('');setSv('');drawParts()}
+function loadExtra(x){clearExtra();const d=dOf(x);curTouched=true;$('pb').value=x.by;setCur(d&&d.c||'TWD');if(d&&d.c){rateTouched=true;rateM=d.m;$('rate').value=d.x;$('fxn').textContent='這筆存檔時的匯率，可以改'}if(!d){setKind(NK[x.item]||'');return}setKind(d.k);$('svrate').value=d.r;setSv(d.sv);[...(KF[d.k]||[]),'note'].forEach(k=>{if(d.f[k])$('d_'+k).value=d.f[k]});
  parts=d.s.map(p=>({n:p.n,a:String(p.a),to:new Set(p.to),o:p.o}));if(d.e)$('am').value=d.e;drawParts()}
 
 // ---------- 畫面
 function drawTrips(){$('trip').innerHTML=D.trips.map(t=>`<option value="${t.id}"${t.id===D.cur?' selected':''}>${t.cloud?'☁ ':''}${esc(t.name)}（${t.exp.length} 筆）</option>`).join('')}
 function drawMembers(){const S=T();
  $('members').innerHTML=S.members.length?S.members.map(m=>editName===m.id?`<span class="pill"><input id="renm" value="${esc(m.name)}" maxlength="12" aria-label="新名字"><button type="button" data-okm="${m.id}" aria-label="儲存">✓</button></span>`:`<span class="pill"><span class="nm" data-ed="${m.id}" title="點一下改名">${esc(m.name)}</span><button type="button" aria-label="移除 ${esc(m.name)}" data-rm="${m.id}">×</button></span>`).join(''):'<span class="sub">還沒有人，先加入成員</span>';
- const pv=$('pb').value;$('pb').innerHTML=S.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');if(S.members.some(m=>m.id===pv))$('pb').value=pv;
+ const pv=$('pb').value;const hf=S.exp.some(isFund);$('pb').innerHTML=S.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')+(hf?`<option value="${FUND}">💰 公費</option>`:'');if(S.members.some(m=>m.id===pv)||hf&&pv===FUND)$('pb').value=pv;drawFund();if(!curTouched&&!editId&&!$('am').value&&!kind&&!parts.length&&curNow()!==defCur())setCur(defCur());
  [...sel].forEach(id=>{if(!S.members.some(m=>m.id===id))sel.delete(id)});
  if(!sel.size&&editId===null)S.members.forEach(m=>sel.add(m.id));
  $('sharers').innerHTML=S.members.length?`<button type="button" data-all="1">全部人</button>`+S.members.map(m=>`<button type="button" class="${sel.has(m.id)?'on':''}" data-sh="${m.id}">${esc(m.name)}</button>`).join(''):'';
@@ -263,60 +274,117 @@ function drawCloud(){const S=T(),b=$('cloudbox');
  else b.innerHTML=`<h3>想讓朋友一起記帳？</h3><p class="sub" style="margin:0 0 10px">開啟多人共編後，會產生一個群組連結。朋友打開就能一起記、即時同步，不用註冊也不用下載 App。</p><p class="sub" style="margin:0 0 10px">🔔 開啟後，這本帳（成員名字、花費、備註等）會存到 Google 雲端，拿到連結的人都看得到。名字建議用暱稱。詳見<a href="privacy.html">隱私權政策</a>。</p><button type="button" class="blue" id="gocloud">開啟多人共編</button>`;
  const g=$('gocloud');if(g)g.onclick=goCloud;const c=$('copycl');if(c)c.onclick=function(){copy(location.href.split('#')[0].split('?')[0]+'#c='+S.cloud,this,'已複製，去 LINE 貼上 ✓')}}
 const PAYI='✅ 已轉帳';const isPay=x=>x.item===PAYI&&x.to&&x.to.length===1;
+const CUR=[['TWD','新台幣','',0],['JPY','日圓','¥',0],['KRW','韓元','₩',0],['USD','美元','US$',2],['CNY','人民幣','RMB ',2],['HKD','港幣','HK$',1],['THB','泰銖','฿',0],['SGD','新加坡幣','S$',2],['MYR','馬幣','RM',2],['VND','越南盾','₫',0],['EUR','歐元','€',2],['GBP','英鎊','£',2],['AUD','澳幣','A$',2]],CS={TWD:'元',JPY:'日圓',KRW:'韓元',USD:'美元',CNY:'人民幣',HKD:'港幣',THB:'泰銖',SGD:'新幣',MYR:'馬幣',VND:'越盾',EUR:'歐元',GBP:'英鎊',AUD:'澳幣'},XCUR=[['CZK','捷克克朗','Kč ',0,'捷克 布拉格'],['HUF','匈牙利福林','Ft ',0,'匈牙利 布達佩斯'],['PLN','波蘭茲羅提','zł ',2,'波蘭'],['CHF','瑞士法郎','CHF ',2,'瑞士'],['SEK','瑞典克朗','',0,'瑞典'],['NOK','挪威克朗','',0,'挪威'],['DKK','丹麥克朗','',0,'丹麥'],['ISK','冰島克朗','',0,'冰島'],['RON','羅馬尼亞列伊','',2,'羅馬尼亞'],['BGN','保加利亞列弗','',2,'保加利亞'],['TRY','土耳其里拉','₺',0,'土耳其'],['RUB','俄羅斯盧布','₽',0,'俄羅斯'],['GEL','喬治亞拉里','',2,'喬治亞'],
+ ['CAD','加拿大幣','C$',2,'加拿大 加幣'],['NZD','紐西蘭幣','NZ$',2,'紐西蘭 紐幣'],['MXN','墨西哥披索','',0,'墨西哥'],['BRL','巴西雷亞爾','R$',2,'巴西'],['ARS','阿根廷披索','',0,'阿根廷'],['CLP','智利披索','',0,'智利'],['PEN','秘魯索爾','S/',2,'秘魯'],['COP','哥倫比亞披索','',0,'哥倫比亞'],
+ ['MOP','澳門幣','MOP ',1,'澳門'],['PHP','菲律賓披索','₱',0,'菲律賓'],['IDR','印尼盾','Rp ',0,'印尼 峇里島'],['INR','印度盧比','₹',0,'印度'],['KHR','柬埔寨瑞爾','',0,'柬埔寨 吳哥窟'],['LAK','寮國基普','',0,'寮國'],['MMK','緬甸元','',0,'緬甸'],['BND','汶萊幣','',2,'汶萊'],['NPR','尼泊爾盧比','',0,'尼泊爾'],['LKR','斯里蘭卡盧比','',0,'斯里蘭卡'],['MVR','馬爾地夫拉菲亞','',0,'馬爾地夫'],['MNT','蒙古圖格里克','',0,'蒙古'],['KZT','哈薩克堅戈','',0,'哈薩克'],['UZS','烏茲別克索姆','',0,'烏茲別克'],['BDT','孟加拉塔卡','',0,'孟加拉'],['PKR','巴基斯坦盧比','',0,'巴基斯坦'],
+ ['AED','阿聯迪拉姆','',2,'阿聯 杜拜'],['SAR','沙烏地里亞爾','',2,'沙烏地阿拉伯'],['QAR','卡達里亞爾','',2,'卡達'],['ILS','以色列謝克爾','₪',2,'以色列'],['JOD','約旦第納爾','',2,'約旦'],['EGP','埃及鎊','',0,'埃及'],['MAD','摩洛哥迪拉姆','',2,'摩洛哥'],['ZAR','南非蘭特','R ',2,'南非'],['KES','肯亞先令','',0,'肯亞'],['FJD','斐濟幣','',2,'斐濟'],['XPF','太平洋法郎','',0,'大溪地 新喀里多尼亞']],TZMAP=[[/^Asia\/Tokyo$/,'JPY','日本'],[/^Asia\/Seoul$/,'KRW','韓國'],[/^Asia\/Hong_Kong$/,'HKD','香港'],[/^Asia\/Macau$/,'MOP','澳門'],[/^Asia\/(Shanghai|Chongqing|Harbin|Urumqi)$/,'CNY','中國大陸'],
+ [/^Asia\/Bangkok$/,'THB','泰國'],[/^Asia\/Singapore$/,'SGD','新加坡'],[/^Asia\/(Kuala_Lumpur|Kuching)$/,'MYR','馬來西亞'],[/^Asia\/(Ho_Chi_Minh|Saigon)$/,'VND','越南'],[/^Asia\/Manila$/,'PHP','菲律賓'],[/^Asia\/(Jakarta|Makassar|Jayapura|Pontianak)$/,'IDR','印尼'],
+ [/^Asia\/(Kolkata|Calcutta)$/,'INR','印度'],[/^Asia\/Dubai$/,'AED','阿聯'],[/^Asia\/Phnom_Penh$/,'KHR','柬埔寨'],[/^Asia\/Vientiane$/,'LAK','寮國'],[/^Asia\/(Yangon|Rangoon)$/,'MMK','緬甸'],[/^Asia\/(Kathmandu|Katmandu)$/,'NPR','尼泊爾'],[/^Asia\/Colombo$/,'LKR','斯里蘭卡'],
+ [/^Asia\/Ulaanbaatar$/,'MNT','蒙古'],[/^Asia\/(Jerusalem|Tel_Aviv)$/,'ILS','以色列'],[/^Asia\/Qatar$/,'QAR','卡達'],[/^Asia\/Riyadh$/,'SAR','沙烏地阿拉伯'],[/^Asia\/Tbilisi$/,'GEL','喬治亞'],[/^Asia\/Almaty$/,'KZT','哈薩克'],[/^Asia\/(Tashkent|Samarkand)$/,'UZS','烏茲別克'],
+ [/^Asia\/(Dhaka|Dacca)$/,'BDT','孟加拉'],[/^Asia\/Karachi$/,'PKR','巴基斯坦'],[/^Asia\/Brunei$/,'BND','汶萊'],[/^Asia\/Amman$/,'JOD','約旦'],[/^Indian\/Maldives$/,'MVR','馬爾地夫'],
+ [/^Europe\/Prague$/,'CZK','捷克'],[/^Europe\/Budapest$/,'HUF','匈牙利'],[/^Europe\/Warsaw$/,'PLN','波蘭'],[/^Europe\/Zurich$/,'CHF','瑞士'],[/^Europe\/Stockholm$/,'SEK','瑞典'],[/^Europe\/Oslo$/,'NOK','挪威'],[/^Europe\/Copenhagen$/,'DKK','丹麥'],[/^Atlantic\/Reykjavik$/,'ISK','冰島'],
+ [/^Europe\/Bucharest$/,'RON','羅馬尼亞'],[/^Europe\/Sofia$/,'BGN','保加利亞'],[/^Europe\/Istanbul$/,'TRY','土耳其'],[/^Europe\/Moscow$/,'RUB','俄羅斯'],[/^Europe\/(London|Belfast)$/,'GBP','英國'],
+ [/^Europe\/(Paris|Berlin|Rome|Madrid|Amsterdam|Vienna|Athens|Helsinki|Lisbon|Dublin|Brussels|Zagreb|Ljubljana|Bratislava|Tallinn|Riga|Vilnius|Luxembourg|Malta|Monaco|Vatican|San_Marino|Andorra)$/,'EUR','歐洲'],
+ [/^America\/(Toronto|Vancouver|Montreal|Edmonton|Winnipeg|Halifax|Regina|St_Johns)$/,'CAD','加拿大'],[/^America\/(Mexico_City|Cancun|Tijuana|Monterrey|Merida)$/,'MXN','墨西哥'],[/^America\/Sao_Paulo$/,'BRL','巴西'],[/^America\/Argentina\//,'ARS','阿根廷'],[/^America\/Santiago$/,'CLP','智利'],[/^America\/Lima$/,'PEN','秘魯'],[/^America\/Bogota$/,'COP','哥倫比亞'],
+ [/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.*|Kentucky\/.*|Puerto_Rico)|Pacific\/(Honolulu|Guam|Saipan))$/,'USD','美國'],
+ [/^Australia\//,'AUD','澳洲'],[/^Pacific\/Auckland$/,'NZD','紐西蘭'],[/^Pacific\/Fiji$/,'FJD','斐濟'],[/^Pacific\/(Tahiti|Noumea)$/,'XPF','法屬太平洋'],
+ [/^Africa\/Cairo$/,'EGP','埃及'],[/^Africa\/Casablanca$/,'MAD','摩洛哥'],[/^Africa\/Johannesburg$/,'ZAR','南非'],[/^Africa\/Nairobi$/,'KES','肯亞']],FXK='twtools:fx';
+const CX={};CUR.concat(XCUR).forEach(c=>{CX[c[0]]={n:c[0]==='TWD'?'台幣':CS[c[0]]||c[1],s:c[2]||c[0]+' ',d:c[3]||0}});
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const rdc=(v,c)=>{const k=Math.pow(10,CX[c||'TWD'].d);return Math.round(v*k)/k};
+const mon=(v,c)=>{if(!c||c==='TWD')return fmt(v)+' 元';const r=rdc(v,c);return CX[c].s+fmt(r,r%1?CX[c].d:0)};
+const FUND='fund',FUNDI='💰 繳公費',isFund=x=>x.item===FUNDI&&!!x.to&&x.to[0]===FUND;
+const curOf=x=>{const d=dOf(x);return d&&d.c||'TWD'},faceOf=x=>{const d=dOf(x);return d&&d.c?d.a:x.amt};
+const both=x=>{const c=curOf(x);return c==='TWD'?fmt(x.amt)+' 元':mon(faceOf(x),c)+`<small>約 ${fmt(x.amt)} 元</small>`};
+const bothT=x=>{const c=curOf(x);return c==='TWD'?fmt(x.amt)+' 元':mon(faceOf(x),c)+`（約 ${fmt(x.amt)} 元）`};
+const byT=l=>l.slice().sort((a,b)=>(b.t||0)-(a.t||0));
+// 匯率：優先用這本帳手動填過的，再來是市場匯率；公費付的花費用收公費時的匯率，餘額才會準
+let FXD=null;try{FXD=JSON.parse(localStorage.getItem(FXK)||'null')}catch(_){}
+let fxBusy=false;async function loadFxD(){if(fxBusy||FXD&&Date.now()-FXD.t<6*3600e3)return;fxBusy=true;
+ for(const u of ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/twd.json','https://latest.currency-api.pages.dev/v1/currencies/twd.json']){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;const d=await r.json();if(!d.twd)continue;const o={};for(const k in d.twd)if(d.twd[k]>0)o[k.toUpperCase()]=1/d.twd[k];FXD={t:Date.now(),date:d.date,r:o};try{localStorage.setItem(FXK,JSON.stringify(FXD))}catch(_){}break}catch(_){}}
+ fxBusy=false;fillRate();fillFRate()}
+const rf=v=>v>=1?+v.toFixed(3):v>=.01?+v.toFixed(4):+v.toPrecision(3);
+function rateFor(c,by){if(c==='TWD')return {v:1,m:0,n:''};const L=byT(T().exp).filter(x=>curOf(x)===c);
+ if(by===FUND){const f=L.find(isFund);if(f)return {v:dOf(f).x,m:dOf(f).m,n:'用收公費時的匯率，公費餘額才會準'}}
+ const m=L.find(x=>dOf(x).m);if(m)return {v:dOf(m).x,m:1,n:'沿用你上次填的匯率，可以改'};
+ if(FXD&&FXD.r&&FXD.r[c]>0)return {v:rf(FXD.r[c]),m:0,n:`${FXD.date||''} 市場匯率，可以改成你換錢的匯率`};
+ if(L.length)return {v:dOf(L[0]).x,m:0,n:'沿用上一筆的匯率，可以改'};return {v:0,m:0,n:fxBusy?'正在查匯率…':'查不到匯率，請自己填'}}
+const curOpts=()=>{const o=c=>`<option value="${c[0]}">${CX[c[0]].n}</option>`;return `<optgroup label="常用">${CUR.map(o).join('')}</optgroup><optgroup label="其他">${XCUR.map(o).join('')}</optgroup>`};
+let curTouched=false,rateM=0,rateTouched=false,frateM=0,frateTouched=false,fsel=new Set(),refSel='';
+const curNow=()=>$('cur').value||'TWD',rateNow=()=>curNow()==='TWD'?1:nv($('rate').value);
+function fillRate(){const c=curNow();$('fxr').style.display=c==='TWD'?'none':'';if(c==='TWD')return;$('fxu').textContent=`1 ${CX[c].n} ＝`;if(rateTouched)return;const r=rateFor(c,$('pb').value);$('rate').value=r.v||'';rateM=r.m;$('fxn').textContent=r.n;if(!FXD)loadFxD();calcForm()}
+function setCur(c){$('cur').value=c;rateTouched=false;fillRate();calcForm()}
+function defCur(){const S=T(),x=byT(S.exp).find(x=>!isPay(x));if(x)return curOf(x);let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}const h=TZMAP.find(t=>t[0].test(z));return h&&own(CX,h[1])?h[1]:'TWD'}
+function fillFRate(){const c=$('fcur').value||'TWD';$('ffxr').style.display=c==='TWD'?'none':'';if(c==='TWD'||frateTouched)return;$('ffxu').textContent=`1 ${CX[c].n} ＝`;const r=rateFor(c,FUND);$('frate').value=r.v||'';frateM=r.m;$('ffxn').textContent=/公費/.test(r.n)?'用上次收公費的匯率，可以改':r.n;if(!FXD)loadFxD()}
+// 公費狀況：只用過一種幣別就顯示那種幣別的餘額，混用就換成台幣
+function fundOf(S){const c=S.exp.filter(isFund);if(!c.length)return null;const e=S.exp.filter(x=>!isPay(x)&&!isFund(x)&&x.by===FUND),out=S.exp.filter(x=>isPay(x)&&x.by===FUND),inn=S.exp.filter(x=>isPay(x)&&x.to[0]===FUND);
+ const all=[...c,...e,...out,...inn],one=all.every(x=>curOf(x)===curOf(c[0]))?curOf(c[0]):'',sum=l=>l.reduce((s,x)=>s+(one?faceOf(x):x.amt),0),tw=l=>l.reduce((s,x)=>s+x.amt,0);
+ const k=byT(c).map(x=>dOf(x)&&dOf(x).h).find(h=>h!==undefined&&h!==''),keep=k&&k!=='-'&&S.members.some(m=>m.id===k)?k:'';
+ return {c:one||'TWD',got:sum(c)+sum(inn),used:sum(e),back:sum(out),left:sum(c)+sum(inn)-sum(e)-sum(out),tw:tw(c)+tw(inn)-tw(e)-tw(out),keep}}
+// 對照幣別：這本帳用最多的外幣，匯率用最近一筆
+function refOf(S){const L=byT(S.exp).filter(x=>curOf(x)!=='TWD');if(!L.length)return null;const w={};L.forEach(x=>{const c=curOf(x);w[c]=(w[c]||0)+x.amt});const cs=Object.keys(w).sort((a,b)=>w[b]-w[a]),c=cs.includes(refSel)?refSel:cs[0];return {c,x:dOf(L.find(x=>curOf(x)===c)).x,cs}}
 const KN={meal:'餐費',stay:'住宿',gas:'油錢',toll:'過路費',park:'停車費',ticket:'門票'},KI={meal:'🍜',stay:'🏨',gas:'⛽',toll:'🛣️',park:'🅿️',ticket:'🎫'},NK=Object.fromEntries(Object.entries(KN).map(([k,v])=>[v,k]));
 const KF={meal:['shop','meal'],stay:['hotel','bf','nights','rooms','fee'],gas:['liter','station'],toll:['road','dir'],park:['place','dur'],ticket:['qty','unit','spot']};
 const dCache=new Map();
 // 讀出補充資料；共編的朋友也能寫入，所以每一格都重新檢查型別
 function dOf(x){if(typeof x.d!=='string'||!x.d)return null;if(dCache.has(x.d))return dCache.get(x.d);let o=null;
  try{const r=JSON.parse(x.d);if(r&&typeof r==='object'){const f={};if(r.f&&typeof r.f==='object')for(const k in r.f)f[k]=String(r.f[k]).slice(0,60);
-  o={k:Object.prototype.hasOwnProperty.call(KN,r.k)?r.k:'',f,sv:r.sv==='in'||r.sv==='add'?r.sv:'',r:+r.r>0&&+r.r<=100?+r.r:10,e:+r.e>0?+r.e:0,b:+r.b>0?+r.b:0,
+  o={k:Object.prototype.hasOwnProperty.call(KN,r.k)?r.k:'',f,sv:r.sv==='in'||r.sv==='add'?r.sv:'',r:+r.r>0&&+r.r<=100?+r.r:10,e:+r.e>0?+r.e:0,b:+r.b>0?+r.b:0,c:typeof r.c==='string'&&own(CX,r.c)&&r.c!=='TWD'&&+r.x>0&&+r.a>0?r.c:'',x:+r.x>0?+r.x:0,a:+r.a>0?+r.a:0,m:r.m?1:0,g:typeof r.g==='string'?r.g.slice(0,20):'',h:typeof r.h==='string'?r.h.slice(0,20):undefined,
    s:(Array.isArray(r.s)?r.s:[]).slice(0,40).filter(p=>p&&+p.a>0&&Array.isArray(p.to)).map(p=>({n:String(p.n||'').slice(0,20),a:+p.a,to:p.to.map(String),o:p.o?1:0}))}}}catch(_){}
  if(dCache.size>800)dCache.clear();dCache.set(x.d,o);return o}
 const touches=(x,id)=>{const d=dOf(x);return x.by===id||x.to.includes(id)||!!d&&d.s.some(p=>p.to.includes(id))};
 function shareOf(x,ids){const ok=new Set(ids),uq=a=>[...new Set(a)].filter(i=>ok.has(i)),d=dOf(x);let main=uq(x.to);const ps=(d?d.s:[]).map(p=>({a:p.a,to:uq(p.to)})).filter(p=>p.to.length);
  const sp=ps.reduce((s,p)=>s+p.a,0),base=Math.max(d&&d.b||x.amt,sp),rest=base-sp,o={};if(!main.length)main=uq(ps.flatMap(p=>p.to));if(!main.length||!(base>0))return null;
  const f=x.amt/base,put=(a,to)=>to.forEach(i=>{o[i]=(o[i]||0)+a*f/to.length});ps.forEach(p=>put(p.a,p.to));if(rest>0)put(rest,main);return o}
-function settle(S){const ids=S.members.map(m=>m.id),ix=new Map(ids.map((id,i)=>[id,i])),n=ids.length,paid=Array(n).fill(0),owe=Array(n).fill(0),sent=Array(n).fill(0),got=Array(n).fill(0);
+function settle(S){const mids=S.members.map(m=>m.id),ids=[...mids,FUND],ix=new Map(ids.map((id,i)=>[id,i])),n=ids.length,paid=Array(n).fill(0),owe=Array(n).fill(0),sent=Array(n).fill(0),got=Array(n).fill(0);
  S.exp.forEach(x=>{const to=x.to.filter(id=>ix.has(id));if(!ix.has(x.by))return;
+  if(isFund(x)){sent[ix.get(x.by)]+=x.amt;got[n-1]+=x.amt;return}
   if(isPay(x)){if(!to.length)return;sent[ix.get(x.by)]+=x.amt;got[ix.get(to[0])]+=x.amt;return}
-  const sh=shareOf(x,ids);if(!sh)return;paid[ix.get(x.by)]+=x.amt;for(const id in sh)owe[ix.get(id)]+=sh[id]});
- const net=paid.map((p,i)=>p-owe[i]+sent[i]-got[i]);const cr=[],db_=[];
+  const sh=shareOf(x,mids);if(!sh)return;paid[ix.get(x.by)]+=x.amt;for(const id in sh)owe[ix.get(id)]+=sh[id]});
+ const net=paid.map((p,i)=>p-owe[i]+sent[i]-got[i]);const fu=fundOf(S);if(fu&&fu.keep){net[ix.get(fu.keep)]+=net[n-1];net[n-1]=0}const cr=[],db_=[];
  net.forEach((v,i)=>{if(v>0.5)cr.push([i,v]);else if(v<-0.5)db_.push([i,-v])});
  cr.sort((a,b)=>b[1]-a[1]);db_.sort((a,b)=>b[1]-a[1]);const tr=[];let a=0,b=0;
  while(a<db_.length&&b<cr.length){const x=Math.min(db_[a][1],cr[b][1]);tr.push([db_[a][0],cr[b][0],Math.round(x)]);db_[a][1]-=x;cr[b][1]-=x;if(db_[a][1]<0.5)a++;if(cr[b][1]<0.5)b++}
- return {paid,owe,net,sent,got,tr:tr.filter(t=>t[2]>0),pays:S.exp.filter(isPay).sort((a,b)=>(a.t||0)-(b.t||0))}}
+ const cut=a=>a.slice(0,n-1);return {paid:cut(paid),owe:cut(owe),net:cut(net),sent:cut(sent),got:cut(got),P:[...S.members,{id:FUND,name:'💰 公費'}],fu,tr:tr.filter(t=>t[2]>0),pays:S.exp.filter(isPay).sort((a,b)=>(a.t||0)-(b.t||0))}}
 const isAll=(S,to)=>to.slice().sort().join()===S.members.map(m=>m.id).sort().join();
 const names=(S,to)=>isAll(S,to)?'全部人':to.map(j=>mName(S,j)).join('、');
 function infoOf(x){const d=dOf(x);if(!d)return '';const f=d.f,o=[],A=(v,t)=>{if(v)o.push(t||v)};
- A(f.meal);A(f.shop);if(d.sv)o.push((d.sv==='in'?'已含 ':'另加 ')+d.r+'% 服務費 '+fmt(x.amt-d.b)+' 元');
- A(f.hotel);A(f.nights,f.nights+' 晚');A(f.rooms,f.rooms+' 間房');A(f.bf);A(+f.fee>0,'含加收 '+fmt(+f.fee)+' 元');
+ A(f.meal);A(f.shop);if(d.sv)o.push((d.sv==='in'?'已含 ':'另加 ')+d.r+'% 服務費 '+mon(faceOf(x)-d.b,d.c));
+ A(f.hotel);A(f.nights,f.nights+' 晚');A(f.rooms,f.rooms+' 間房');A(f.bf);A(+f.fee>0,'含加收 '+mon(+f.fee,d.c));
  if(+f.nights>0&&!d.s.length&&x.to.length)o.push('每人每晚 '+fmt(x.amt/+f.nights/x.to.length)+' 元');
- A(f.liter,f.liter+' 公升');A(f.station);A(f.dir);A(f.road);A(f.place);A(f.dur,'停 '+f.dur);A(f.spot);if(+f.qty>0&&+f.unit>0&&Math.round(f.qty*f.unit)===Math.round(d.e))o.push(f.qty+' 張 × '+fmt(+f.unit)+' 元');A(f.note);return o.join('・')}
-function partsOf(S,x){const d=dOf(x);if(!d||!d.s.length)return '';const sp=d.s.reduce((s,p)=>s+p.a,0),rest=d.b-sp;
- return '分開算：'+d.s.map(p=>p.o?`${names(S,p.to)} ${p.n?p.n+' ':''}${fmt(p.a)}`:`${p.n||'項目'} ${fmt(p.a)}（${names(S,p.to)}）`).join('、')+(rest>.5?`；剩下 ${fmt(rest)} 由${names(S,x.to)}平分`:'')+(d.sv?'；服務費照比例加':'')}
+ A(f.liter,f.liter+' 公升');A(f.station);A(f.dir);A(f.road);A(f.place);A(f.dur,'停 '+f.dur);A(f.spot);if(+f.qty>0&&+f.unit>0&&Math.round(f.qty*f.unit)===Math.round(d.e))o.push(f.qty+' 張 × '+mon(+f.unit,d.c));A(f.note);if(d.c)o.push('匯率 '+d.x);return o.join('・')}
+function partsOf(S,x){const d=dOf(x);if(!d||!d.s.length)return '';const sp=d.s.reduce((s,p)=>s+p.a,0),rest=d.b-sp,fm=v=>d.c?mon(v,d.c):fmt(v);
+ return '分開算：'+d.s.map(p=>p.o?`${names(S,p.to)} ${p.n?p.n+' ':''}${fm(p.a)}`:`${p.n||'項目'} ${fm(p.a)}（${names(S,p.to)}）`).join('、')+(rest>.5?`；剩下 ${fm(rest)} 由${names(S,x.to)}平分`:'')+(d.sv?'；服務費照比例加':'')}
 function draw(){const S=T();drawTrips();drawMembers();drawCloud();if(!S.cloud)setTag();
- const ex=S.exp.filter(x=>!isPay(x)),total=ex.reduce((s,x)=>s+x.amt,0);
+ const ex=S.exp.filter(x=>!isPay(x)&&!isFund(x)),rc=refOf(S),ap=v=>rc?`<small>約 ${mon(v/rc.x,rc.c)}</small>`:'',total=ex.reduce((s,x)=>s+x.amt,0);
  const tm=x=>{if(!x.t)return '';const d=new Date(x.t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
- $('list').innerHTML=S.exp.map(x=>isPay(x)?`<div class="exp pay"><div><div class="t">✅ ${esc(mName(S,x.by))} 已轉帳給 ${esc(mName(S,x.to[0]))}</div><div class="m">結清紀錄・${tm(x)}${x._p?'<span class="syncing">同步中…</span>':''}</div></div><div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end"><span class="amt">${fmt(x.amt)} 元</span><button type="button" class="plain" data-de="${x.id}">取消</button></div></div>`
-  :`<div class="exp${editId===x.id?' editing':''}"><div><div class="t">${esc(x.item||'花費')}</div><div class="m">${esc(mName(S,x.by))} 先付${partsOf(S,x)?'':'・分給 '+esc(names(S,x.to))}${x._p&&S.cloud?'<span class="syncing">同步中…</span>':''}</div>${infoOf(x)?`<div class="x">${esc(infoOf(x))}</div>`:''}${partsOf(S,x)?`<div class="x">${esc(partsOf(S,x))}</div>`:''}</div><div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end"><span class="amt">${fmt(x.amt)} 元</span><button type="button" class="plain" data-ee="${x.id}">修改</button><button type="button" class="plain" data-de="${x.id}">刪除</button></div></div>`).join('');
+ const seen=new Set(),fg=x=>{const d=dOf(x);return d&&d.g||x.id};
+ $('list').innerHTML=S.exp.map(x=>{if(!isFund(x))return row(x);const g=fg(x);if(seen.has(g))return '';seen.add(g);const l=S.exp.filter(y=>isFund(y)&&fg(y)===g);
+  return `<div class="exp fnd"><div><div class="t">💰 收公費</div><div class="m">${l.map(y=>esc(mName(S,y.by))).join('、')} 各繳 ${bothT(x)}${l.some(y=>y._p)&&S.cloud?'<span class="syncing">同步中…</span>':''}</div></div><div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end"><button type="button" class="plain" data-df="${esc(g)}">刪除</button></div></div>`}).join('');
+ function row(x){return isPay(x)?`<div class="exp pay"><div><div class="t">✅ ${esc(mName(S,x.by))} 已轉帳給 ${esc(mName(S,x.to[0]))}</div><div class="m">結清紀錄・${tm(x)}${x._p?'<span class="syncing">同步中…</span>':''}</div></div><div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end"><span class="amt">${both(x)}</span><button type="button" class="plain" data-de="${x.id}">取消</button></div></div>`
+  :`<div class="exp${editId===x.id?' editing':''}"><div><div class="t">${esc(x.item||'花費')}</div><div class="m">${esc(mName(S,x.by))} ${x.by===FUND?'付':'先付'}${partsOf(S,x)?'':'・分給 '+esc(names(S,x.to))}${x._p&&S.cloud?'<span class="syncing">同步中…</span>':''}</div>${infoOf(x)?`<div class="x">${esc(infoOf(x))}</div>`:''}${partsOf(S,x)?`<div class="x">${esc(partsOf(S,x))}</div>`:''}</div><div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end"><span class="amt">${both(x)}</span><button type="button" class="plain" data-ee="${x.id}">修改</button><button type="button" class="plain" data-de="${x.id}">刪除</button></div></div>`}
  if(S.members.length<2||!ex.length){show('<span class="sub">先加入至少 2 個人，再記下花費。</span>');save();return}
  const r=settle(S);
- let h=`<div class="sub">「${esc(S.name)}」總共花了</div><div class="big">${fmt(total)} 元</div><div class="sub">平均每人 ${fmt(total/S.members.length)} 元</div>`;
- if(r.tr.length){h+=`<h3 style="margin:14px 0 4px">${r.pays.length?'還沒結清的轉帳':'要這樣轉帳就結清了'}</h3><p class="sub" style="margin:0 0 6px">轉完帳按「✓ 已轉帳」，大家就知道這筆結清了${S.cloud?'（共編的朋友也會同步看到）':''}。</p>`+r.tr.map(t=>{const k=S.members[t[0]].id+'_'+S.members[t[1]].id;return `<div class="transfer" data-tk="${k}"><b>${esc(S.members[t[0]].name)}</b><span class="arrow">→ 轉給 →</span><b>${esc(S.members[t[1]].name)}</b><span class="amt">${fmt(t[2])} 元</span><span class="pbtn"><button type="button" data-pay="${k}" data-amt="${t[2]}">✓ 已轉帳</button><button type="button" class="plain" data-ppart="${k}">只轉一部分</button></span></div>`}).join('')}
+ let h=`<div class="sub">「${esc(S.name)}」總共花了</div><div class="big">${fmt(total)} 元</div><div class="sub">平均每人 ${fmt(total/S.members.length)} 元${rc?`（約 ${mon(total/S.members.length/rc.x,rc.c)}）`:''}</div>${rc?`<p class="refc">外幣對照：${rc.cs.length>1?`<select id="refcur" aria-label="對照幣別">${rc.cs.map(c=>`<option value="${c}"${c===rc.c?' selected':''}>${CX[c].n}</option>`).join('')}</select>`:CX[rc.c].n}，用 1 ${CX[rc.c].n} ＝ ${rc.x} 台幣換算</p>`:''}`;
+ if(r.fu&&Math.abs(r.fu.tw)>.5&&r.tr.length)h+=`<p class="sub" style="margin:8px 0 0">💰 公費${r.fu.left>0?`剩下的 ${mon(r.fu.left,r.fu.c)} 要退還，`:`還差 ${mon(-r.fu.left,r.fu.c)}，`}已經一起算進下面的轉帳${r.fu.keep?`（公費由${esc(mName(S,r.fu.keep))}保管）`:''}。</p>`;
+ if(r.tr.length){h+=`<h3 style="margin:14px 0 4px">${r.pays.length?'還沒結清的轉帳':'要這樣轉帳就結清了'}</h3><p class="sub" style="margin:0 0 6px">轉完帳按「✓ 已轉帳」，大家就知道這筆結清了${S.cloud?'（共編的朋友也會同步看到）':''}。</p>`+r.tr.map(t=>{const k=r.P[t[0]].id+'_'+r.P[t[1]].id;return `<div class="transfer" data-tk="${k}"><b>${esc(r.P[t[0]].name)}</b><span class="arrow">→ ${t[0]===S.members.length?'退給':'轉給'} →</span><b>${esc(r.P[t[1]].name)}</b><span class="amt">${fmt(t[2])} 元${ap(t[2])}</span><span class="pbtn"><button type="button" data-pay="${k}" data-amt="${t[2]}">✓ 已轉帳</button><button type="button" class="plain" data-ppart="${k}">只轉一部分</button></span></div>`}).join('')}
  else h+=r.pays.length?'<div class="allpaid">🎉 全部結清了！大家都轉完帳了。</div>':'<p><b>大家剛好打平，不用轉帳 🎉</b></p>';
- if(r.pays.length)h+=`<h3 style="margin:14px 0 4px">已經轉帳的</h3>`+r.pays.map(x=>`<div class="paid">✅ <b>${esc(mName(S,x.by))}</b> → <b>${esc(mName(S,x.to[0]))}</b><span class="amt">${fmt(x.amt)} 元</span><small>${tm(x)}</small><button type="button" class="plain" data-unpay="${x.id}">取消</button></div>`).join('');
- h+=`<details><summary>每個人的明細</summary><table><tr><th>成員</th><th>先付了</th><th>應分攤</th>${r.pays.length?'<th>已轉出／收到</th>':''}<th>還差</th></tr>`+S.members.map((m,i)=>`<tr><td>${esc(m.name)}</td><td>${fmt(r.paid[i])}</td><td>${fmt(r.owe[i])}</td>${r.pays.length?`<td>${r.sent[i]?'轉出 '+fmt(r.sent[i]):''}${r.sent[i]&&r.got[i]?'<br>':''}${r.got[i]?'收到 '+fmt(r.got[i]):''}${!r.sent[i]&&!r.got[i]?'—':''}</td>`:''}<td>${Math.abs(r.net[i])<0.5?'0':(r.net[i]>0?'+':'')+fmt(r.net[i])}</td></tr>`).join('')+`</table><p class="sub">「還差」是正的代表別人還要轉給他，負的代表他還要轉出去。</p></details>`;
+ if(r.pays.length)h+=`<h3 style="margin:14px 0 4px">已經轉帳的</h3>`+r.pays.map(x=>`<div class="paid">✅ <b>${esc(mName(S,x.by))}</b> → <b>${esc(mName(S,x.to[0]))}</b><span class="amt">${both(x)}</span><small>${tm(x)}</small><button type="button" class="plain" data-unpay="${x.id}">取消</button></div>`).join('');
+ h+=`<details><summary>每個人的明細</summary><table><tr><th>成員</th><th>先付了</th><th>應分攤</th>${r.pays.length||r.fu?`<th>${r.fu?'繳公費／轉帳':'已轉出／收到'}</th>`:''}<th>還差</th></tr>`+S.members.map((m,i)=>`<tr><td>${esc(m.name)}</td><td>${fmt(r.paid[i])}</td><td>${fmt(r.owe[i])}</td>${r.pays.length||r.fu?`<td>${r.sent[i]?'轉出 '+fmt(r.sent[i]):''}${r.sent[i]&&r.got[i]?'<br>':''}${r.got[i]?'收到 '+fmt(r.got[i]):''}${!r.sent[i]&&!r.got[i]?'—':''}</td>`:''}<td>${Math.abs(r.net[i])<0.5?'0':(r.net[i]>0?'+':'')+fmt(r.net[i])}</td></tr>`).join('')+`</table><p class="sub">「還差」是正的代表別人還要轉給他，負的代表他還要轉出去。</p></details>`;
  show(h);save()}
-function markPaid(k,amt){const S=T(),[a,b]=k.split('_');if(!(amt>0)||!S.members.some(m=>m.id===a)||!S.members.some(m=>m.id===b))return;
- opSaveExp({item:PAYI,amt:Math.round(amt*100)/100,by:a,to:[b]}).then(()=>msg('smsg',`已記下：${mName(S,a)} 轉給 ${mName(S,b)} ${fmt(amt)} 元。按「取消」可以改回來。`))}
+function markPaid(k,amt,c,face){const S=T(),[a,b]=k.split('_'),okm=i=>i===FUND||S.members.some(m=>m.id===i),rc=refOf(S);if(!(amt>0)||!okm(a)||!okm(b))return;const fc=c&&c!=='TWD'&&rc;
+ opSaveExp(Object.assign({item:PAYI,amt:Math.round(amt*100)/100,by:a,to:[b]},fc?{d:JSON.stringify({c,x:rc.x,a:rdc(face||amt/rc.x,c)})}:{})).then(()=>msg('smsg',`已記下：${mName(S,a)} 轉給 ${mName(S,b)} ${fc?mon(face||amt/rc.x,c):fmt(amt)+' 元'}。按「取消」可以改回來。`))}
+$('out').addEventListener('change',e=>{if(e.target.id==='refcur'){refSel=e.target.value;draw()}});
 $('out').addEventListener('click',e=>{const t=e.target;
- if(t.dataset.pay){markPaid(t.dataset.pay,+t.dataset.amt);return}
+ if(t.dataset.payc){markPaid(t.dataset.k,+t.dataset.amt,t.dataset.payc);return}
+ if(t.dataset.pay){const rc=refOf(T()),v=+t.dataset.amt,row=t.closest('.transfer');if(!rc){markPaid(t.dataset.pay,v);return}const o=row.querySelector('.payc');if(o){o.remove();return}const q=row.querySelector('.ppart');if(q)q.remove();
+  row.insertAdjacentHTML('beforeend',`<span class="payc"><span>用哪一種錢還的？</span><button type="button" class="ghost" data-payc="TWD" data-k="${t.dataset.pay}" data-amt="${v}">台幣 ${fmt(v)} 元</button><button type="button" class="ghost" data-payc="${rc.c}" data-k="${t.dataset.pay}" data-amt="${v}">${CX[rc.c].n} ${mon(v/rc.x,rc.c)}</button></span>`);return}
  if(t.dataset.unpay){opDelExp(t.dataset.unpay);return}
- if(t.dataset.ppart){const row=t.closest('.transfer');if(row.querySelector('.ppart'))return;const k=t.dataset.ppart;const full=+row.querySelector('[data-pay]').dataset.amt;
-  row.insertAdjacentHTML('beforeend',`<span class="ppart"><input inputmode="decimal" placeholder="轉了多少" aria-label="這次轉了多少元"><span>元</span><button type="button" data-pok="${k}">記下</button><button type="button" class="plain" data-pcx>取消</button></span>`);
+ if(t.dataset.ppart){const row=t.closest('.transfer');if(row.querySelector('.ppart'))return;const pc=row.querySelector('.payc');if(pc)pc.remove();const k=t.dataset.ppart,rc=refOf(T());const full=+row.querySelector('[data-pay]').dataset.amt;
+  row.insertAdjacentHTML('beforeend',`<span class="ppart"><input inputmode="decimal" placeholder="轉了多少" aria-label="這次轉了多少">${rc?`<select aria-label="幣別"><option value="TWD">台幣</option><option value="${rc.c}">${CX[rc.c].n}</option></select>`:'<span>元</span>'}<button type="button" data-pok="${k}">記下</button><button type="button" class="plain" data-pcx>取消</button></span>`);
   const inp=row.querySelector('.ppart input');goField(inp);inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();row.querySelector('[data-pok]').click()}});return}
- if(t.dataset.pok){const row=t.closest('.transfer'),v=parseFloat(row.querySelector('.ppart input').value),full=+row.querySelector('[data-pay]').dataset.amt;
-  if(!(v>0)){row.querySelector('.ppart input').focus();return}if(v>full+0.5&&!confirm(`輸入的 ${fmt(v)} 元比要轉的 ${fmt(full)} 元還多，確定要記下嗎？`))return;markPaid(t.dataset.pok,v);return}
+ if(t.dataset.pok){const row=t.closest('.transfer'),sc=row.querySelector('.ppart select'),pcur=sc?sc.value:'TWD',face=parseFloat(row.querySelector('.ppart input').value),v=pcur==='TWD'?face:face*refOf(T()).x,full=+row.querySelector('[data-pay]').dataset.amt;
+  if(!(v>0)){row.querySelector('.ppart input').focus();return}if(v>full+0.5&&!confirm(`輸入的 ${fmt(v)} 元比要轉的 ${fmt(full)} 元還多，確定要記下嗎？`))return;markPaid(t.dataset.pok,v,pcur,face);return}
  if(t.dataset.pcx!==undefined){t.closest('.ppart').remove()}});
 
 // ---------- 事件
@@ -348,25 +416,46 @@ $('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const it=$('it'),
 $('svc').onclick=e=>{const v=e.target.dataset.sv;if(v!==undefined)setSv(v)};
 $('kbox').addEventListener('input',e=>{const k=e.target.dataset.d;if(k==='qty'||k==='unit'){const v=Math.round(nv($('d_qty').value)*nv($('d_unit').value));if(v>0)$('am').value=v}calcForm()});
 $('am').addEventListener('input',calcForm);
+$('cur').innerHTML=$('fcur').innerHTML=curOpts();
+$('cur').onchange=()=>{curTouched=true;setCur($('cur').value)};$('rate').addEventListener('input',()=>{rateTouched=true;rateM=1;$('fxn').textContent='用你填的匯率，下一筆會自動沿用';calcForm()});
+$('pb').addEventListener('change',()=>fillRate());
+// ---------- 公費
+function drawFund(){const S=T(),f=fundOf(S),b=$('fundopen'),open=$('fundform').style.display!=='none';
+ b.style.display=S.members.length>1&&!open?'':'none';b.className=f?'ghost':'plain';b.textContent=f?'＋ 再收一次公費':'💰 有收公費（公積金）嗎？';
+ const done=!!f&&S.exp.some(isPay)&&!settle(S).tr.length;
+ $('fundinfo').innerHTML=f?`<div class="fundbox"><div class="fb1">💰 ${done?'公費已經跟大家結清':f.left<-.5?'公費超支':'公費還剩'} <b>${done?'✓':mon(Math.abs(f.left),f.c)}</b>${f.c!=='TWD'&&!done?` <span class="sub">約 ${fmt(Math.abs(f.tw))} 元</span>`:''}</div><small>一共收了 ${mon(f.got,f.c)}，用掉 ${mon(f.used,f.c)}${f.back>0?`，退還 ${mon(f.back,f.c)}`:''}${f.keep?`・由${esc(mName(S,f.keep))}保管`:''}</small>${f.left<-.5?`<small class="low">公費不夠了，該再收一次</small>`:f.used>0&&f.back<=0&&f.left<f.got*.15?'<small class="low">公費快用完了</small>':''}</div>`:'';if(done)$('fundinfo').querySelectorAll('.low').forEach(e=>e.remove());
+ [...fsel].forEach(i=>{if(!S.members.some(m=>m.id===i))fsel.delete(i)});
+ $('fwho').innerHTML=S.members.map(m=>`<button type="button" class="${fsel.has(m.id)?'on':''}" data-fw="${m.id}">${esc(m.name)}</button>`).join('');
+ const k=$('fkeep').value;$('fkeep').innerHTML='<option value="">先不選</option>'+S.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');$('fkeep').value=S.members.some(m=>m.id===k)?k:''}
+$('fundopen').onclick=()=>{const S=T(),f=fundOf(S),L=byT(S.exp).find(isFund);fsel=new Set(S.members.map(m=>m.id));frateTouched=false;$('fcur').value=L?curOf(L):defCur();$('fam').value='';$('fundform').style.display='';drawFund();$('fkeep').value=f?f.keep:'';fillFRate();goField($('fam'),1)};
+$('fcancel').onclick=()=>{$('fundform').style.display='none';drawFund()};
+$('fcur').onchange=()=>{frateTouched=false;fillFRate()};$('frate').addEventListener('input',()=>{frateTouched=true;frateM=1;$('ffxn').textContent='用你填的匯率'});
+$('fwho').onclick=e=>{const i=e.target.dataset.fw;if(!i)return;fsel.has(i)?fsel.delete(i):fsel.add(i);e.target.classList.toggle('on',fsel.has(i))};
+$('fsave').onclick=()=>{const S=T(),c=$('fcur').value,a=rdc(nv($('fam').value),c),x=c==='TWD'?1:nv($('frate').value);
+ if(!(a>0)){msg('fmsg','請填每個人繳多少');return}if(!(x>0)){msg('fmsg','請填匯率');return}if(a*x>1e7){msg('fmsg','金額太大了，請檢查一下');return}if(!fsel.size){msg('fmsg','請選誰繳了');return}
+ const g=rid(8),w=S.members.filter(m=>fsel.has(m.id)),d=JSON.stringify(Object.assign({g,h:$('fkeep').value||'-'},c==='TWD'?{}:{c,x,a,m:frateM}));
+ $('fundform').style.display='none';w.forEach(m=>opSaveExp({item:FUNDI,amt:c==='TWD'?a:Math.round(a*x*100)/100,by:m.id,to:[FUND],d}));msg('mmsg',`已記下公費：${w.length} 個人各繳 ${mon(a,c)}`,true);draw()};
 $('addpart').onclick=()=>{if(parts.length>=40)return;if(T().members.length<2){msg('emsg','先加入至少 2 個人');return}parts.push({n:'',a:'',to:new Set(),o:0});drawParts();const i=$('parts').querySelector(`[data-pn="${parts.length-1}"]`);goField(i,1)};
 $('solo').onclick=()=>{T().members.forEach(m=>parts.push({n:'',a:'',to:new Set([m.id]),o:1}));drawParts();const i=$('parts').querySelector('.solo [data-pa]');goField(i,1)};
 $('parts').addEventListener('input',e=>{const d=e.target.dataset;if(d.pn!==undefined)parts[d.pn].n=e.target.value;if(d.pa!==undefined)parts[d.pa].a=e.target.value;calcForm()});
 $('parts').addEventListener('click',e=>{const d=e.target.dataset;if(d.px!==undefined){parts.splice(+d.px,1);drawParts()}else if(d.pt!==undefined){const t=parts[d.pt].to;t.has(d.m)?t.delete(d.m):t.add(d.m);e.target.classList.toggle('on',t.has(d.m));calcForm()}});
-$('adde').onclick=()=>{const S=T(),F=formNow(),amt=F.e>0?F.amt:0;msg('emsg','');
+$('adde').onclick=()=>{const S=T(),F=formNow(),amt=F.e>0?F.tw:0;msg('emsg','');
+ if(F.e>0&&!(F.x>0)){msg('emsg','請填匯率');return}
  if(S.members.length<2){msg('emsg','先加入至少 2 個人');return}
  if(!amt||amt<=0||amt>10000000){msg('emsg','請輸入正確的金額');return}
  const ps=realParts(),sp=ps.reduce((a,p)=>a+p.a,0);
  if(parts.some(p=>!p.o&&p.n.trim()&&!(nv(p.a)>0))){msg('emsg','分開算的項目還沒填多少錢；不需要的話按 × 移除');return}
  const no=ps.find(p=>!p.to.length);if(no){msg('emsg',`「${no.n||'分開算的項目'}」還沒選算誰的`);return}
  if(sp>F.b+.5){msg('emsg','分開算的金額加起來比帳單還多，請檢查一下');return}
- if(!sel.size&&!(ps.length&&F.b-sp<=.5)){msg('emsg',ps.length?`還剩 ${fmt(F.b-sp)} 元沒有人分，請選由誰平分`:'至少選一個人分攤');return}
+ if(!sel.size&&!(ps.length&&F.b-sp<=.5)){msg('emsg',ps.length?`還剩 ${mon(F.b-sp,F.c)}沒有人分，請選由誰平分`:'至少選一個人分攤');return}
  const to=S.members.map(m=>m.id).filter(id=>sel.size?sel.has(id):ps.some(p=>p.to.includes(id))),dd=packD();
  if(dd.length>6000){msg('emsg','分開算的項目太多了，請拆成兩筆記');return}
  const old=editId?S.exp.find(e=>e.id===editId):null;
- const x={id:editId||undefined,item:$('it').value.trim().slice(0,20),amt:Math.round(amt),by:$('pb').value,to,t:old?old.t:undefined};if(dd)x.d=dd;
+ const x={id:editId||undefined,item:$('it').value.trim().slice(0,20),amt:F.c==='TWD'?Math.round(amt):amt,by:$('pb').value,to,t:old?old.t:undefined};if(dd)x.d=dd;
  const wasEdit=!!editId;resetForm();sel=new Set();opSaveExp(x).then(()=>{if(wasEdit)msg('emsg','已更新這筆',true)});draw()};
 $('cancele').onclick=()=>{resetForm();sel=new Set();draw()};
 $('list').onclick=e=>{const S=T(),d=e.target.dataset;
+ if(d.df!==undefined){S.exp.filter(x=>isFund(x)&&((dOf(x)||{}).g||x.id)===d.df).map(x=>x.id).forEach(opDelExp);return}
  if(d.de!==undefined){if(editId===d.de)resetForm();opDelExp(d.de);return}
  if(d.ee!==undefined){const x=S.exp.find(e=>e.id===d.ee);if(!x)return;editId=x.id;$('it').value=x.item||'';$('am').value=x.amt;sel=new Set(x.to);loadExtra(x);drawMembers();$('pb').value=x.by;
   $('adde').textContent='更新這筆';$('cancele').style.display='';$('formtitle').textContent='修改這筆花費';draw();$('pb').value=x.by;$('it').scrollIntoView({behavior:'smooth',block:'center'})}};
@@ -374,10 +463,11 @@ $('gasfill').onclick=()=>{const km=num('gkm'),ef=num('geff'),pr=num('gpr');if(!k
  const v=Math.round(km/ef*pr);$('am').value=v;$('it').value='油錢';$('gasmsg').textContent=`約 ${fmt(v)} 元，已填好，按「記下這筆」`;calcForm()};
 function copy(t,b,label){const done=()=>{const o=b.textContent;b.textContent=label;setTimeout(()=>b.textContent=o,2500)};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>prompt('複製以下內容：',t));else prompt('複製以下內容：',t)}
-$('copytxt').onclick=function(){const S=T();const ex=S.exp.filter(x=>!isPay(x));if(S.members.length<2||!ex.length){msg('smsg','還沒有可以結算的花費');return}const r=settle(S),total=ex.reduce((s,x)=>s+x.amt,0);
- let t=`【${S.name}・分帳結算】總共 ${fmt(total)} 元\n`;t+=r.tr.length?(r.pays.length?'還沒結清：\n':'')+r.tr.map(x=>`${S.members[x[0]].name} → ${S.members[x[1]].name}：${fmt(x[2])} 元`).join('\n'):(r.pays.length?'🎉 全部結清了':'大家打平，不用轉帳');
- if(r.pays.length)t+='\n\n已轉帳：\n'+r.pays.map(x=>`✅ ${mName(S,x.by)} → ${mName(S,x.to[0])}：${fmt(x.amt)} 元`).join('\n');
- t+=`\n\n明細：\n`+ex.map(x=>`・${x.item||'花費'} ${fmt(x.amt)} 元（${mName(S,x.by)} 付）${[infoOf(x),partsOf(S,x)].filter(Boolean).map(t=>'\n　'+t).join('')}`).join('\n')+`\n\n用「台灣生活小工具」算的：${location.href.split('#')[0].split('?')[0]}`;
+$('copytxt').onclick=function(){const S=T();const ex=S.exp.filter(x=>!isPay(x)&&!isFund(x)),rc=refOf(S),ap=v=>rc?`（約 ${mon(v/rc.x,rc.c)}）`:'';if(S.members.length<2||!ex.length){msg('smsg','還沒有可以結算的花費');return}const r=settle(S),total=ex.reduce((s,x)=>s+x.amt,0);
+ let t=`【${S.name}・分帳結算】總共 ${fmt(total)} 元\n`;t+=r.tr.length?(r.pays.length?'還沒結清：\n':'')+r.tr.map(x=>`${r.P[x[0]].name} → ${r.P[x[1]].name}：${fmt(x[2])} 元${ap(x[2])}`).join('\n'):(r.pays.length?'🎉 全部結清了':'大家打平，不用轉帳');
+ if(r.pays.length)t+='\n\n已轉帳：\n'+r.pays.map(x=>`✅ ${mName(S,x.by)} → ${mName(S,x.to[0])}：${bothT(x)}`).join('\n');
+ if(r.fu)t+=`\n\n💰 公費：收 ${mon(r.fu.got,r.fu.c)}，用 ${mon(r.fu.used,r.fu.c)}，剩 ${mon(r.fu.left,r.fu.c)}${r.fu.keep?`（由${mName(S,r.fu.keep)}保管）`:''}`;
+ t+=`\n\n明細：\n`+ex.map(x=>`・${x.item||'花費'} ${bothT(x)}（${mName(S,x.by)} 付）${[infoOf(x),partsOf(S,x)].filter(Boolean).map(t=>'\n　'+t).join('')}`).join('\n')+`\n\n用「台灣生活小工具」算的：${location.href.split('#')[0].split('?')[0]}`;
  copy(t,this,'已複製，去 LINE 貼上 ✓')};
 // 舊版「帳本副本」連結（#trip=）仍可匯入
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));

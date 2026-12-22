@@ -471,6 +471,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v21_tools.py"
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v22_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v23_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v24_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v25_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v12_tools.py"),encoding="utf-8").read())
 
 POST = r"""
@@ -589,7 +590,7 @@ def build():
 <h2>旅遊分帳的多人共編</h2><ul>
 <li><b>什麼時候：</b>你按下「開啟多人共編」之後。沒有開啟的帳本只存在你的裝置裡。</li>
 <li><b>目的：</b>讓拿到連結的朋友一起記帳、同步顯示。</li>
-<li><b>存哪些資料：</b>旅程名稱、成員名字、花費項目與金額、誰付的與分給誰、轉帳紀錄、記帳時間，以及你選填的店名、地點、備註等補充資料。系統會用一組隨機代號讓你匿名登入，不會取得你的姓名、Email 或電話。</li>
+<li><b>存哪些資料：</b>旅程名稱、成員名字、花費項目與金額、誰付的與分給誰、公費與轉帳紀錄、幣別與匯率、記帳時間，以及你選填的店名、地點、備註等補充資料。系統會用一組隨機代號讓你匿名登入，不會取得你的姓名、Email 或電話。</li>
 <li><b>誰看得到：</b>任何拿到共編連結的人都可以看和修改，站長在維護時也可能接觸到。請只把連結傳給一起出遊的人。</li>
 <li><b>存在哪裡、存多久：</b>存在 Google Firebase 雲端，伺服器可能在台灣以外的地方。帳本會保留到你要求刪除，或本服務結束為止。</li>
 <li><b>不開啟會怎樣：</b>還是可以自己記帳和結算，只是不能和朋友同步。</li></ul>
