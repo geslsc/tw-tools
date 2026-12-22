@@ -324,10 +324,10 @@ $('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const it=$('it'),
 // 手機鍵盤彈出時，把正在填的欄位捲到看得到的地方（標題列下方），下一格也盡量露出來
 (function(){const app=$('splitapp'),V=window.visualViewport;let cur=null,tm=0;if(!matchMedia('(pointer:coarse)').matches&&!/kbtest/.test(location.search))return;
  const typing=e=>e&&e.matches&&e.matches('input:not([readonly])')&&app.contains(e);
- function see(){if(!cur||document.activeElement!==cur)return;const h=V?V.height:innerHeight,o=V?V.offsetTop:0,hd=document.querySelector('header.top'),hb=hd?Math.max(0,hd.getBoundingClientRect().bottom-o):0,b=cur.getBoundingClientRect(),t=b.top-o;
+ function see(){if(!cur||document.activeElement!==cur)return;const vh=V?V.height:innerHeight,h=vh<innerHeight-120?vh:Math.min(vh,innerHeight*.5),o=V?V.offsetTop:0,hd=document.querySelector('header.top'),hb=hd?Math.max(0,hd.getBoundingClientRect().bottom-o):0,b=cur.getBoundingClientRect(),t=b.top-o;
   if(t>=hb+34&&b.bottom-o<=h*.6)return;window.scrollBy({top:t-hb-44,behavior:'smooth'})}
  const later=d=>{clearTimeout(tm);tm=setTimeout(see,d)};
- app.addEventListener('focusin',e=>{cur=typing(e.target)?e.target:null;if(cur)later(350)});app.addEventListener('focusout',()=>{cur=null;clearTimeout(tm)});
+ app.addEventListener('focusin',e=>{cur=typing(e.target)?e.target:null;if(cur){later(350);const c=cur;setTimeout(()=>{if(cur===c)see()},900)}});app.addEventListener('focusout',()=>{cur=null;clearTimeout(tm)});
  if(V)V.addEventListener('resize',()=>{if(cur)later(80)})})();
 $('svc').onclick=e=>{const v=e.target.dataset.sv;if(v!==undefined)setSv(v)};
 $('kbox').addEventListener('input',e=>{const k=e.target.dataset.d;if(k==='qty'||k==='unit'){const v=Math.round(nv($('d_qty').value)*nv($('d_unit').value));if(v>0)$('am').value=v}calcForm()});
