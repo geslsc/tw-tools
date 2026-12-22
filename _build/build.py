@@ -456,6 +456,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v6_tools.py")
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v7_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v8_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v9_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v10_tools.py"),encoding="utf-8").read())
 
 POST = r"""
 (function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
