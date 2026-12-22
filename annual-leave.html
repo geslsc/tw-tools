@@ -88,7 +88,7 @@ function calc(){const s=parseDate($('start').value),c=parseDate($('calcd').value
  let h=`<div class="sub">年資 ${y} 年 ${mm} 個月</div><div class="big">這個年度特休 ${d} 天</div>
  <div class="kpis"><div class="kpi"><small>已休</small><b>${+used.toFixed(1)} 天</b></div><div class="kpi ${left?'hot':''}"><small>還剩</small><b>${+left.toFixed(1)} 天</b></div>${pay?`<div class="kpi"><small>沒休完可換</small><b>${fmt(pay/30*left)} 元</b></div>`:''}</div>`;
  const ns=nextStep(m);if(ns!==null){const nd=addMonths(s,ns);h+=`<p class="sub">下一次：${ymd(nd)} 年資滿 ${ns<12?ns+' 個月':ns/12+' 年'}，特休變為 ${daysFor(ns)} 天</p>`}else h+=`<p class="sub">已達法定上限 30 天</p>`;
- if(left>=1)h+=`<p><a href="leave-2027.html?k=${Math.min(8,Math.floor(left))}" style="font-weight:700">用剩下的 ${Math.min(8,Math.floor(left))} 天，幫我排 2027 最長連假 →</a></p>`;
+ if(left>=1)h+=`<p><a href="leave-2027.html?k=${Math.min(30,Math.floor(left))}" style="font-weight:700">用剩下的 ${Math.min(30,Math.floor(left))} 天，幫我排 2027 最長連假 →</a></p>`;
  h+=`<p class="sub">年度終結或離職時沒休完的特休，雇主要換成工資發給你（日薪 = 月薪 ÷ 30）；雙方協商也可以遞延到下一年度。以週年制計算，公司若採曆年制，請以公司規定為準。</p>`;show(h)}
 
 (function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);

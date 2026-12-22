@@ -11,7 +11,7 @@
 <main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 2027 請假攻略</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 15l2 2 4-4"/></svg></div><div><h1>2027 請假攻略</h1><div class="ptags"><span>🗓️ 2027 最新行事曆</span><span>🏖️ 連假怎麼請</span><span>📲 一鍵加入行事曆</span></div></div></div><p class="lead">依人事總處公布的 2027（民國 116 年）行事曆，輸入你想用的特休天數，自動排出全年最划算的請假方案：請幾天、能連休幾天、從哪天休到哪天。</p>
 <div class="card">
 <div class="row">
- <div><label for="k">想請幾天假</label><select id="k"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+ <div><label for="k">想請幾天假</label><select id="k"><option value="1">1 天</option><option value="2" selected>2 天</option><option value="3">3 天</option><option value="4">4 天</option><option value="5">5 天</option><option value="6">6 天</option><option value="7">7 天</option><option value="8">8 天</option><option value="9">9 天</option><option value="10">10 天</option><option value="11">11 天</option><option value="12">12 天</option><option value="13">13 天</option><option value="14">14 天</option><option value="15">15 天</option><option value="20">20 天</option><option value="30">30 天</option></select></div>
  <div><label for="mon">月份</label><select id="mon"><option value="0">全年</option>
  <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option><option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
  <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select></div>
@@ -105,7 +105,7 @@ let PS=[];
 function ics(i){const p=PS[i];if(!p)return;const end=new Date(p.b.getFullYear(),p.b.getMonth(),p.b.getDate()+1);
  const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//twtools//leave//ZH','BEGIN:VEVENT','UID:'+ymd8(p.a)+'-'+p.used+'@twtools','DTSTAMP:'+ymd8(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+ymd8(p.a),'DTEND;VALUE=DATE:'+ymd8(end),'SUMMARY:連假 '+p.len+' 天（請 '+p.used+' 天）','DESCRIPTION:要請假的日子：'+p.leave.map(f).join('、'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='連假-'+ymd8(p.a)+'.ics';document.body.appendChild(a);a.click();a.remove()}catch(_){}}
-try{const q=new URLSearchParams(location.search).get('k');if(q&&+q>=1&&+q<=8)$('k').value=String(Math.floor(+q))}catch(_){}
+try{const q=new URLSearchParams(location.search).get('k');if(q&&+q>=1&&+q<=30){const v=Math.floor(+q),o=[...$('k').options].map(x=>+x.value);$('k').value=String(o.includes(v)?v:o.filter(x=>x<=v).pop())}}catch(_){}
 function calc(){const k=+$('k').value,mon=+$('mon').value;const ps=plans(k,mon);PS=ps;
  if(!ps.length){show('<span class="sub">這個月份找不到適合的方案，換個月份試試。</span>');return}
  let h=`<div class="big">請 ${ps[0].used} 天，最多連休 ${ps[0].len} 天</div>`;
