@@ -23,6 +23,21 @@
 <div class="result" id="out"></div>
 <p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
 <div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Fred-envelope.html" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
+<details class="fb" id="fb"><summary>💬 這個工具好用嗎？給我們意見</summary>
+<form onsubmit="return sendFb(event)" data-tool="紅包要包多少">
+<div class="fbk"><label><input type="radio" name="kind" value="算錯了"><span>算錯了</span></label><label><input type="radio" name="kind" value="不好用"><span>不好用</span></label><label><input type="radio" name="kind" value="想要新功能"><span>想要新功能</span></label><label><input type="radio" name="kind" value="其他" checked><span>其他</span></label></div>
+<textarea name="msg" rows="4" maxlength="2000" required placeholder="哪裡怪怪的、想多算什麼、想要什麼新工具，都可以說"></textarea>
+<input name="contact" maxlength="200" placeholder="（選填）Email，想收到回覆再填">
+<input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<button type="submit" class="btn">送出</button><p class="fbmsg" role="status"></p>
+<p class="sub">回饋只會寄給站長，不會公開。請不要填寫身分證字號等個人資料。</p></form></details>
+<script>
+function sendFb(e){e.preventDefault();const f=e.target,m=f.querySelector('.fbmsg'),b=f.querySelector('button');
+const last=+(localStorage.getItem('twtools:fbt')||0);if(Date.now()-last<30000){m.textContent='剛剛已經送出囉，請稍等一下再送。';return false}
+const d=new URLSearchParams(new FormData(f));d.set('tool',f.dataset.tool);d.set('kind',(f.querySelector('[name=kind]:checked')||{}).value||'其他');
+b.disabled=true;m.textContent='送出中…';
+fetch("https://script.google.com/macros/s/AKfycbxWDhtJjSw8HrhBXkIt3DxgMmFR1l8LR4fjArob0aS9q32f5C3tQGQD_esJEfRW4Z4WEw/exec",{method:'POST',mode:'no-cors',body:d}).then(()=>{localStorage.setItem('twtools:fbt',Date.now());m.textContent='✅ 收到了，謝謝你！我們會認真看每一則回饋。';f.querySelector('textarea').value='';}).catch(()=>{m.textContent='送出失敗，請檢查網路後再試一次，或寄信到 twtool101@gmail.com';}).finally(()=>{b.disabled=false});return false}
+</script>
 <div class="ad-slot" aria-hidden="true">廣告</div>
 <article>
 <h2>包紅包的常見習俗</h2>

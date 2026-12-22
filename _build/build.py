@@ -480,6 +480,36 @@ function copyLink(b){const u=location.href;const done=()=>{b.textContent='已複
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,()=>{prompt('複製這個連結：',u)})}else{prompt('複製這個連結：',u)}}
 """
 # ---------------------------------------------------------------- 頁面樣板
+FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbxWDhtJjSw8HrhBXkIt3DxgMmFR1l8LR4fjArob0aS9q32f5C3tQGQD_esJEfRW4Z4WEw/exec"
+def feedback_box(name):
+    return f"""<details class="fb" id="fb"><summary>💬 這個工具好用嗎？給我們意見</summary>
+<form onsubmit="return sendFb(event)" data-tool="{name}">
+<div class="fbk"><label><input type="radio" name="kind" value="算錯了"><span>算錯了</span></label><label><input type="radio" name="kind" value="不好用"><span>不好用</span></label><label><input type="radio" name="kind" value="想要新功能"><span>想要新功能</span></label><label><input type="radio" name="kind" value="其他" checked><span>其他</span></label></div>
+<textarea name="msg" rows="4" maxlength="2000" required placeholder="哪裡怪怪的、想多算什麼、想要什麼新工具，都可以說"></textarea>
+<input name="contact" maxlength="200" placeholder="（選填）Email，想收到回覆再填">
+<input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<button type="submit" class="btn">送出</button><p class="fbmsg" role="status"></p>
+<p class="sub">回饋只會寄給站長，不會公開。請不要填寫身分證字號等個人資料。</p></form></details>
+<script>
+function sendFb(e){{e.preventDefault();const f=e.target,m=f.querySelector('.fbmsg'),b=f.querySelector('button');
+const last=+(localStorage.getItem('twtools:fbt')||0);if(Date.now()-last<30000){{m.textContent='剛剛已經送出囉，請稍等一下再送。';return false}}
+const d=new URLSearchParams(new FormData(f));d.set('tool',f.dataset.tool);d.set('kind',(f.querySelector('[name=kind]:checked')||{{}}).value||'其他');
+b.disabled=true;m.textContent='送出中…';
+fetch("{FEEDBACK_URL}",{{method:'POST',mode:'no-cors',body:d}}).then(()=>{{localStorage.setItem('twtools:fbt',Date.now());m.textContent='✅ 收到了，謝謝你！我們會認真看每一則回饋。';f.querySelector('textarea').value='';}}).catch(()=>{{m.textContent='送出失敗，請檢查網路後再試一次，或寄信到 twtool101@gmail.com';}}).finally(()=>{{b.disabled=false}});return false}}
+</script>"""
+FB_CSS = """
+.fb{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 16px}
+.fb summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent);list-style:none}
+.fb summary::-webkit-details-marker{display:none}
+.fb form{padding-bottom:14px}
+.fbk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.fbk label{cursor:pointer}.fbk input{position:absolute;opacity:0}
+.fbk span{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.fbk input:checked+span{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.fb textarea,.fb input[name=contact]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+.fb .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.fbmsg{min-height:1.2em;margin:8px 0 0;font-weight:600}
+"""
 def page(title, desc, path, inner, script="", jsonld=None):
     canon = SITE_URL.rstrip("/") + "/" + path
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
@@ -503,7 +533,7 @@ def page(title, desc, path, inner, script="", jsonld=None):
 def build():
     os.makedirs(OUT, exist_ok=True)
     w = lambda name, s: open(os.path.join(OUT, name), "w", encoding="utf-8").write(s)
-    w("style.css", CSS.strip() + "\n")
+    w("style.css", (CSS + FB_CSS).strip() + "\n")
     for t in TOOLS:
         others = [o for o in TOOLS if o["slug"] != t["slug"]]
         rel = "".join(f'<li><a href="{o["slug"]}.html">{o["name"]}</a></li>' for o in others)
@@ -511,6 +541,7 @@ def build():
         inner = f"""<div class="crumb"><a href="index.html">全部工具</a> › {t['name']}</div><div class="pagehead"><div class="ico">{ICONS.get(t['slug'],'')}</div><div><h1>{t['name']}</h1></div></div><p class="lead">{t['desc']}</p>
 <div class="card">{t['body']}<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
 <div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url={share_url}" target="_blank" rel="noopener">用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)">複製連結</button></div></div>
+{feedback_box(t['name'])}
 {AD}
 <article>{t['article']}</article>
 {AD}
@@ -530,13 +561,14 @@ def build():
                          "免費線上試算工具：2027 請假攻略、加班費、資遣費、特休天數、房貸、分帳、油錢分攤、比價。", "", idx))
     about = f"""<h1>關於本站</h1><p>{SITE_NAME}是一個個人經營的免費工具網站，目標是把台灣人生活中常見的計算，做成打開就能用的小工具。</p>
 <p>所有計算都在你的瀏覽器內完成，你輸入的數字不會傳到我們這裡。為了方便你下次使用，數字只會暫存在你自己裝置的瀏覽器中，清除瀏覽器資料就會刪掉。計算結果僅供參考，涉及法規、貸款等重要決定時，請以主管機關、銀行或專業人士的資訊為準。</p>
-<p>如發現計算錯誤或有想要的新工具，歡迎來信：<a href="mailto:twtool101@gmail.com">twtool101@gmail.com</a></p>"""
+<p>如發現計算錯誤或有想要的新工具，可以在每個工具頁下方的「意見回饋」告訴我們，也歡迎來信：<a href="mailto:twtool101@gmail.com">twtool101@gmail.com</a></p>"""
     w("about.html", page(f"關於本站｜{SITE_NAME}", f"關於{SITE_NAME}", "about.html", about))
     privacy = f"""<h1>隱私權政策</h1><p>最後更新：{TODAY}</p>
 <h2>我們收集哪些資料</h2><p>本站所有工具皆在你的瀏覽器中計算，你輸入的數字不會傳送到我們的伺服器。為了方便下次使用，你輸入的數字會以 localStorage 暫存在你自己的瀏覽器中，你可以隨時清除瀏覽器資料刪除。</p>
 <h2>Cookie 與廣告</h2><p>本站使用 Google AdSense 等第三方廣告服務。Google 等第三方供應商會使用 Cookie，根據使用者先前造訪本站或其他網站的紀錄放送廣告。Google 使用廣告 Cookie，讓 Google 及其合作夥伴能根據使用者造訪本站和/或網際網路上其他網站的情形，向使用者放送廣告。</p>
 <p>你可以前往 Google <a href="https://www.google.com/settings/ads" rel="nofollow">廣告設定</a> 停用個人化廣告，或前往 <a href="https://www.aboutads.info" rel="nofollow">www.aboutads.info</a> 停用第三方供應商的個人化廣告 Cookie。</p>
 <h2>旅遊分帳的多人共編</h2><p>旅遊分帳的帳本預設只存在你自己的瀏覽器中。只有在你按下「開啟多人共編」後，該本帳本（旅程名稱、成員暱稱、花費項目與金額）才會儲存在 Google Firebase 雲端資料庫，以便和你分享連結的朋友一起編輯。我們使用匿名登入，不會取得你的姓名、Email 或電話。任何取得共編連結的人都可以檢視與編輯該帳本，請只分享給一起出遊的人，也請不要在帳本中填寫敏感個資。</p>
+<h2>意見回饋</h2><p>你在工具頁下方「意見回饋」填寫的內容（回饋類型、文字、選填的 Email）會透過 Google Apps Script 以電子郵件寄給站長，只用來改善網站與回覆你，不會公開或提供給他人。請不要在回饋中填寫身分證字號、帳號等敏感個資。</p>
 <h2>流量分析</h2><p>本站可能使用 Google Analytics 等工具統計造訪人數與使用情形，這些資料以匿名、彙整方式處理。</p>
 <h2>聯絡我們</h2><p>對本政策有任何疑問，請透過<a href="about.html">關於本站</a>頁面的信箱聯繫。</p>"""
     w("privacy.html", page(f"隱私權政策｜{SITE_NAME}", f"{SITE_NAME}隱私權政策", "privacy.html", privacy))

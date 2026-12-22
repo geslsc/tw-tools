@@ -155,3 +155,15 @@ footer a{color:var(--muted);margin-right:12px}
 .scenes button{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:600;min-height:44px;white-space:nowrap}
 .scenes button.on,.scenes button:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-2)}
 .tip{background:var(--warm-soft);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px;color:#7a3f00}
+
+.fb{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 16px}
+.fb summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent);list-style:none}
+.fb summary::-webkit-details-marker{display:none}
+.fb form{padding-bottom:14px}
+.fbk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.fbk label{cursor:pointer}.fbk input{position:absolute;opacity:0}
+.fbk span{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.fbk input:checked+span{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.fb textarea,.fb input[name=contact]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+.fb .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.fbmsg{min-height:1.2em;margin:8px 0 0;font-weight:600}
