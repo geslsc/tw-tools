@@ -293,6 +293,13 @@ footer a{color:var(--muted);margin-right:12px}
 .payc{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.payc span{flex-basis:100%;font-size:14px;color:var(--muted)}
 .ppart select{width:auto;padding:6px 8px}.refc{font-size:13px;color:var(--muted);margin:2px 0 0}.refc select{width:auto;display:inline-block;padding:4px 8px}
 
+/* ---- v26 旅程設定 ---- */
+.tripset{background:#fff;border:1.5px solid var(--th);border-radius:14px;padding:14px;margin:-6px 0 14px}
+.tripset .chips{margin:4px 0 12px}.tripset .chips select{width:auto;max-width:100%;border-radius:999px;padding:8px 12px;font-size:15px;min-height:40px;background:#fff}.tripset .chips select.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.tcur{display:inline-block;font-size:13px;font-weight:700;background:#fff;color:var(--th);border-radius:999px;padding:3px 10px;cursor:pointer}
+#splitapp.nofx .cursel{display:none}#splitapp.nofx .amw{position:relative}#splitapp.nofx .amw input{padding-right:56px}
+#splitapp.nofx .amw::after{content:"元";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;color:var(--th);background:var(--th-soft);border-radius:8px;padding:2px 8px;pointer-events:none}
+
 /* ---- v12 介面美化 ---- */
 .pagehead{position:relative;background:linear-gradient(135deg,var(--th-soft,#e3f2ea),#fff 70%);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;overflow:hidden;align-items:center}
 .pagehead::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--th,#0f7a5a);opacity:.08}
