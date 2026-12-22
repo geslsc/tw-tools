@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/unit-price.html">
 <meta property="og:title" content="比價計算機｜買菜、保養品、日本藥妝哪裡買划算，拍照讀價格、外幣自動換算台幣"><meta property="og:description" content="市場、超市、藥妝店、網購，或日本、韓國買的價格放在一起比：拍包裝讀容量、拍標價讀價格，外幣自動換算台幣（可加海外刷卡手續費）。連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=2ff0c8f2"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "比價計算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "市場、超市、藥妝店、網購，或日本、韓國買的價格放在一起比：拍包裝讀容量、拍標價讀價格，外幣自動換算台幣（可加海外刷卡手續費）。連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。"}</script>
+<link rel="stylesheet" href="style.css?v=53bfe353"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "比價計算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "市場、超市、藥妝店、網購，或日本、韓國買的價格放在一起比：拍包裝讀容量、拍標價讀價格，外幣自動換算台幣（可加海外刷卡手續費）。連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。"}</script>
 </head><body class="th-unit-price">
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
 <main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 比價計算器</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><div><h1>比價計算器</h1><div class="ptags"><span>📷 拍照讀價格</span><span>💱 外幣換算台幣</span><span>🏷️ 促銷也能算</span></div></div></div><p class="lead">市場、超市、藥妝店、網購，或日本、韓國買的價格放在一起比：拍包裝讀容量、拍標價讀價格，外幣自動換算台幣（可加海外刷卡手續費）。連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。</p>
@@ -118,6 +118,18 @@ function lunar(d){
   const yn=g('yearName')||'';const day=parseInt(g('day'),10);
   return {relatedYear:parseInt(g('relatedYear'),10),yearName:yn,month:g('month'),day:day,dayText:LUNAR_DAYS[day]||String(day),zodiac:ZODIAC[yn.slice(-1)]||''};
 }
+
+let goT=0,goR=0;
+function goStop(){clearTimeout(goT);cancelAnimationFrame(goR);goT=0}
+addEventListener('touchstart',goStop,{passive:true});
+// pin=1：一定停在固定位置；不給 pin：欄位已經在看得清楚的地方就不捲
+function goField(e,pin){if(!e)return;goStop();if(!matchMedia('(pointer:coarse)').matches){e.focus();return}
+ const h=document.querySelector('header.top'),hb=h?h.offsetHeight:0,b=e.getBoundingClientRect(),d=b.top-hb-140;
+ e.classList.remove('hi');void e.offsetWidth;e.classList.add('hi');
+ if(Math.abs(d)<6||(!pin&&b.top>hb+20&&b.bottom<innerHeight*.45)){e.focus({preventScroll:true});return}
+ const y0=scrollY,y1=Math.max(0,Math.min(y0+d,document.documentElement.scrollHeight-innerHeight)),T=matchMedia('(prefers-reduced-motion:reduce)').matches?0:320;let t0=0;
+ const step=t=>{t0=t0||t;const k=T?Math.min(1,(t-t0)/T):1;window.scrollTo({top:y0+(y1-y0)*(1-Math.pow(1-k,3)),behavior:'instant'});if(k<1)goR=requestAnimationFrame(step)};goR=requestAnimationFrame(step);
+ goT=setTimeout(()=>{if(e.isConnected)e.focus({preventScroll:true})},T+130)}
 
 const UNITS=[['g','公克','m',1],['kg','公斤','m',1000],['jin','台斤','m',600],['liang','兩','m',37.5],['ml','毫升','v',1],['l','公升','v',1000],
  ['pc','個','c',1],['piece','片','c',1],['sheet','抽','c',1],['pack','包','c',1],['ball','顆','c',1],['roll','捲','c',1],['stick','支','c',1],['bottle','瓶','c',1],['time','次','c',1]];
@@ -247,7 +259,7 @@ $('items').addEventListener('input',e=>{const it=e.target.closest('.item'),k=e.t
 $('items').addEventListener('change',e=>{const it=e.target.closest('.item'),k=e.target.dataset.k;if(!it||!k)return;if(k==='c'&&e.target.value==='__more'){e.target.value=S.items[+it.dataset.i].c;openAddCur(+it.dataset.i);return}S.items[+it.dataset.i][k]=e.target.type==='checkbox'?e.target.checked:e.target.value;if(k==='c'){drawItems();drawFx();if(e.target.value!=='TWD')loadFx()}if(k==='k'){if(e.target.value==='none')S.items[+it.dataset.i].v='';drawItems()}if(k==='u'&&+it.dataset.i===0)drawDaily();calc()});
 $('items').addEventListener('click',e=>{const d=e.target.dataset.del;if(d===undefined)return;S.items.splice(+d,1);draw();calc()});
 $('daily').addEventListener('input',e=>{S.daily=e.target.value;calc()});
-$('additem').onclick=()=>{if(S.items.length>=8)return;const last=S.items[S.items.length-1];{const nb=blank(last?last.u:'g');if(last&&last.c)nb.c=last.c;if(last&&last.st)nb.st=last.st;S.items.push(nb)}drawItems();calc();const ps=$('items').querySelectorAll('input[data-k="p"]');ps[ps.length-1].focus()};
+$('additem').onclick=()=>{if(S.items.length>=8)return;const last=S.items[S.items.length-1];{const nb=blank(last?last.u:'g');if(last&&last.c)nb.c=last.c;if(last&&last.st)nb.st=last.st;S.items.push(nb)}drawItems();calc();const ps=$('items').querySelectorAll('input[data-k="p"]');goField(ps[ps.length-1])};
 let ca=false;$('clritems').onclick=function(){if(!ca){ca=true;this.textContent='再按一次確認清空';setTimeout(()=>{ca=false;this.textContent='全部清空'},3000);return}ca=false;this.textContent='全部清空';const u=scene()?scene().u:'g';S.items=[blank(u),blank(u)];S.daily='';draw();calc()};
 draw();calc();if(usedCur().length||TZC)loadFx();
 if(TZC){$('tzb').hidden=false;$('tzb').textContent=`📍 手機時區在${TZN}，新商品的價格預設用「${CM[TZC][1]}」，拍標價也會自動用這個幣別。不對的話可以自己改。`}
@@ -296,7 +308,7 @@ drawHist();
 function openAddCur(i){const box=$('items').querySelector(`.item[data-i="${i}"]`);if(!box)return;const old=box.querySelector('.addcur');if(old){old.querySelector('input').focus();return}
  const d=document.createElement('div');d.className='addcur';d.dataset.ai=i;
  d.innerHTML=`<label style="margin-top:0">要新增哪個幣別？</label><input placeholder="打國家或幣別，例如 捷克、克朗、CZK" maxlength="20" aria-label="搜尋幣別"><div class="acl"></div><p style="margin:8px 0 0"><button type="button" class="plain" data-acx>取消</button></p>`;
- box.querySelector('.camrow').before(d);const inp=d.querySelector('input');inp.addEventListener('input',()=>acList(d));acList(d);inp.focus()}
+ box.querySelector('.camrow').before(d);const inp=d.querySelector('input');inp.addEventListener('input',()=>acList(d));acList(d);goField(inp)}
 function acList(d){const q=d.querySelector('input').value.trim(),Q=q.toUpperCase(),l=d.querySelector('.acl');
  const all=[...CUR,...XCUR].filter(c=>c[0]!=='TWD');
  let hits=q?all.filter(c=>c[0].includes(Q)||c[1].includes(q)||(c[4]||'').includes(q)):XCUR.slice(0,8);
@@ -312,7 +324,7 @@ $('items').addEventListener('click',e=>{const d=e.target.closest('.addcur');if(!
  if(b.dataset.acx!==undefined){d.remove();return}
  if(b.dataset.acc){const c=b.dataset.acc;if(b.dataset.acn&&!CM[c]){CM[c]=[c,c,'',2,''];S.cc[c]=c}pickCur(i,c);return}
  if(b.dataset.acself){const n=d.querySelector('input').value.trim().slice(0,12);if(!n)return;let k='X1';for(let j=1;CM[k];j++)k='X'+j;S.cc[k]=n;CM[k]=[k,n,'',2,''];pickCur(i,k);
-  setTimeout(()=>{const f=$('fxbox').querySelector(`[data-fx="${k}"]`);if(f){f.scrollIntoView({block:'center'});f.focus()}},50)}});
+  setTimeout(()=>{const f=$('fxbox').querySelector(`[data-fx="${k}"]`);goField(f)},50)}});
 
 
 /* ---------- 拍照辨識（Tesseract.js，在瀏覽器內辨識，照片不上傳） ---------- */

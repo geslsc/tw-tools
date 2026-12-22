@@ -264,6 +264,11 @@ footer a{color:var(--muted);margin-right:12px}
 .calc .who{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:4px}.calc .who b{font-variant-numeric:tabular-nums}
 .exp .x{font-size:13px;color:var(--ink);margin-top:2px;overflow-wrap:anywhere}
 
+/* ---- v22 手機輸入 ---- */
+.hi{animation:hi 1.4s ease-out}@keyframes hi{0%,60%{border-color:var(--th,var(--accent));box-shadow:0 0 0 4px var(--th-soft,var(--accent-soft))}100%{box-shadow:0 0 0 0 transparent}}
+/* 字小於 16px 的輸入格，iPhone 點下去會自動放大整個畫面 */
+@media (pointer:coarse){input,select,textarea,.pill input,.stl input{font-size:16px!important}}
+
 /* ---- v12 介面美化 ---- */
 .pagehead{position:relative;background:linear-gradient(135deg,var(--th-soft,#e3f2ea),#fff 70%);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;overflow:hidden;align-items:center}
 .pagehead::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--th,#0f7a5a);opacity:.08}

@@ -23,10 +23,10 @@ GAS = GAS.replace("沒有加油收據？用里程估算油錢", "沒有收據？
 PANELS = '<div class="kbox" id="kbox" style="display:none"><div class="kh"><b id="ktitle"></b><span class="sub">補充資料，都可以不填</span></div>' + \
  _p("meal", '<label>服務費</label><div class="chips" id="svc"><button type="button" class="on" data-sv="">沒有</button><button type="button" data-sv="in">已含</button><button type="button" data-sv="add">另加</button><span class="svr" id="svr" style="display:none"><input id="svrate" value="10" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="服務費幾趴"> %</span></div>' + _row(_t("shop", "店名", "例如 阿婆海產"), _s("meal", "哪一餐", ["早餐", "午餐", "下午茶", "晚餐", "宵夜"]))) + \
  _p("stay", _row(_t("hotel", "住哪裡", "例如 海景民宿"), _s("bf", "早餐", ["有早餐", "沒有早餐"])) + _row(_t("nights", "住幾晚", "例如 2", 3, True), _t("rooms", "幾間房", "例如 2", 3, True), _t("fee", "清潔費等加收（元）", "例如 400", 8, True))) + \
- _p("gas", _row(_t("liter", "加了幾公升", "例如 35.5", 7, True), _t("station", "加油站", "例如 中油 恆春站")) + GAS) + \
- _p("toll", _row(_t("road", "路段", "例如 台北到高雄"), _s("dir", "去程還是回程", ["去程", "回程", "來回"]))) + \
+ _p("gas", _row(_t("liter", "加了幾公升", "例如 35.5", 7, True), _t("station", "加油站", "例如 中油")) + GAS) + \
+ _p("toll", _row(_t("road", "路段", "例如 國道一號"), _s("dir", "去程還是回程", ["去程", "回程", "來回"]))) + \
  _p("park", _row(_t("place", "停在哪裡", "例如 墾丁大街"), _t("dur", "停多久", "例如 3 小時", 20))) + \
- _p("ticket", _row(_t("qty", "幾張", "例如 4", 4, True), _t("unit", "一張多少（元）", "自動算出總金額", 8, True), _t("spot", "景點", "例如 海生館"))) + \
+ _p("ticket", _row(_t("qty", "幾張", "例如 4", 4, True), _t("unit", "一張多少（元）", "例如 350", 8, True), _t("spot", "景點", "例如 海生館"))) + \
  '<div>' + '<label for="d_note">備註</label><input id="d_note" data-d="note" placeholder="想記什麼都可以" maxlength="60" autocomplete="off"></div></div>'
 
 QUICK = [("油錢", "⛽"), ("過路費", "🛣️"), ("停車費", "🅿️"), ("住宿", "🏨"), ("餐費", "🍜"), ("門票", "🎫")]
@@ -130,26 +130,12 @@ function loadExtra(x){clearExtra();const d=dOf(x);if(!d){setKind(NK[x.item]||'')
 // ---------- 畫面
 """)
 rep("script", "function resetForm(){editId=null;", "function resetForm(){clearExtra();editId=null;")
-rep("script", "$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;$('it').value=q;$('am').focus()};", r"""$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const it=$('it'),v=it.value.trim(),k=NK[q];if(kind===k){setKind('');if(v===q)it.value='';return}if(!v||NK[v])it.value=q;setKind(k);jumpTo($('am'))};
-// 自動跳到欄位（手機）：iPhone 如果在同一瞬間「捲動＋叫出鍵盤」，會用舊位置再推一次畫面，造成亂跳。
-// 所以先讓一個固定在目標位置的隱形輸入格叫出鍵盤，頁面捲好之後，再把游標交給真正的欄位。
-const headB=()=>{const h=document.querySelector('header.top');return h?Math.max(0,h.getBoundingClientRect().bottom):0},touch=()=>matchMedia('(pointer:coarse)').matches;
-const VV=window.visualViewport,KBAR=70; // KBAR：iPhone 鍵盤上方那條浮動工具列的高度
-function fixPos(e){if(!e||document.activeElement!==e)return;const o=VV?VV.offsetTop:0,H=VV?VV.height:innerHeight,kb=H<innerHeight-120,b=e.getBoundingClientRect(),t=b.top-o,hb=Math.max(0,headB()-o);
- if(t<hb+4||(kb&&b.bottom-o>H-KBAR))window.scrollBy({top:t-hb-80,behavior:'instant'})}
-function jumpTo(e){if(!e)return;if(!touch()){e.focus();return}
- const old=document.getElementById('kbghost');if(old)old.remove();
- const top=headB()+80,g=document.createElement('input');g.id='kbghost';g.type='text';g.inputMode=e.inputMode||'text';g.tabIndex=-1;g.autocomplete='off';g.setAttribute('aria-hidden','true');
- g.style.cssText=`position:fixed;top:${top}px;left:24px;width:60px;height:44px;opacity:0;font-size:16px;border:0;padding:0;pointer-events:none;z-index:-1`;
- document.body.appendChild(g);g.focus({preventScroll:true});window.scrollBy({top:e.getBoundingClientRect().top-top,behavior:'instant'});
- setTimeout(()=>{if(document.activeElement===g){e.focus({preventScroll:true});if(g.value){e.value+=g.value;e.dispatchEvent(new Event('input',{bubbles:true}))}}g.remove();if(window.top===window.self)setTimeout(()=>fixPos(e),650)},150)}
-// 自己點欄位時由手機處理；鍵盤出來後只檢查一次，真的被蓋住才移動（包在別的頁面裡時不處理）
-if(VV&&window.top===window.self&&touch()){let tm=0;VV.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{const e=document.activeElement;if(e&&e.tagName==='INPUT'&&$('splitapp').contains(e))fixPos(e)},300)})}
+rep("script", "$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;$('it').value=q;$('am').focus()};", r"""$('quick').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const it=$('it'),v=it.value.trim(),k=NK[q];if(kind===k){setKind('');if(v===q)it.value='';return}if(!v||NK[v])it.value=q;setKind(k);goField($('am'),1)};
 $('svc').onclick=e=>{const v=e.target.dataset.sv;if(v!==undefined)setSv(v)};
 $('kbox').addEventListener('input',e=>{const k=e.target.dataset.d;if(k==='qty'||k==='unit'){const v=Math.round(nv($('d_qty').value)*nv($('d_unit').value));if(v>0)$('am').value=v}calcForm()});
 $('am').addEventListener('input',calcForm);
-$('addpart').onclick=()=>{if(parts.length>=40)return;if(T().members.length<2){msg('emsg','先加入至少 2 個人');return}parts.push({n:'',a:'',to:new Set(),o:0});drawParts();const i=$('parts').querySelector(`[data-pn="${parts.length-1}"]`);jumpTo(i)};
-$('solo').onclick=()=>{T().members.forEach(m=>parts.push({n:'',a:'',to:new Set([m.id]),o:1}));drawParts();const i=$('parts').querySelector('.solo [data-pa]');jumpTo(i)};
+$('addpart').onclick=()=>{if(parts.length>=40)return;if(T().members.length<2){msg('emsg','先加入至少 2 個人');return}parts.push({n:'',a:'',to:new Set(),o:0});drawParts();const i=$('parts').querySelector(`[data-pn="${parts.length-1}"]`);goField(i,1)};
+$('solo').onclick=()=>{T().members.forEach(m=>parts.push({n:'',a:'',to:new Set([m.id]),o:1}));drawParts();const i=$('parts').querySelector('.solo [data-pa]');goField(i,1)};
 $('parts').addEventListener('input',e=>{const d=e.target.dataset;if(d.pn!==undefined)parts[d.pn].n=e.target.value;if(d.pa!==undefined)parts[d.pa].a=e.target.value;calcForm()});
 $('parts').addEventListener('click',e=>{const d=e.target.dataset;if(d.px!==undefined){parts.splice(+d.px,1);drawParts()}else if(d.pt!==undefined){const t=parts[d.pt].to;t.has(d.m)?t.delete(d.m):t.add(d.m);e.target.classList.toggle('on',t.has(d.m));calcForm()}});""")
 rep("script", "$('adde').onclick=()=>{const S=T(),amt=num('am');msg('emsg','');", "$('adde').onclick=()=>{const S=T(),F=formNow(),amt=F.e>0?F.amt:0;msg('emsg','');")
