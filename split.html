@@ -174,7 +174,7 @@ function drawMembers(){const S=T();
  const r=$('renm');if(r&&document.activeElement!==r){r.focus();r.select();r.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();okName()}if(e.key==='Escape'){editName=null;drawMembers()}}}}
 function drawCloud(){const S=T(),b=$('cloudbox');
  if(!FB_CFG){b.style.display='none';return}b.style.display='';
- if(S.cloud)b.innerHTML=`<h3>☁ 多人共編中</h3><p class="sub" style="margin:0 0 10px">把連結貼到 LINE 群組，大家都能一起記帳，畫面會即時同步。拿到連結的人都能編輯，只傳給一起出遊的人就好。</p><button type="button" class="blue" id="copycl">複製共編連結</button>`;
+ if(S.cloud)b.innerHTML=`<h3>☁ 多人共編中</h3><p class="sub" style="margin:0 0 10px">把連結貼到 LINE 群組，大家都能一起記帳，畫面會即時同步。拿到連結的人都能編輯，只傳給一起出遊的人就好。</p><button type="button" class="blue" id="copycl">複製共編連結</button><input id="cllink" readonly style="margin-top:10px;font-size:14px" value="${esc(location.href.split('#')[0].split('?')[0]+'#c='+S.cloud)}" onclick="this.select()" aria-label="共編連結">`;
  else b.innerHTML=`<h3>想讓朋友一起記帳？</h3><p class="sub" style="margin:0 0 10px">開啟多人共編後，會產生一個群組連結。朋友打開就能一起記、即時同步，不用註冊也不用下載 App。</p><button type="button" class="blue" id="gocloud">開啟多人共編</button>`;
  const g=$('gocloud');if(g)g.onclick=goCloud;const c=$('copycl');if(c)c.onclick=function(){copy(location.href.split('#')[0].split('?')[0]+'#c='+S.cloud,this,'已複製，去 LINE 貼上 ✓')}}
 function settle(S){const ids=S.members.map(m=>m.id),ix=new Map(ids.map((id,i)=>[id,i])),n=ids.length,paid=Array(n).fill(0),owe=Array(n).fill(0);
