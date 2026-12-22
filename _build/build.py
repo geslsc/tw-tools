@@ -470,6 +470,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v20_tools.py"
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v21_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v22_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v23_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v24_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v12_tools.py"),encoding="utf-8").read())
 
 POST = r"""
@@ -504,7 +505,7 @@ def feedback_box(name):
 <input name="contact" maxlength="200" placeholder="（選填）Email，想收到回覆再填">
 <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 <button type="submit" class="btn">送出</button><p class="fbmsg" role="status"></p>
-<p class="sub">回饋只會寄給站長，不會公開。請不要填寫身分證字號等個人資料。</p></form></details>
+<p class="sub">回饋只會寄給站長，用來改善網站和回覆你，不會公開。請不要填寫身分證字號等敏感資料。詳見<a href="privacy.html">隱私權政策</a>。</p></form></details>
 <script>
 function sendFb(e){{e.preventDefault();const f=e.target,m=f.querySelector('.fbmsg'),b=f.querySelector('button');
 const last=+(localStorage.getItem('twtools:fbt')||0);if(Date.now()-last<30000){{m.textContent='剛剛已經送出囉，請稍等一下再送。';return false}}
@@ -555,7 +556,7 @@ def build():
         rel = "".join(f'<li><a href="{o["slug"]}.html" style="--rt:{TH.get(o["slug"],("#0f7a5a","#e3f2ea"))[0]};--rt-soft:{TH.get(o["slug"],("#0f7a5a","#e3f2ea"))[1]}"><span class="ri">{ICONS.get(o["slug"],"")}</span>{o["name"]}</a></li>' for o in others)
         share_url = urllib.parse.quote(SITE_URL.rstrip("/") + "/" + t["slug"] + ".html", safe="")
         inner = f"""<div class="crumb"><a href="index.html">全部工具</a> › {t['name']}</div><div class="pagehead"><div class="ico">{ICONS.get(t['slug'],'')}</div><div><h1>{t['name']}</h1><div class="ptags">{''.join('<span>'+x+'</span>' for x in globals().get('PTAGS',{}).get(t['slug'],[]))}</div></div></div><p class="lead">{t['desc']}</p>
-<div class="card">{t['body']}<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（只存在你自己的手機或電腦裡）。</p>
+<div class="card">{t['body']}<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（{"沒開多人共編時，只存在你自己的手機或電腦裡" if t["slug"]=="split" else "只存在你自己的手機或電腦裡"}）。</p>
 <div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url={share_url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.8-3.4 7.9-5.8C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>複製連結</span></button></div></div>
 {feedback_box(t['name'])}
 {AD}
@@ -570,24 +571,43 @@ def build():
     GROUPS = [("上班族必備", ["leave-2027","annual-leave","overtime","severance"]), ("生活理財", ["split","unit-price","electricity","red-envelope","mortgage","installment","savings","gas"])]
     bys = {t["slug"]: t for t in TOOLS}
     tiles = "".join(f'<section class="group"><h2>{g}</h2><div class="grid">' + "".join(f'<a class="tile th-{s}" href="{bys[s]["slug"]}.html"><span class="ico">{ICONS.get(s,"")}</span>{('<span class="badge">'+BADGE[s]+'</span>') if s in BADGE else ''}<b>{bys[s]["name"]}</b><small>{bys[s]["short"]}</small></a>' for s in ss if s in bys) + '</div></section>' for g, ss in GROUPS)
-    idx = f"""<section class="hero"><h1>算清楚，再做決定</h1><p>上班族和小家庭的生活小幫手：請假怎麼排最划算、被資遣該拿多少錢、出去玩怎麼分帳。不只算數字，還告訴你下一步該做什麼。免費、免下載，手機就能用。</p><div class="htags"><span>🆓 完全免費</span><span>📱 手機就能用</span><span>🔒 資料不上傳</span><span>⚖️ 依最新法規</span></div></section>
+    idx = f"""<section class="hero"><h1>算清楚，再做決定</h1><p>上班族和小家庭的生活小幫手：請假怎麼排最划算、被資遣該拿多少錢、出去玩怎麼分帳。不只算數字，還告訴你下一步該做什麼。免費、免下載，手機就能用。</p><div class="htags"><span>🆓 完全免費</span><span>📱 手機就能用</span><span>🔒 資料存在你手機</span><span>⚖️ 依最新法規</span></div></section>
 {updates_html()}
 {tiles}{AD}
-<h2>為什麼做這個網站？</h2><p>生活中常常需要算一下：特休該怎麼排最划算、加班費有沒有給足、冷氣一個月要多少電費、紅包該包多少、分期到底划不划算。本站把這些常用計算整理成簡單的小工具，不用註冊、不用下載，所有計算都在你的瀏覽器裡完成，不會上傳你輸入的資料。</p>"""
+<h2>為什麼做這個網站？</h2><p>生活中常常需要算一下：特休該怎麼排最划算、加班費有沒有給足、冷氣一個月要多少電費、紅包該包多少、分期到底划不划算。本站把這些常用計算整理成簡單的小工具，不用註冊、不用下載。計算都在你的手機或電腦上完成，你填的數字也存在你自己的裝置裡；只有你開啟旅遊分帳的「多人共編」，或送出意見回饋時，那些內容才會傳到雲端。詳細說明請看<a href="privacy.html">隱私權政策</a>。</p>"""
     w("index.html", page(f"{SITE_NAME}｜2027 請假攻略、加班費、資遣費、特休 免費線上試算",
                          "免費線上試算工具：2027 請假攻略、加班費、資遣費、特休天數、房貸、分帳、油錢分攤、比價。", "", idx))
     about = f"""<h1>關於本站</h1><p>{SITE_NAME}是一個個人經營的免費工具網站，目標是把台灣人生活中常見的計算，做成打開就能用的小工具。</p>
-<p>所有計算都在你的瀏覽器內完成，你輸入的數字不會傳到我們這裡。為了方便你下次使用，數字只會暫存在你自己裝置的瀏覽器中，清除瀏覽器資料就會刪掉。計算結果僅供參考，涉及法規、貸款等重要決定時，請以主管機關、銀行或專業人士的資訊為準。</p>
+<p>計算都在你的瀏覽器內完成，你填的數字只會存在你自己的裝置裡，方便下次使用，清除瀏覽器資料就會刪掉。例外有兩個：你開啟旅遊分帳的「多人共編」時，那本帳會存到雲端；你送出意見回饋時，內容會寄給站長。詳細說明請看<a href="privacy.html">隱私權政策</a>。</p>
+<p>計算結果僅供參考，涉及法規、貸款等重要決定時，請以主管機關、銀行或專業人士的資訊為準。</p>
 <p>如發現計算錯誤或有想要的新工具，可以在每個工具頁下方的「意見回饋」告訴我們，也歡迎來信：<a href="mailto:twtool101@gmail.com">twtool101@gmail.com</a></p>"""
     w("about.html", page(f"關於本站｜{SITE_NAME}", f"關於{SITE_NAME}", "about.html", about))
     privacy = f"""<h1>隱私權政策</h1><p>最後更新：{TODAY}</p>
-<h2>我們收集哪些資料</h2><p>本站所有工具皆在你的瀏覽器中計算，你輸入的數字不會傳送到我們的伺服器。為了方便下次使用，你輸入的數字會以 localStorage 暫存在你自己的瀏覽器中，你可以隨時清除瀏覽器資料刪除。</p>
-<h2>Cookie 與廣告</h2><p>本站使用 Google AdSense 等第三方廣告服務。Google 等第三方供應商會使用 Cookie，根據使用者先前造訪本站或其他網站的紀錄放送廣告。Google 使用廣告 Cookie，讓 Google 及其合作夥伴能根據使用者造訪本站和/或網際網路上其他網站的情形，向使用者放送廣告。</p>
-<p>你可以前往 Google <a href="https://www.google.com/settings/ads" rel="nofollow">廣告設定</a> 停用個人化廣告，或前往 <a href="https://www.aboutads.info" rel="nofollow">www.aboutads.info</a> 停用第三方供應商的個人化廣告 Cookie。</p>
-<h2>旅遊分帳的多人共編</h2><p>旅遊分帳的帳本預設只存在你自己的瀏覽器中。只有在你按下「開啟多人共編」後，該本帳本（旅程名稱、成員暱稱、花費項目與金額，以及你選填的店名、地點、備註等補充資料）才會儲存在 Google Firebase 雲端資料庫，以便和你分享連結的朋友一起編輯。我們使用匿名登入，不會取得你的姓名、Email 或電話。任何取得共編連結的人都可以檢視與編輯該帳本，請只分享給一起出遊的人，也請不要在帳本中填寫敏感個資。</p>
-<h2>意見回饋</h2><p>你在工具頁下方「意見回饋」填寫的內容（回饋類型、文字、選填的 Email）會透過 Google Apps Script 以電子郵件寄給站長，只用來改善網站與回覆你，不會公開或提供給他人。請不要在回饋中填寫身分證字號、帳號等敏感個資。</p>
-<h2>流量分析</h2><p>本站可能使用 Google Analytics 等工具統計造訪人數與使用情形，這些資料以匿名、彙整方式處理。</p>
-<h2>聯絡我們</h2><p>對本政策有任何疑問，請透過<a href="about.html">關於本站</a>頁面的信箱聯繫。</p>"""
+<p>先說重點：你在工具裡填的數字，平常只存在你自己的手機或電腦。只有下面兩種情況，資料才會傳出去給我們保存：<b>開啟旅遊分帳的多人共編</b>、<b>送出意見回饋</b>。這兩件事都由你自己決定要不要做。</p>
+<h2>誰在蒐集資料</h2><p>「{SITE_NAME}」網站，由個人經營。聯絡信箱：<a href="mailto:twtool101@gmail.com">twtool101@gmail.com</a>。</p>
+<h2>平常使用工具</h2><p>計算在你的瀏覽器裡完成，我們收不到你填的數字。為了方便下次使用，這些數字會存在你的瀏覽器（localStorage），清除瀏覽器資料就會刪掉。比價計算器拍的照片只在你的裝置上辨識，不會傳出去。</p>
+<h2>旅遊分帳的多人共編</h2><ul>
+<li><b>什麼時候：</b>你按下「開啟多人共編」之後。沒有開啟的帳本只存在你的裝置裡。</li>
+<li><b>目的：</b>讓拿到連結的朋友一起記帳、同步顯示。</li>
+<li><b>存哪些資料：</b>旅程名稱、成員名字、花費項目與金額、誰付的與分給誰、轉帳紀錄、記帳時間，以及你選填的店名、地點、備註等補充資料。系統會用一組隨機代號讓你匿名登入，不會取得你的姓名、Email 或電話。</li>
+<li><b>誰看得到：</b>任何拿到共編連結的人都可以看和修改，站長在維護時也可能接觸到。請只把連結傳給一起出遊的人。</li>
+<li><b>存在哪裡、存多久：</b>存在 Google Firebase 雲端，伺服器可能在台灣以外的地方。帳本會保留到你要求刪除，或本服務結束為止。</li>
+<li><b>不開啟會怎樣：</b>還是可以自己記帳和結算，只是不能和朋友同步。</li></ul>
+<p>成員名字建議用暱稱，也請不要在帳本裡填寫身分證字號、銀行帳號等敏感資料。</p>
+<h2>意見回饋</h2><ul>
+<li><b>目的：</b>改善網站，以及回覆你。</li>
+<li><b>收到哪些資料：</b>回饋類型、你寫的內容、工具名稱、送出時間，以及你選填的 Email。</li>
+<li><b>怎麼處理：</b>透過 Google Apps Script 寄到站長的 Gmail，伺服器可能在台灣以外的地方。由站長閱讀，並可能使用 AI 工具（Claude）協助整理；不會公開，也不會賣給或提供給其他人使用。</li>
+<li><b>存多久：</b>網站營運期間，或到你要求刪除為止。</li>
+<li><b>不留 Email 會怎樣：</b>一樣可以送出，只是我們沒辦法回覆你。</li></ul>
+<h2>你的權利</h2><p>依照個人資料保護法第 3 條，你可以要求查詢或閱覽、取得複製本、補充或更正、停止蒐集處理或利用，以及刪除你的個人資料。請寄信到 <a href="mailto:twtool101@gmail.com">twtool101@gmail.com</a>，並附上共編連結，或說明是哪一則回饋，方便我們找到資料。</p>
+<h2>其他網站服務</h2><p>打開本站時，你的瀏覽器會連到下面這些服務。它們和一般網站一樣，可能會記錄你的 IP 位址和瀏覽器資訊，並依各自的隱私權政策處理：</p><ul>
+<li>GitHub Pages：放置本網站。</li>
+<li>jsDelivr、Cloudflare Pages：比價計算器下載匯率和拍照辨識程式時使用，不會傳送你的照片或填寫的內容。</li>
+<li>Google Firebase：使用旅遊分帳的多人共編時使用。</li>
+<li>LINE、Google 日曆：只有你按下分享或加入日曆時才會連過去。</li></ul>
+<h2>廣告、Cookie 與流量分析</h2><p>本站目前沒有放廣告，也沒有安裝流量分析工具，本站自己不使用 Cookie 追蹤你。以後如果要加入，會先更新這份政策。</p>
+<h2>政策更新</h2><p>內容有變動時，會更新在這一頁，並修改最上面的日期。</p>"""
     w("privacy.html", page(f"隱私權政策｜{SITE_NAME}", f"{SITE_NAME}隱私權政策", "privacy.html", privacy))
     urls = [""] + [t["slug"] + ".html" for t in TOOLS] + ["about.html", "privacy.html"]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \

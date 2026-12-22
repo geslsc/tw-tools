@@ -34,7 +34,7 @@
 <input name="contact" maxlength="200" placeholder="（選填）Email，想收到回覆再填">
 <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 <button type="submit" class="btn">送出</button><p class="fbmsg" role="status"></p>
-<p class="sub">回饋只會寄給站長，不會公開。請不要填寫身分證字號等個人資料。</p></form></details>
+<p class="sub">回饋只會寄給站長，用來改善網站和回覆你，不會公開。請不要填寫身分證字號等敏感資料。詳見<a href="privacy.html">隱私權政策</a>。</p></form></details>
 <script>
 function sendFb(e){e.preventDefault();const f=e.target,m=f.querySelector('.fbmsg'),b=f.querySelector('button');
 const last=+(localStorage.getItem('twtools:fbt')||0);if(Date.now()-last<30000){m.textContent='剛剛已經送出囉，請稍等一下再送。';return false}
