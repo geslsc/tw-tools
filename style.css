@@ -215,6 +215,9 @@ footer a{color:var(--muted);margin-right:12px}
 .exp.pay .t{color:#1b7a46}
 .allpaid{background:#eefaf3;border-radius:12px;padding:12px 14px;font-weight:700;color:#1b7a46;margin:12px 0}
 
+.syncing{display:inline-block;margin-left:6px;font-size:12px;color:#8a6d00;background:#fff4cc;border-radius:999px;padding:0 8px;animation:sy 1.2s ease-in-out infinite}
+@keyframes sy{50%{opacity:.45}}
+
 /* ---- v12 介面美化 ---- */
 .pagehead{position:relative;background:linear-gradient(135deg,var(--th-soft,#e3f2ea),#fff 70%);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;overflow:hidden;align-items:center}
 .pagehead::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--th,#0f7a5a);opacity:.08}
