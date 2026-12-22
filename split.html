@@ -340,7 +340,7 @@ const bothT=x=>{const c=curOf(x);return c==='TWD'?fmt(x.amt)+' 元':mon(faceOf(x
 const byT=l=>l.slice().sort((a,b)=>(b.t||0)-(a.t||0));
 // 匯率：優先用這本帳手動填過的，再來是市場匯率；公費付的花費用收公費時的匯率，餘額才會準
 let FXD=null;try{FXD=JSON.parse(localStorage.getItem(FXK)||'null')}catch(_){}
-let fxBusy=false;async function loadFxD(){if(fxBusy||FXD&&Date.now()-FXD.t<6*3600e3)return;fxBusy=true;
+let fxBusy=false,fxTry=0;async function loadFxD(){if(fxBusy||FXD&&Date.now()-FXD.t<6*3600e3||Date.now()-fxTry<6e4)return;fxBusy=true;fxTry=Date.now();
  for(const u of ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/twd.json','https://latest.currency-api.pages.dev/v1/currencies/twd.json']){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;const d=await r.json();if(!d.twd)continue;const o={};for(const k in d.twd)if(d.twd[k]>0)o[k.toUpperCase()]=1/d.twd[k];FXD={t:Date.now(),date:d.date,r:o};try{localStorage.setItem(FXK,JSON.stringify(FXD))}catch(_){}break}catch(_){}}
  fxBusy=false;fillRate();fillFRate()}
 const rf=v=>v>=1?+v.toFixed(3):v>=.01?+v.toFixed(4):+v.toPrecision(3);
@@ -352,7 +352,7 @@ function rateFor(c,by){if(c==='TWD')return {v:1,m:0,n:''};const L=byT(T().exp).f
 const curOpts=()=>{const o=c=>`<option value="${c[0]}">${CX[c[0]].n}</option>`;return `<optgroup label="常用">${CUR.map(o).join('')}</optgroup><optgroup label="其他">${XCUR.map(o).join('')}</optgroup>`};
 let curTouched=false,rateM=0,rateTouched=false,frateM=0,frateTouched=false,fsel=new Set(),refSel='';
 const curNow=()=>$('cur').value||'TWD',rateNow=()=>curNow()==='TWD'?1:nv($('rate').value);
-function fillRate(){const c=curNow();$('fxr').style.display=c==='TWD'?'none':'';if(c==='TWD')return;$('fxu').textContent=`1 ${CX[c].n} ＝`;if(rateTouched)return;const r=rateFor(c,$('pb').value);$('rate').value=r.v||'';rateM=r.m;$('fxn').textContent=r.n;if(!FXD)loadFxD();calcForm()}
+function fillRate(){const c=curNow();$('fxr').style.display=c==='TWD'?'none':'';if(c==='TWD')return;$('fxu').textContent=`1 ${CX[c].n} ＝`;if(rateTouched)return;const r=rateFor(c,$('pb').value);$('rate').value=r.v||'';rateM=r.m;$('fxn').textContent=r.n;loadFxD();calcForm()}
 function setCur(c){$('cur').value=c;rateTouched=false;fillRate();calcForm()}
 const TCP=Object.assign({TWD:'🇹🇼 國內',JPY:'🇯🇵 日本',KRW:'🇰🇷 韓國',THB:'🇹🇭 泰國',USD:'🇺🇸 美國',EUR:'🇪🇺 歐洲',CNY:'🇨🇳 中國',HKD:'🇭🇰 香港',SGD:'🇸🇬 新加坡',MYR:'🇲🇾 馬來西亞',VND:'🇻🇳 越南',GBP:'🇬🇧 英國',AUD:'🇦🇺 澳洲'},Object.fromEntries(XCUR.map(c=>[c[0],String(c[4]||c[1]).split(' ')[0]])));
 const cfgOf=S=>{const x=S.exp.find(isCfg),d=x&&dOf(x);return d&&d.cc?{c:d.cc,r:d.cr,t:x.t||0}:null};
@@ -360,7 +360,7 @@ function opSetTrip(c,r){const S=T(),x={item:'⚙️ 旅程設定',amt:0,by:CFG,t
  if(S.cloud)return cloud().then(()=>tripRef().collection('exp').doc(CFG).set(x)).catch(fail('smsg'));return Promise.resolve()}
 // 預設幣別：旅程設定優先；沒設定過就看手機在哪個時區
 function defCur(){const S=T(),g=cfgOf(S);if(g)return g.c;let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}const h=TZMAP.find(t=>t[0].test(z));return h&&own(CX,h[1])?h[1]:'TWD'}
-function fillFRate(){const c=$('fcur').value||'TWD';$('ffxr').style.display=c==='TWD'?'none':'';if(c==='TWD'||frateTouched)return;$('ffxu').textContent=`1 ${CX[c].n} ＝`;const r=rateFor(c,FUND);$('frate').value=r.v||'';frateM=r.m;$('ffxn').textContent=/公費/.test(r.n)?'用上次收公費的匯率，可以改':r.n;if(!FXD)loadFxD()}
+function fillFRate(){const c=$('fcur').value||'TWD';$('ffxr').style.display=c==='TWD'?'none':'';if(c==='TWD'||frateTouched)return;$('ffxu').textContent=`1 ${CX[c].n} ＝`;const r=rateFor(c,FUND);$('frate').value=r.v||'';frateM=r.m;$('ffxn').textContent=/公費/.test(r.n)?'用上次收公費的匯率，可以改':r.n;loadFxD()}
 // 公費狀況：只用過一種幣別就顯示那種幣別的餘額，混用就換成台幣
 function fundOf(S){const A=S.exp.filter(isFA),c=A.filter(isFund);if(!A.length)return null;const c0=fplan(A[0]).c,same=A.every(x=>fplan(x).c===c0);const e=S.exp.filter(x=>!isPay(x)&&!isFA(x)&&x.by===FUND),out=S.exp.filter(x=>isPay(x)&&x.by===FUND),inn=S.exp.filter(x=>isPay(x)&&x.to[0]===FUND);
  const all=[...c,...e,...out,...inn],one=same&&all.every(x=>curOf(x)===c0)?c0:'',sum=l=>l.reduce((s,x)=>s+(one?faceOf(x):x.amt),0),tw=l=>l.reduce((s,x)=>s+x.amt,0);
@@ -440,7 +440,7 @@ $('trip').onchange=()=>{closeSet();D.cur=$('trip').value;resetForm();sel=new Set
 let tcSel='TWD',tcNew=false;
 $('tcmore').innerHTML='<option value="">🌏 其他國家…</option>'+[...CUR,...XCUR].filter(c=>!document.querySelector(`#tcs [data-tc="${c[0]}"]`)).map(c=>`<option value="${c[0]}">${TCP[c[0]]}（${CX[c[0]].n}）</option>`).join('');
 function tcPick(c,keep){tcSel=c;let hit=false;document.querySelectorAll('#tcs [data-tc]').forEach(b=>{const on=b.dataset.tc===c;hit=hit||on;b.classList.toggle('on',on)});$('tcmore').value=hit?'':c;$('tcmore').classList.toggle('on',!hit);
- $('tcrate').style.display=c==='TWD'?'none':'';$('tcu').textContent=`1 ${CX[c].n} ＝`;if(!keep)$('tcr').value='';$('tcr').placeholder=FXD&&FXD.r&&FXD.r[c]>0?'例如 '+rf(FXD.r[c]):'可不填';if(c!=='TWD'&&!FXD)loadFxD().then(()=>{if(tcSel===c&&FXD&&FXD.r[c]>0)$('tcr').placeholder='例如 '+rf(FXD.r[c])})}
+ $('tcrate').style.display=c==='TWD'?'none':'';$('tcu').textContent=`1 ${CX[c].n} ＝`;if(!keep)$('tcr').value='';$('tcr').placeholder=FXD&&FXD.r&&FXD.r[c]>0?'例如 '+rf(FXD.r[c]):'可不填';if(c!=='TWD')loadFxD().then(()=>{if(tcSel===c&&FXD&&FXD.r[c]>0)$('tcr').placeholder='例如 '+rf(FXD.r[c])})}
 function openSet(isNew){const g=cfgOf(T()),c=defCur();tcNew=!!isNew;$('renbox').style.display='block';$('tripname').value=isNew?'':T().name;$('tcr').value=g&&g.r?g.r:'';tcPick(c,1)}
 const closeSet=()=>{$('renbox').style.display='none'};
 $('tcs').onclick=e=>{const c=e.target.dataset.tc;if(c)tcPick(c)};$('tcmore').onchange=()=>{if($('tcmore').value)tcPick($('tcmore').value)};$('setcancel').onclick=closeSet;$('tcur').onclick=()=>openSet();
