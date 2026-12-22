@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/unit-price.html">
 <meta property="og:title" content="比價計算機｜買菜、保養品、日本藥妝哪裡買划算，拍照讀價格、外幣自動換算台幣"><meta property="og:description" content="市場、超市、藥妝店、網購，或日本、韓國買的價格放在一起比：拍包裝讀容量、拍標價讀價格，外幣自動換算台幣（可加海外刷卡手續費）。連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=1c14cf2d"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "比價計算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "市場、超市、藥妝店、網購，或日本、韓國買的價格放在一起比：拍包裝讀容量、拍標價讀價格，外幣自動換算台幣（可加海外刷卡手續費）。連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。"}</script>
+<link rel="stylesheet" href="style.css?v=caa629a0"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "比價計算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "市場、超市、藥妝店、網購，或日本、韓國買的價格放在一起比：拍包裝讀容量、拍標價讀價格，外幣自動換算台幣（可加海外刷卡手續費）。連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。"}</script>
 </head><body class="th-unit-price">
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
 <main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 比價計算器</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><div><h1>比價計算器</h1><div class="ptags"><span>📷 拍照讀價格</span><span>💱 外幣換算台幣</span><span>🏷️ 促銷也能算</span></div></div></div><p class="lead">市場、超市、藥妝店、網購，或日本、韓國買的價格放在一起比：拍包裝讀容量、拍標價讀價格，外幣自動換算台幣（可加海外刷卡手續費）。連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。</p>
@@ -14,7 +14,8 @@
 <div class="step"><b>1</b>要比什麼？</div><p class="sub" style="margin:-4px 0 10px">選一個生活情境快速開始，也可以略過直接填</p>
 <div class="scenes" id="scenes"></div>
 <div class="tip" id="tip" style="display:none"></div>
-<div class="step"><b>2</b>填上商品</div><p class="sub" style="margin:-4px 0 10px">可以用 📷 拍包裝讀容量、拍標價讀價格；在國外買的，價格旁邊選幣別，會自動換算成台幣。</p>
+<div class="step"><b>2</b>填上商品</div><p class="sub" style="margin:-4px 0 10px">可以用 📷 拍包裝讀容量、拍標價讀價格；在國外買的，價格旁邊選幣別，會自動換算成台幣。比過的商品會記在「我的比價紀錄」，之後打名稱或拍照就找得到。</p>
+<p class="tzb" id="tzb" hidden></p>
 <div id="items"></div>
 <p style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ghost" id="additem">＋ 再加一個商品</button><button type="button" class="plain" id="clritems">清空</button></p>
 <div class="fxbox" id="fxbox" style="display:none"></div>
@@ -22,6 +23,12 @@
 <div class="row"><div><label for="daily">每天大約用</label><div class="qty"><input id="daily" inputmode="decimal" placeholder="例如 2"><span class="u" id="dailyu">公克</span></div><small class="hint" id="dailyhint">不是每天用的話，可以填平均值，例如一週用 1 次就填 0.14</small></div></div>
 <p class="msg" id="umsg"></p>
 <div class="result" id="out"><span class="sub">至少填兩個商品的價格和數量。</span></div>
+<details class="hist" id="hist"><summary>📒 我的比價紀錄（<span id="hcnt">0</span> 筆）</summary>
+<input type="search" id="hq" placeholder="搜尋商品名稱或在哪買" aria-label="搜尋比價紀錄">
+<div class="hlist" id="hlist"></div>
+<p class="sub" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>紀錄只存在這支手機（或這台電腦）的瀏覽器裡，最多 200 筆。</span><button type="button" class="plain" id="hclr">全部清除</button></p>
+</details>
+<datalist id="stlist"><option value="全聯"><option value="家樂福"><option value="好市多"><option value="大潤發"><option value="美廉社"><option value="屈臣氏"><option value="康是美"><option value="寶雅"><option value="7-11"><option value="全家"><option value="傳統市場"><option value="蝦皮"><option value="momo"><option value="PChome"><option value="日本 松本清"><option value="日本 唐吉訶德"><option value="韓國 Olive Young"><option value="免稅店"></datalist>
 <input type="file" id="ocrf" accept="image/*" hidden>
 <div class="ocrm" id="ocr" hidden><div class="ocrbox" role="dialog" aria-modal="true" aria-labelledby="ocrt">
 <div class="ocrhd"><b id="ocrt">拍包裝</b><button type="button" class="plain" id="ocrx">關閉</button></div>
@@ -30,6 +37,7 @@
 <div class="ocrbtns"><button type="button" id="ocrgo">辨識框起來的地方</button><button type="button" class="ghost" id="ocrall">辨識整張</button><button type="button" class="plain" id="ocrre">換一張照片</button></div>
 <div class="fxr" id="ocrcur" style="margin-top:10px"><label for="ocrcs" style="margin:0">這個價格是</label><select id="ocrcs" style="width:auto"></select></div>
 <p class="msg" id="ocrmsg" role="status"></p><div class="ocrcand" id="ocrcand"></div>
+<div id="osug"></div>
 <details class="sub" style="margin-top:10px"><summary>看辨識到的文字</summary><pre id="ocrraw"></pre></details>
 <p class="sub">照片只在你的手機或電腦上辨識，不會上傳。</p>
 </div></div>
@@ -58,7 +66,12 @@ fetch("https://script.google.com/macros/s/AKfycbxWDhtJjSw8HrhBXkIt3DxgMmFR1l8LR4
 <li><b>📷 拍標價</b>：讀架上標籤的價格，有原價和特價時讓你自己點選；看到「¥」「₩」會自動切換幣別。</li>
 <li><b>用手指框出數字最準</b>：只辨識框起來的地方，不會被其他字干擾。拍近一點、避開反光效果更好。</li>
 <li>照片只在你的手機或電腦上辨識，不會上傳到任何地方。辨識不一定百分之百正確，填入後請看一下數字。</li></ul>
+<h2>比價紀錄：之後看到一樣的東西，馬上知道上次多少錢</h2>
+<ul><li>填了商品名稱（或拍照、填在哪買）和價格、數量，會自動記到「📒 我的比價紀錄」。</li>
+<li>下次打商品名稱、或拍包裝照片，看到以前比過類似的商品，會跳出提醒，一鍵就能加進來一起比。</li>
+<li>紀錄只存在你自己的手機或電腦瀏覽器裡，不會上傳；換手機或清除瀏覽器資料就不會留著。</li></ul>
 <h2>國外買比較便宜嗎？外幣自動換算</h2>
+<p>出國時手機會自動換成當地時區，本站會依時區把價格預設成當地貨幣（例如在東京就用日圓），拍標價時也會看標價上的符號（¥、₩、€、Kč、₺……）自動判斷；在日本、韓國還會自動加上日文、韓文辨識。</p>
 <p>在日本藥妝店、韓國超市看到台灣也有賣的東西，價格旁邊選「日圓」「韓元」，就會用每天更新的匯率換算成台幣，再換算成每毫升、每顆一起比。用信用卡付款可以勾「海外刷卡」，加上常見的 1.5% 手續費。</p>
 <p>清單上沒有的幣別（例如捷克克朗、匈牙利福林、土耳其里拉），在幣別選單最下面按「＋ 其他幣別…」，打國家名稱就能找到，一樣會自動抓匯率；真的找不到的，也可以自己取名字、自己填匯率。</p>
 <ul><li>日本標價看清楚「税込」（含稅）或「税抜」（未含稅，要再加 10%，食品 8%）。</li>
@@ -137,9 +150,24 @@ const XCUR=[['CZK','捷克克朗','Kč ',0,'捷克 布拉格'],['HUF','匈牙利
  ['AED','阿聯迪拉姆','',2,'阿聯 杜拜'],['SAR','沙烏地里亞爾','',2,'沙烏地阿拉伯'],['QAR','卡達里亞爾','',2,'卡達'],['ILS','以色列謝克爾','₪',2,'以色列'],['JOD','約旦第納爾','',2,'約旦'],['EGP','埃及鎊','',0,'埃及'],['MAD','摩洛哥迪拉姆','',2,'摩洛哥'],['ZAR','南非蘭特','R ',2,'南非'],['KES','肯亞先令','',0,'肯亞'],['FJD','斐濟幣','',2,'斐濟'],['XPF','太平洋法郎','',0,'大溪地 新喀里多尼亞']];
 XCUR.forEach(c=>CM[c[0]]=c);
 CUR.forEach(c=>c[4]={TWD:'台灣',JPY:'日本',KRW:'韓國 南韓',USD:'美國',CNY:'中國 大陸',HKD:'香港',THB:'泰國',SGD:'新加坡',MYR:'馬來西亞',VND:'越南',EUR:'歐洲 德國 法國 義大利 西班牙 荷蘭 奧地利 希臘 芬蘭 克羅埃西亞 葡萄牙 愛爾蘭 比利時',GBP:'英國',AUD:'澳洲'}[c[0]]);
-const blank=u=>({n:'',p:'',q:'',u:u||'g',k:'none',v:'',c:'TWD',f:false,img:''});
+const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){return ''}})();
+const TZMAP=[[/^Asia\/Tokyo$/,'JPY','日本'],[/^Asia\/Seoul$/,'KRW','韓國'],[/^Asia\/Hong_Kong$/,'HKD','香港'],[/^Asia\/Macau$/,'MOP','澳門'],[/^Asia\/(Shanghai|Chongqing|Harbin|Urumqi)$/,'CNY','中國大陸'],
+ [/^Asia\/Bangkok$/,'THB','泰國'],[/^Asia\/Singapore$/,'SGD','新加坡'],[/^Asia\/(Kuala_Lumpur|Kuching)$/,'MYR','馬來西亞'],[/^Asia\/(Ho_Chi_Minh|Saigon)$/,'VND','越南'],[/^Asia\/Manila$/,'PHP','菲律賓'],[/^Asia\/(Jakarta|Makassar|Jayapura|Pontianak)$/,'IDR','印尼'],
+ [/^Asia\/(Kolkata|Calcutta)$/,'INR','印度'],[/^Asia\/Dubai$/,'AED','阿聯'],[/^Asia\/Phnom_Penh$/,'KHR','柬埔寨'],[/^Asia\/Vientiane$/,'LAK','寮國'],[/^Asia\/(Yangon|Rangoon)$/,'MMK','緬甸'],[/^Asia\/(Kathmandu|Katmandu)$/,'NPR','尼泊爾'],[/^Asia\/Colombo$/,'LKR','斯里蘭卡'],
+ [/^Asia\/Ulaanbaatar$/,'MNT','蒙古'],[/^Asia\/(Jerusalem|Tel_Aviv)$/,'ILS','以色列'],[/^Asia\/Qatar$/,'QAR','卡達'],[/^Asia\/Riyadh$/,'SAR','沙烏地阿拉伯'],[/^Asia\/Tbilisi$/,'GEL','喬治亞'],[/^Asia\/Almaty$/,'KZT','哈薩克'],[/^Asia\/(Tashkent|Samarkand)$/,'UZS','烏茲別克'],
+ [/^Asia\/(Dhaka|Dacca)$/,'BDT','孟加拉'],[/^Asia\/Karachi$/,'PKR','巴基斯坦'],[/^Asia\/Brunei$/,'BND','汶萊'],[/^Asia\/Amman$/,'JOD','約旦'],[/^Indian\/Maldives$/,'MVR','馬爾地夫'],
+ [/^Europe\/Prague$/,'CZK','捷克'],[/^Europe\/Budapest$/,'HUF','匈牙利'],[/^Europe\/Warsaw$/,'PLN','波蘭'],[/^Europe\/Zurich$/,'CHF','瑞士'],[/^Europe\/Stockholm$/,'SEK','瑞典'],[/^Europe\/Oslo$/,'NOK','挪威'],[/^Europe\/Copenhagen$/,'DKK','丹麥'],[/^Atlantic\/Reykjavik$/,'ISK','冰島'],
+ [/^Europe\/Bucharest$/,'RON','羅馬尼亞'],[/^Europe\/Sofia$/,'BGN','保加利亞'],[/^Europe\/Istanbul$/,'TRY','土耳其'],[/^Europe\/Moscow$/,'RUB','俄羅斯'],[/^Europe\/(London|Belfast)$/,'GBP','英國'],
+ [/^Europe\/(Paris|Berlin|Rome|Madrid|Amsterdam|Vienna|Athens|Helsinki|Lisbon|Dublin|Brussels|Zagreb|Ljubljana|Bratislava|Tallinn|Riga|Vilnius|Luxembourg|Malta|Monaco|Vatican|San_Marino|Andorra)$/,'EUR','歐洲'],
+ [/^America\/(Toronto|Vancouver|Montreal|Edmonton|Winnipeg|Halifax|Regina|St_Johns)$/,'CAD','加拿大'],[/^America\/(Mexico_City|Cancun|Tijuana|Monterrey|Merida)$/,'MXN','墨西哥'],[/^America\/Sao_Paulo$/,'BRL','巴西'],[/^America\/Argentina\//,'ARS','阿根廷'],[/^America\/Santiago$/,'CLP','智利'],[/^America\/Lima$/,'PEN','秘魯'],[/^America\/Bogota$/,'COP','哥倫比亞'],
+ [/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.*|Kentucky\/.*|Puerto_Rico)|Pacific\/(Honolulu|Guam|Saipan))$/,'USD','美國'],
+ [/^Australia\//,'AUD','澳洲'],[/^Pacific\/Auckland$/,'NZD','紐西蘭'],[/^Pacific\/Fiji$/,'FJD','斐濟'],[/^Pacific\/(Tahiti|Noumea)$/,'XPF','法屬太平洋'],
+ [/^Africa\/Cairo$/,'EGP','埃及'],[/^Africa\/Casablanca$/,'MAD','摩洛哥'],[/^Africa\/Johannesburg$/,'ZAR','南非'],[/^Africa\/Nairobi$/,'KES','肯亞']];
+const TZHIT=(TZMAP.find(x=>x[0].test(TZ))||[]);const TZC=TZHIT[1]&&CM[TZHIT[1]]?TZHIT[1]:null;const TZN=TZHIT[2]||'';
+const defCur=()=>TZC||'TWD';const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const blank=u=>({id:nid(),n:'',p:'',q:'',u:u||'g',k:'none',v:'',c:defCur(),f:false,img:'',st:'',ocr:''});
 if(!S||!Array.isArray(S.items)||S.items.length<2)S={sc:null,daily:'',items:[blank(),blank()]};
-S.fxm=S.fxm||{};S.xc=S.xc||[];S.cc=S.cc||{};Object.entries(S.cc).forEach(([k,n])=>CM[k]=[k,n,'',2,'']);S.items.forEach(x=>{if(!CM[x.c])x.c='TWD'});
+S.fxm=S.fxm||{};S.xc=S.xc||[];S.cc=S.cc||{};Object.entries(S.cc).forEach(([k,n])=>CM[k]=[k,n,'',2,'']);S.items.forEach(x=>{if(!CM[x.c])x.c='TWD';if(!x.id)x.id=nid();if(x.st===undefined)x.st=''});if(TZC&&!CUR.some(c=>c[0]===TZC)&&!S.xc.includes(TZC))S.xc.push(TZC);
 const curList=()=>[...CUR,...S.xc.filter(c=>CM[c]&&!CUR.some(b=>b[0]===c)).map(c=>CM[c])];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -149,10 +177,11 @@ const scene=()=>SC.find(x=>x.id===S.sc);
 function drawScenes(){$('scenes').innerHTML=SC.map(s=>`<button type="button" data-s="${s.id}" class="${S.sc===s.id?'on':''}">${s.e} ${s.n}</button>`).join('');
  const s=scene();$('tip').style.display=s?'':'none';if(s)$('tip').textContent='💡 '+s.tip}
 function drawItems(){const s=scene();$('items').innerHTML=S.items.map((x,i)=>`<div class="item" data-i="${i}"><div class="hd"><b>${L[i]}</b><input data-k="n" value="${esc(x.n)}" placeholder="${s&&s.ex[i]?'例如 '+s.ex[i]:'商品名稱'}（選填）" maxlength="20" aria-label="商品 ${L[i]} 名稱">${S.items.length>2?`<button type="button" class="plain" data-del="${i}" aria-label="移除商品 ${L[i]}">移除</button>`:''}</div>
+<div class="stl"><input data-k="st" list="stlist" value="${esc(x.st||'')}" placeholder="🏪 在哪買（選填），例如 全聯、日本 松本清" maxlength="20" aria-label="商品 ${L[i]} 在哪買"></div>
 <div class="promo"><div><label>價格</label><div class="qty"><input data-k="p" inputmode="decimal" value="${esc(x.p)}" placeholder="例如 199" style="min-width:64px;flex:1"><select data-k="c" aria-label="幣別" style="width:auto;flex:0 1 auto;max-width:50%;padding-left:8px;padding-right:22px">${curList().map(c=>`<option value="${c[0]}"${x.c===c[0]?' selected':''}>${esc(CS[c[0]]||c[1])}</option>`).join('')}<option value="__more">＋ 其他幣別…</option></select></div>${x.c!=='TWD'?`<label class="ck"><input type="checkbox" data-k="f"${x.f?' checked':''}>海外刷卡（+1.5% 手續費）</label><div class="fxnote" data-fxn="${i}"></div>`:''}</div>
 <div><label>數量</label><div class="qty"><input data-k="q" inputmode="decimal" value="${esc(x.q)}" placeholder="例如 500" style="min-width:0"><select data-k="u" aria-label="單位" style="width:auto;flex:none">${UNITS.map(u=>`<option value="${u[0]}"${x.u===u[0]?' selected':''}>${u[1]}</option>`).join('')}</select></div></div>
 <div><label>有促銷嗎？</label><select data-k="k">${Object.entries({none:'沒有促銷',second:'第二件打折',bxgy:'買幾送幾',off:'全部打折'}).map(([k,v])=>`<option value="${k}"${x.k===k?' selected':''}>${v}</option>`).join('')}</select></div>
-<div><label>${VL[x.k]}</label><input data-k="v" inputmode="decimal" value="${esc(x.v)}" placeholder="${VP[x.k]}"${x.k==='none'?' disabled':''}></div></div><div class="camrow"><button type="button" data-cam="pkg" data-ci="${i}">📷 拍包裝（讀容量）</button><button type="button" data-cam="tag" data-ci="${i}">📷 拍標價（讀價格）</button>${x.img?`<img class="thumb" src="${x.img}" alt="商品 ${L[i]} 的照片">`:''}</div></div>`).join('');
+<div><label>${VL[x.k]}</label><input data-k="v" inputmode="decimal" value="${esc(x.v)}" placeholder="${VP[x.k]}"${x.k==='none'?' disabled':''}></div></div><div class="camrow"><button type="button" data-cam="pkg" data-ci="${i}">📷 拍包裝（讀容量）</button><button type="button" data-cam="tag" data-ci="${i}">📷 拍標價（讀價格）</button>${x.img?`<img class="thumb" src="${x.img}" alt="商品 ${L[i]} 的照片">`:''}</div><div class="sugbox" data-sb="${i}"></div></div>`).join('');
  $('additem').style.display=S.items.length>=8?'none':''}
 function dailyUnit(){const u=UM[S.items[0].u];const g=u[2];return g==='m'?['g','公克',1]:g==='v'?['ml','毫升',1]:[u[0],u[1],1]}
 function drawDaily(){const s=scene(),du=dailyUnit();$('dailyu').textContent=du[1];$('daily').value=S.daily;
@@ -217,9 +246,51 @@ $('items').addEventListener('input',e=>{const it=e.target.closest('.item'),k=e.t
 $('items').addEventListener('change',e=>{const it=e.target.closest('.item'),k=e.target.dataset.k;if(!it||!k)return;if(k==='c'&&e.target.value==='__more'){e.target.value=S.items[+it.dataset.i].c;openAddCur(+it.dataset.i);return}S.items[+it.dataset.i][k]=e.target.type==='checkbox'?e.target.checked:e.target.value;if(k==='c'){drawItems();drawFx();if(e.target.value!=='TWD')loadFx()}if(k==='k'){if(e.target.value==='none')S.items[+it.dataset.i].v='';drawItems()}if(k==='u'&&+it.dataset.i===0)drawDaily();calc()});
 $('items').addEventListener('click',e=>{const d=e.target.dataset.del;if(d===undefined)return;S.items.splice(+d,1);draw();calc()});
 $('daily').addEventListener('input',e=>{S.daily=e.target.value;calc()});
-$('additem').onclick=()=>{if(S.items.length>=8)return;const last=S.items[S.items.length-1];S.items.push(blank(last?last.u:'g'));drawItems();calc();const ps=$('items').querySelectorAll('input[data-k="p"]');ps[ps.length-1].focus()};
+$('additem').onclick=()=>{if(S.items.length>=8)return;const last=S.items[S.items.length-1];{const nb=blank(last?last.u:'g');if(last&&last.c)nb.c=last.c;if(last&&last.st)nb.st=last.st;S.items.push(nb)}drawItems();calc();const ps=$('items').querySelectorAll('input[data-k="p"]');ps[ps.length-1].focus()};
 let ca=false;$('clritems').onclick=function(){if(!ca){ca=true;this.textContent='再按一次確認清空';setTimeout(()=>{ca=false;this.textContent='清空'},3000);return}ca=false;this.textContent='清空';const u=scene()?scene().u:'g';S.items=[blank(u),blank(u)];S.daily='';draw();calc()};
-draw();calc();if(usedCur().length)loadFx();
+draw();calc();if(usedCur().length||TZC)loadFx();
+if(TZC){$('tzb').hidden=false;$('tzb').textContent=`📍 手機時區在${TZN}，新商品的價格預設用「${CM[TZC][1]}」，拍標價也會自動用這個幣別。不對的話可以自己改。`}
+/* ---------- 比價紀錄 ---------- */
+const HK='twtools:uph';let H=[];try{H=JSON.parse(localStorage.getItem(HK)||'[]')}catch(_){H=[]}if(!Array.isArray(H))H=[];
+const hsave=()=>{H.sort((a,b)=>b.t-a.t);if(H.length>200)H.length=200;try{localStorage.setItem(HK,JSON.stringify(H))}catch(_){H.forEach((r,j)=>{if(j>60)r.img=''});try{localStorage.setItem(HK,JSON.stringify(H))}catch(__){}}drawHist()};
+function toks(s){s=String(s||'').toLowerCase();const t=new Set();(s.match(/[a-z]{2,}|[a-z]*\d+[a-z]*/g)||[]).forEach(w=>{if(!/^\d+$/.test(w)||w.length>=2)t.add(w)});
+ (s.match(/[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]+/g)||[]).forEach(w=>{if(w.length===1)t.add(w);for(let i=0;i<w.length-1;i++)t.add(w.slice(i,i+2))});
+ ['ml','g','kg','l','cc','mg','x'].forEach(u=>t.delete(u));return t}
+function kwOf(L2){return L2.map(l=>l.t).join(' ').replace(new RegExp('\\d+(?:\\.\\d+)?\\s*'+UNITRE+'(?![a-zA-Z])','g'),' ').replace(/[^A-Za-z0-9\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af ]+/g,' ').replace(/\s+/g,' ').trim().slice(0,160)}
+function nameGuess(L2){const ok=L2.filter(l=>{const t=l.t.replace(/\s+/g,' ').trim();if(t.length<2||t.length>24)return false;if(new RegExp('\\d+(?:\\.\\d+)?\\s*'+UNITRE).test(t))return false;
+  const good=(t.match(/[A-Za-z\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af0-9 \-]/g)||[]).length;return good/t.length>=.85&&/[A-Za-z]{3,}|[\u3400-\u9fff]{2,}/.test(t)}).sort((a,b)=>b.h-a.h);
+ return ok.slice(0,2).map(l=>l.t.trim()).join(' ').slice(0,20)}
+function findHist(text,exId){const q=toks(text);if(q.size<1)return [];const inUse=new Set(S.items.map(x=>x.src).filter(Boolean));
+ return H.filter(r=>r.id!==exId&&!inUse.has(r.id)).map(r=>{const rt=toks(r.n+' '+(r.ocr||''));let hit=0;q.forEach(w=>{if(rt.has(w))hit++});return {r,s:hit/Math.min(q.size,Math.max(rt.size,1))}}).filter(x=>x.s>=.5).sort((a,b)=>b.s-a.s||b.r.t-a.r.t).slice(0,3).map(x=>x.r)}
+const PER={m:[100,'每 100 公克'],v:[100,'每 100 毫升']};
+function perTxt(r){const g=UM[r.u]?UM[r.u][2]:'c';if(!(r.base>0))return '';let per=1,pl='每 1 '+(UM[r.u]?UM[r.u][1]:'件');if(g!=='c'){const small=r.base/(r.cnt||1)<=200;per=small?1:100;pl=small?(g==='m'?'每 1 公克':'每 1 毫升'):PER[g][1]}return `${pl} ${fmt(r.twd/r.base*per,2)} 元`}
+function recHTML(r,btns){const d=new Date(r.t),cc=CM[r.c]||CM.TWD;const pr=r.c==='TWD'?`${fmt(+r.p)} 元`:`${cc[2]}${fmt(+r.p,cc[3])}${cc[2]?'':' '+cc[1]}`;
+ return `<div class="hrec">${r.img?`<img src="${r.img}" alt="">`:'<span class="noimg">🛒</span>'}<div class="ht"><b style="display:inline;margin:0">${esc(r.n||'（沒有名稱）')}</b>${r.st?`・${esc(r.st)}`:''}<small>${esc(String(r.q))} ${UM[r.u]?UM[r.u][1]:''}・${pr}・${perTxt(r)}・${d.getMonth()+1}/${d.getDate()}</small></div>${btns(r)}</div>`}
+function renderSug(i){const box=$('items').querySelector(`[data-sb="${i}"]`);if(!box)return;const x=S.items[i];const hs=findHist(x.n+' '+(x.ocr||''),x.id);
+ box.innerHTML=hs.length?'<b>📒 之前比過類似的商品</b>'+hs.map(r=>recHTML(r,r=>`<button type="button" class="ghost" data-hadd="${r.id}">加入比較</button>`)).join(''):''}
+function renderOsug(hs){$('osug').innerHTML=hs.length?'<div class="osug"><b>📒 之前比過類似的商品</b>'+hs.map(r=>recHTML(r,r=>`<button type="button" class="ghost" data-hadd="${r.id}">加入比較</button>`)).join('')+'</div>':''}
+function addFromHist(id){const r=H.find(h=>h.id===id);if(!r)return;let i=S.items.findIndex(x=>!x.p&&!x.q&&!x.n);
+ const it={id:nid(),src:r.id,n:r.n,p:String(r.p),q:String(r.q),u:r.u,k:r.k||'none',v:r.v||'',c:CM[r.c]?r.c:'TWD',f:!!r.f,img:r.img||'',st:r.st||'',ocr:r.ocr||''};
+ if(!CUR.some(b=>b[0]===it.c)&&!S.xc.includes(it.c))S.xc.push(it.c);
+ if(i<0){if(S.items.length>=8){alert('最多比 8 個商品，請先移除一個');return}S.items.push(it);i=S.items.length-1}else S.items[i]=it;
+ draw();calc();if(it.c!=='TWD')loadFx();msg(`已把「${r.n||'商品'}」（${r.st||'之前的紀錄'}）加進來一起比。`)}
+let hT=0;function schedSave(){clearTimeout(hT);hT=setTimeout(recordAll,2500)}
+function recordAll(){let ch=false;S.items.forEach((x,i)=>{const p=parseFloat(x.p),q=parseFloat(x.q);if(!(p>0&&q>0)||!(x.n||x.img||x.st))return;const r1=one(x,i);if(!r1||r1.err)return;
+  if(x.src){const s=H.find(h=>h.id===x.src);if(s&&s.n===x.n&&+s.p===p&&+s.q===q&&s.u===x.u&&s.c===x.c&&(s.st||'')===(x.st||'')&&(s.k||'none')===x.k)return}
+  const rec={id:x.id,n:x.n.trim(),p,q,u:x.u,k:x.k,v:x.v,c:x.c,f:!!x.f,st:(x.st||'').trim(),img:x.img||'',ocr:x.ocr||'',twd:r1.cost,base:r1.base,cnt:r1.cnt,t:Date.now()};
+  const j=H.findIndex(h=>h.id===x.id);if(j>=0){const o=H[j];if(o.n===rec.n&&o.p===p&&o.q===q&&o.u===rec.u&&o.c===rec.c&&o.st===rec.st&&o.k===rec.k&&o.v===rec.v&&o.img===rec.img)return;H[j]=rec}else H.push(rec);ch=true});
+ if(ch)hsave()}
+function drawHist(){$('hcnt').textContent=H.length;const q=$('hq').value.trim();const qt=toks(q);
+ const list=q?H.filter(r=>(r.n+' '+(r.st||'')+' '+(r.ocr||'')).toLowerCase().includes(q.toLowerCase())||[...qt].every(w=>toks(r.n+' '+(r.st||'')+' '+(r.ocr||'')).has(w))):H;
+ $('hlist').innerHTML=list.length?list.map(r=>recHTML(r,r=>`<span style="display:flex;flex-direction:column;gap:4px"><button type="button" class="ghost" data-hadd="${r.id}">加入比較</button><button type="button" class="plain" data-hdel="${r.id}">刪除</button></span>`)).join(''):`<p class="sub">${H.length?'找不到符合的紀錄。':'還沒有紀錄。填好商品名稱（或拍照、填在哪買）和價格、數量，就會自動記下來。'}</p>`}
+const _calc0=calc;calc=function(){_calc0();schedSave()};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-hadd]');if(a){const inModal=!!a.closest('#ocr');if(inModal)closeOcr();addFromHist(a.dataset.hadd);return}
+ const d=e.target.closest('[data-hdel]');if(d){H=H.filter(h=>h.id!==d.dataset.hdel);hsave()}});
+$('hq').addEventListener('input',drawHist);
+let hc=false;$('hclr').onclick=function(){if(!H.length)return;if(!hc){hc=true;this.textContent='再按一次確認全部清除';setTimeout(()=>{hc=false;this.textContent='全部清除'},3000);return}hc=false;this.textContent='全部清除';H=[];hsave()};
+let sT=0;$('items').addEventListener('input',e=>{const k=e.target.dataset.k;if(k!=='n')return;const it=e.target.closest('.item');if(!it)return;const i=+it.dataset.i;clearTimeout(sT);sT=setTimeout(()=>renderSug(i),350)});
+window.addEventListener('pagehide',recordAll);document.addEventListener('visibilitychange',()=>{if(document.hidden)recordAll()});
+drawHist();
 /* ---------- 新增其他幣別 ---------- */
 function openAddCur(i){const box=$('items').querySelector(`.item[data-i="${i}"]`);if(!box)return;const old=box.querySelector('.addcur');if(old){old.querySelector('input').focus();return}
  const d=document.createElement('div');d.className='addcur';d.dataset.ai=i;
@@ -264,7 +335,7 @@ const endDrag=()=>{if(!OC.drag)return;OC.drag=null;if(OC.sel&&(OC.sel.w<12||OC.s
 cv().addEventListener('pointerup',endDrag);cv().addEventListener('pointercancel',endDrag);
 function openOcr(){const pk=OC.mode==='pkg';$('ocrt').textContent=pk?'📷 拍包裝：讀容量':'📷 拍標價：讀價格';
  $('ocrh').textContent=pk?'用手指在照片上框出容量，例如「500ml」「60 粒」「200ml × 3 入」。框得剛好最準，也可以直接辨識整張。':'用手指框出價格數字，框得剛好最準。標籤上有原價和特價的話，等一下可以自己點選。';
- $('ocrcand').innerHTML='';$('ocrraw').textContent='';omsg('');$('ocrcur').style.display=pk?'none':'';$('ocrcs').innerHTML=curList().map(c=>`<option value="${c[0]}"${S.items[OC.i].c===c[0]?' selected':''}>${esc(c[1])}${c[2]&&c[0]!=='TWD'?'（'+esc(c[2].trim())+'）':''}</option>`).join('');$('ocrgo').disabled=true;$('ocr').hidden=false;document.body.style.overflow='hidden'}
+ $('ocrcand').innerHTML='';$('ocrraw').textContent='';omsg('');$('osug').innerHTML='';OC.ng='';OC.hs=[];OC.retry=0;$('ocrcur').style.display=pk?'none':'';$('ocrcs').innerHTML=curList().map(c=>`<option value="${c[0]}"${(S.items[OC.i].c!=='TWD'?S.items[OC.i].c:defCur())===c[0]?' selected':''}>${esc(c[1])}${c[2]&&c[0]!=='TWD'?'（'+esc(c[2].trim())+'）':''}</option>`).join('');$('ocrgo').disabled=true;$('ocr').hidden=false;document.body.style.overflow='hidden'}
 function closeOcr(){$('ocr').hidden=true;document.body.style.overflow='';OC.base=null}
 $('ocrx').onclick=closeOcr;$('ocr').addEventListener('click',e=>{if(e.target===$('ocr'))closeOcr()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ocr').hidden)closeOcr()});
@@ -304,31 +375,46 @@ function parsePkg(L2){const out=[],seen=new Set(),add=(q,u,lab,h,pr)=>{q=Math.ro
  out.sort((a,b)=>b.s-a.s);
  if(!out.length){const nums=[...all.matchAll(/\d+(?:\.\d+)?/g)].map(m=>+m[0]).filter(v=>v>0&&v<100000);[...new Set(nums)].slice(0,6).forEach(v=>out.push({q:v,u:S.items[OC.i].u,lab:`${v}（單位自己選）`,s:0}))}
  return out.slice(0,6)}
-const SYM=[['NT$','TWD'],['NTD','TWD'],['US$','USD'],['HK$','HKD'],['S$','SGD'],['A$','AUD'],['RM','MYR'],['RMB','CNY'],['¥','JPY'],['円','JPY'],['₩','KRW'],['원','KRW'],['€','EUR'],['£','GBP'],['฿','THB'],['₫','VND'],['元','TWD']];
+const PRE=[['NT$','TWD'],['NTD','TWD'],['US$','USD'],['HK$','HKD'],['NZ$','NZD'],['C$','CAD'],['A$','AUD'],['S$','SGD'],['R$','BRL'],['MOP','MOP'],['RMB','CNY'],['RM','MYR'],['CHF','CHF'],['Rp','IDR'],['S/','PEN'],['¥','JPY'],['₩','KRW'],['€','EUR'],['£','GBP'],['฿','THB'],['₫','VND'],['₺','TRY'],['₱','PHP'],['₹','INR'],['₪','ILS'],['₽','RUB'],['W','KRW'],['$','']];
+const SUF=[['元','TWD'],['円','JPY'],['圓','TWD'],['원','KRW'],['₫','VND'],['Kč','CZK'],['Kcv','CZK'],['Kc','CZK'],['Ft','HUF'],['zł','PLN'],['zl','PLN'],['€','EUR'],['CHF','CHF'],['kr','KR'],['Kr','KR'],['lei','RON'],['лв','BGN'],['₺','TRY'],['TL','TRY'],['₽','RUB'],['руб','RUB'],['บาท','THB'],['baht','THB']];
+const rx=a=>a.map(s=>s[0]).sort((x,y)=>y.length-x.length).map(s=>s.replace(/[$.*+?^(){}|[\]\\\/]/g,'\\$&')).join('|');
+const TAGRE=new RegExp('('+rx(PRE)+')?\\s*(\\d{1,3}(?:[,.\\u00a0 ]\\d{3})+|\\d+)(?![\\d])(?:[.,](\\d{1,2})(?!\\d))?\\s*('+rx(SUF)+')?(?![A-Za-z\\d])','g');
+function curOf(sym,list){const c=(list.find(s=>s[0]===sym)||[])[1];if(c==='KR')return ['SEK','NOK','DKK','ISK'].includes(TZC)?TZC:'SEK';return c||''}
 function parseTag(L2){const out=[],seen=new Set(),maxH=Math.max(1,...L2.map(l=>l.h));
- L2.forEach(l=>{const t=l.t,re=/(NT\$|NTD|US\$|HK\$|S\$|A\$|RMB|RM|[$¥₩€£฿₫])?\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?\s*(元|円|원|₫)?/g;let m;
-  while(m=re.exec(t)){const raw=m[2].replace(/,/g,'');if(raw.length>7)continue;const v=+(raw+(m[3]?'.'+m[3]:''));if(!(v>0))continue;
-   const after=t.slice(re.lastIndex,re.lastIndex+4),before=t.slice(Math.max(0,m.index-6),m.index);
+ L2.forEach(l=>{const t=l.t;TAGRE.lastIndex=0;let m;
+  while(m=TAGRE.exec(t)){if(!m[2])continue;const raw=m[2].replace(/[,.\u00a0 ]/g,'');if(raw.length>7)continue;const v=+(raw+(m[3]?'.'+m[3]:''));if(!(v>0))continue;
+   const after=t.slice(TAGRE.lastIndex,TAGRE.lastIndex+4),before=t.slice(Math.max(0,m.index-6),m.index);
    if(new RegExp('^\\s*'+UNITRE+'(?![a-zA-Z])').test(after)&&!m[1]&&!m[4])continue;
    if(/^\s*[\/\-:年月日%折]/.test(after)||/[\/\-:]$/.test(before))continue;
-   const sym=m[1]||m[4]||'',cur=(SYM.find(s=>s[0]===sym)||[])[1]||'';
-   let s=(l.h/maxH)*100+(sym?40:0)+(/特價|特价|優惠|促銷|會員|会員|セール|税込|NOW|SALE/i.test(t)?25:0)-(/原價|原价|定價|建議|通常|was/i.test(t)?20:0)-(raw.length>5?15:0)-(v<10&&!sym?30:0);
+   const cur=(m[1]?curOf(m[1],PRE):'')||(m[4]?curOf(m[4],SUF):''),sym=m[1]||m[4]||'';
+   let s=(l.h/maxH)*100+(sym?40:0)+(/特價|特价|優惠|促銷|會員|会員|セール|税込|NOW|SALE|AKCE|akce/i.test(t)?25:0)-(/原價|原价|定價|建議|通常|was|本体/i.test(t)?20:0)-(raw.length>5?15:0)-(v<10&&!sym?30:0);
    const k=v+'|'+cur;if(seen.has(k))continue;seen.add(k);
-   out.push({v,cur,s,lab:fmt(v,m[3]?2:0),hint:/原價|原价|定價/.test(t)?'原價':/特價|優惠|促銷|会員|會員/.test(t)?'特價':(cur&&cur!=='TWD'?CM[cur][1]:'')})}});
+   out.push({v,cur,s,lab:fmt(v,m[3]?2:0),hint:/原價|原价|定價|本体/.test(t)?'原價':/特價|優惠|促銷|会員|會員|税込/.test(t)?(/税込/.test(t)?'含稅價':'特價'):(cur&&cur!=='TWD'&&CM[cur]?CM[cur][1]:'')})}});
  out.sort((a,b)=>b.s-a.s);return out.slice(0,6)}
 async function runOcr(useSel){if(!OC.base||ocrBusy)return;ocrBusy=true;$('ocrgo').disabled=$('ocrall').disabled=true;$('ocrcand').innerHTML='';omsg('準備辨識程式…');
- try{const w=await getWorker();const img=prep(OC.base,useSel?OC.sel:null);const r=await w.recognize(img,{},{blocks:true,text:true});try{localStorage.setItem('twtools:ocrok','1')}catch(_){}
+ try{const w=await getWorker();await needLangs(w);const img=prep(OC.base,useSel?OC.sel:null);const r=await w.recognize(img,{},{blocks:true,text:true});try{localStorage.setItem('twtools:ocrok','1')}catch(_){}
   const L2=lines(r.data);$('ocrraw').textContent=L2.map(l=>l.t).join('\n')||'（沒有讀到文字）';
   const cs=OC.mode==='pkg'?parsePkg(L2):parseTag(L2);OC.cands=cs;
-  if(OC.mode==='tag'){const all=L2.map(l=>l.t).join(' ');const dc=(cs.find(c=>c.cur&&c.cur!=='TWD')||{}).cur||(/[\u3040-\u30ff]|税込|税抜|本体|円/.test(all)?'JPY':/[\uac00-\ud7af]/.test(all)?'KRW':'');if(dc)$('ocrcs').value=dc}
+  if(OC.mode==='tag'){const all=L2.map(l=>l.t).join(' ');const sy=(cs.find(c=>c.cur)||{}).cur;
+   const scr=/[\uac00-\ud7af]{1,}/.test(all)&&!/[\u3040-\u30ff]/.test(all)?'KRW':/[\u3040-\u30ff]|税込|税抜|円|本体|価格/.test(all)?'JPY':'';
+   const dc=sy||scr||TZC||(S.items[OC.i].c!=='TWD'?S.items[OC.i].c:'');
+   if(dc&&CM[dc]){if(![...$('ocrcs').options].some(o=>o.value===dc))$('ocrcs').insertAdjacentHTML('beforeend',`<option value="${dc}">${esc(CM[dc][1])}</option>`);$('ocrcs').value=dc;
+    if((dc==='JPY'&&!LANGS.startsWith('jpn')||dc==='KRW'&&!LANGS.startsWith('kor'))&&!OC.retry){OC.retry=1;omsg(dc==='JPY'?'看起來是日本的標價，改用日文辨識再讀一次…':'看起來是韓國的標價，改用韓文辨識再讀一次…');setTimeout(()=>runOcr(useSel),0);return}
+    $('ocrcur').querySelector('label').textContent=sy?'看標價上的符號，這個價格是':TZC&&dc===TZC?`手機時區在${TZN}，這個價格是`:'這個價格是'}}
+  if(OC.mode==='pkg'){S.items[OC.i].ocr=kwOf(L2);save();const g=nameGuess(L2);OC.ng=g;const hs=findHist(S.items[OC.i].ocr+' '+g,S.items[OC.i].id);OC.hs=hs;renderOsug(hs)}
   if(!cs.length){omsg(useSel?'沒有讀到數字。試試看框大一點、拍近一點、避開反光，或關掉後直接手動輸入。':'沒有讀到數字。用手指框出數字的位置再辨識一次，通常會準很多。')}
   else{omsg(OC.mode==='pkg'?'點一下正確的容量就會填進去（排第一個的可能性最高）：':'點一下正確的價格就會填進去（字最大的排前面）：');
-   $('ocrcand').innerHTML=cs.map((c,j)=>`<button type="button" data-oc="${j}">${esc(c.lab)}${c.hint?`<small>${esc(c.hint)}</small>`:''}</button>`).join('')+'<button type="button" class="plain" data-oc="-1">都不對，自己輸入</button>'}}
+   $('ocrcand').innerHTML=cs.map((c,j)=>`<button type="button" data-oc="${j}">${esc(c.lab)}${c.hint?`<small>${esc(c.hint)}</small>`:''}</button>`).join('')+'<button type="button" class="plain" data-oc="-1">都不對，自己輸入</button>'}
+  if(OC.mode==='pkg'&&OC.ng&&!S.items[OC.i].n)$('ocrcand').insertAdjacentHTML('beforeend',`<button type="button" data-on="1" style="border-style:dashed">📝 商品名稱用「${esc(OC.ng)}」</button>`)}
  catch(err){omsg('辨識程式載入失敗，請確認網路連線後再試一次，或直接手動輸入。')}
  finally{ocrBusy=false;$('ocrall').disabled=false;$('ocrgo').disabled=!OC.sel}}
+let LANGS='eng+chi_tra';
+async function needLangs(w){const c=OC.mode==='tag'?($('ocrcs').value||defCur()):(S.items[OC.i].c!=='TWD'?S.items[OC.i].c:defCur());
+ const want=(c==='JPY'?['jpn','eng']:c==='KRW'?['kor','eng']:['eng','chi_tra']).join('+');if(want===LANGS)return;
+ omsg(c==='JPY'?'下載日文辨識資料（約 2 MB）…':c==='KRW'?'下載韓文辨識資料（約 2 MB）…':'切換辨識語言…');await w.reinitialize(want.split('+'));LANGS=want}
 $('ocrgo').onclick=()=>runOcr(true);$('ocrall').onclick=()=>runOcr(false);
-$('ocrcand').addEventListener('click',e=>{const b=e.target.closest('[data-oc]');if(!b)return;const j=+b.dataset.oc,x=S.items[OC.i];
- if(j>=0){const c=OC.cands[j];if(OC.mode==='pkg'){x.q=String(c.q);x.u=c.u}else{x.p=String(c.v);x.c=$('ocrcs').value||c.cur||x.c}}
+$('ocrcand').addEventListener('click',e=>{const bn=e.target.closest('[data-on]');if(bn){S.items[OC.i].n=OC.ng;save();bn.textContent='✓ 已填入商品名稱';bn.disabled=true;return}const b=e.target.closest('[data-oc]');if(!b)return;const j=+b.dataset.oc,x=S.items[OC.i];
+ if(j>=0){const c=OC.cands[j];if(OC.mode==='pkg'){x.q=String(c.q);x.u=c.u}else{x.p=String(c.v);x.c=$('ocrcs').value||c.cur||x.c;if(!CUR.some(b=>b[0]===x.c)&&!S.xc.includes(x.c))S.xc.push(x.c)}}
  closeOcr();draw();calc();if(x.c!=='TWD')loadFx();
  const it=$('items').querySelector(`.item[data-i="${OC.i}"] input[data-k="${OC.mode==='pkg'?'q':'p'}"]`);if(it){it.focus();it.select&&it.select()}
  if(j>=0)msg('已填入「'+(OC.mode==='pkg'?'數量':'價格')+'」，請確認數字對不對。')});

@@ -184,6 +184,24 @@ footer a{color:var(--muted);margin-right:12px}
 .addcur .acl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .addcur .acl button{background:#fff;color:var(--ink);border:1.5px solid var(--accent);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;min-height:40px}
 
+.stl{margin:8px 0 2px}
+.stl input{font-size:15px;padding:8px 10px}
+.tzb{background:#eef6ff;color:#1c4f8f;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 10px}
+.sugbox:empty{display:none}
+.sugbox,.osug{background:#fffbea;border:1px solid #f3df9c;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.sugbox b,.osug b{display:block;margin-bottom:6px}
+.hrec{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed #eadfb8}
+.hrec:first-of-type{border-top:0}
+.hrec img,.hrec .noimg{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none;background:#f1efe6;display:grid;place-items:center;font-size:18px}
+.hrec .ht{flex:1;min-width:0;line-height:1.45}
+.hrec .ht small{display:block;color:var(--muted);font-size:12.5px}
+.hrec button{flex:none;font-size:13px;padding:6px 10px;min-height:36px;border-radius:9px}
+.hist{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:#fff}
+.hist summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--th,#0f7a5a)}
+.hist .hlist{max-height:420px;overflow:auto;padding-bottom:6px}
+.hist .hrec{border-top:1px solid var(--line)}
+.hist input[type=search]{margin-bottom:6px;font-size:16px}
+
 /* ---- v12 介面美化 ---- */
 .pagehead{position:relative;background:linear-gradient(135deg,var(--th-soft,#e3f2ea),#fff 70%);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;overflow:hidden;align-items:center}
 .pagehead::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--th,#0f7a5a);opacity:.08}
