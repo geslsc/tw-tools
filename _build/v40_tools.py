@@ -43,3 +43,11 @@ _h = [k for k in S40 if isinstance(S40[k], str) and _o in S40[k]]; assert _h, "d
 for k in _h: S40[k] = S40[k].replace(_o, _n)
 # 該藏的要藏好
 CSS += ".vt i[hidden],.sbar[hidden]{display:none}\n"
+# 同一批收進來的同名商品也要收在一起
+rep40("script", "const add=impList(l),mine=new Set(H.map(r=>r.pid)),to={};", "const add=impList(l),mine=new Set(H.map(r=>r.pid)),to={},nm={};add.forEach(r=>{const k=nkey(r.n)&&!r.dr?nkey(r.n)+'|'+gR(r):'';if(k){if(nm[k]&&!mine.has(r.pid))r.pid=nm[k];else nm[k]=nm[k]||r.pid}});")
+# 第一次用桌面圖示打開：說明寫清楚，還沒複製的人一步一步教
+rep40("script", "`<b>👋 以前在 Safari 記過價格嗎？</b>把剛剛複製的紀錄貼過來就好。<br><button type=\"button\" class=\"go\" data-kt=\"go\">📋 貼上我的紀錄</button>`", "`<b>👋 第一次用桌面圖示打開</b>以前在 Safari 記過的價格，要搬過來一次才看得到。<br><button type=\"button\" class=\"go\" data-kt=\"go\">搬過來</button> <button type=\"button\" class=\"go ghost\" data-kt=\"x\">我沒有記過，不用搬</button>`")
+rep40("script", "else openBack()};", "else openMove()};")
+rep40("script", "function openBack(){", r"""function openMove(){pbOpen('把 Safari 的紀錄搬過來',`<p style="margin:0"><b>已經按過「複製我的紀錄」？</b>直接按這個：</p><div class="ab" style="margin:9px 0 4px"><button type="button" class="full" data-kp="1">📋 貼上我的紀錄</button></div><p class="msg gmsg" role="status"></p><p style="margin:14px 0 0"><b>還沒複製？</b>照這 3 步做：</p><ol class="gd"><li><i>1</i><div class="tx">回到 <b>Safari</b>，打開比價計算器</div></li><li><i>2</i><div class="tx">按「我的價格本」，滑到最下面按<b>「加到主畫面」</b>，再按<b>「複製我的紀錄」</b></div></li><li><i>3</i><div class="tx">回到這裡，按上面的<b>「貼上我的紀錄」</b></div></li></ol><p class="sub" style="margin:14px 0 5px">按鈕沒反應的話，長按下面的格子貼上：</p><textarea class="pt" id="kpt" data-mv="1" placeholder="貼在這裡" aria-label="貼上複製的紀錄"></textarea>`)}
+function openBack(){""")
+rep40("script", "if(!l){say('這段文字裡找不到紀錄，請把整則訊息都複製起來再貼一次。');return}", "if(!l){say($('kpt')&&$('kpt').dataset.mv?'還沒有複製到紀錄，請照下面的步驟回 Safari 複製。':'這段文字裡找不到紀錄，請把整則訊息都複製起來再貼一次。');return}")
