@@ -390,6 +390,7 @@ body .hero{background:linear-gradient(135deg,#0b3d2e,#125240)}.hero h1{color:#ff
 .shc{width:100%;min-height:54px;font-size:17px;margin:12px 0 0}.rec{margin:20px 0 0;font-size:14.5px;color:var(--muted)}.rec+.share{margin-top:7px}.rec+.share a,.rec+.share button{font-size:14px;background:#f1f4f3;color:var(--ink);padding:8px 13px}.rec+.share .line svg{color:#06c755}
 .cw{border-radius:13px;background:#1f6b32;color:#fff;padding:11px 14px;font-weight:700;font-size:17px;margin:4px 0 10px}
 .ph4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.ph4 div{border:2px solid #1f6b32;border-radius:14px;padding:8px;background:#f3faf4;font-size:14.5px;line-height:1.4;text-align:center}.ph4 div.no{border-color:#c0392b;background:#fdf3f1}.ph4 svg{display:block;width:100%;height:auto;border-radius:9px;margin-bottom:6px}.ph4 b{display:block;color:#1f6b32}.ph4 .no b{color:#b03020}
+.vt i[hidden],.sbar[hidden]{display:none}
 
 /* ---- v12 介面美化 ---- */
 .pagehead{position:relative;background:linear-gradient(135deg,var(--th-soft,#e3f2ea),#fff 70%);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;overflow:hidden;align-items:center}

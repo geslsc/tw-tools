@@ -41,3 +41,5 @@ rep40("article", "<li><b>促銷</b>：第二件 6 折、買二送一、全部打
 _o = "連第二件 6 折、買二送一都算進去，還能算出每天、每個月花多少。"; _n = "買三送一、多入裝、運費都算進去，直接標出誰最便宜，還會記住每個商品看過的最低價，結果能一鍵傳給朋友。"
 _h = [k for k in S40 if isinstance(S40[k], str) and _o in S40[k]]; assert _h, "desc"
 for k in _h: S40[k] = S40[k].replace(_o, _n)
+# 該藏的要藏好
+CSS += ".vt i[hidden],.sbar[hidden]{display:none}\n"
