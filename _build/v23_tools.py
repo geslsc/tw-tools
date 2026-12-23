@@ -52,9 +52,10 @@ _ord = "split unit-price leave-2027 overtime installment electricity severance r
 CARDS = [next(c for c in CARDS if f'href="{o}.html"' in c) for o in _ord]
 assert len(CARDS) == len(TOOLS) == len(set(_ord))   # 以後新增工具，也要幫它做一張大卡片
 # 最近更新：最新的放最上面；改了內容就把 NEWS_ID 換一個字，看過的人才會再看到通知
-NEWS_ID = "2026-12-23c"
+NEWS_ID = "2026-12-23d"
 NEWS_BAR = "上次賣多少？比價幫你記住了"
 NEWS = [
+ ("12/23", "unit-price", "逛了好幾家，到底哪家最便宜？", "建一個比價群組，逛到一家加一家，自動從便宜排到貴。"),
  ("12/23", "unit-price", "這個特價，真的有比較便宜嗎？", "逛街看到先記下來，下次打名稱，馬上告訴你比上次貴還是便宜。"),
  ("12/23", "unit-price", "誰最便宜，一眼就看到", "買 3 送 1、一組 6 入、網購運費，按一按就算好，不用自己換算。"),
  ("12/23", "unit-price", "發現便宜的，一鍵傳給朋友", "朋友點開就看得到比較結果，還能加上他看到的價格一起比。"),
