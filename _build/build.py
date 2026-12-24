@@ -497,6 +497,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v48_tools.py"
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v49_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v50_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v51_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v52_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v12_tools.py"),encoding="utf-8").read())
 
 POST = r"""

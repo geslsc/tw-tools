@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/split.html">
 <meta property="og:title" content="旅遊記帳本"><meta property="og:description" content="出去玩花了什麼，大家一起記。點開就能用，不用下載。"><meta property="og:image" content="https://geslsc.github.io/tw-tools/og-split.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://geslsc.github.io/tw-tools/split.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=56ebcc87"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "旅遊分帳", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"}</script>
+<link rel="stylesheet" href="style.css?v=35aaab2d"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "旅遊分帳", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"}</script>
 <link rel="manifest" href="split.webmanifest">
 <link rel="apple-touch-icon" href="split-180.png">
 <meta name="apple-mobile-web-app-title" content="分帳">
@@ -19,6 +19,7 @@
 <div class="tripbar"><label for="trip" style="margin:0;color:var(--accent-2);font-weight:700">旅程</label><select id="trip"></select>
  <button type="button" class="ghost" id="newtrip">＋ 新旅程</button><button type="button" class="ghost" id="rentrip">⚙️ 設定</button><button type="button" class="plain" id="deltrip">移除</button>
  <div style="flex-basis:100%"><span id="tcur" class="tcur"></span> <span id="ctag"></span></div></div>
+<div id="delbox" class="delbox" hidden></div>
 <div id="renbox" class="tripset" style="display:none">
 <label for="tripname">旅程名稱</label><input id="tripname" maxlength="20" placeholder="例如 2027 墾丁三天兩夜">
 <label style="margin-top:12px">這趟去哪裡？</label><div class="chips" id="tcs"><button type="button" data-tc="TWD">🇹🇼 國內</button><button type="button" data-tc="JPY">🇯🇵 日本</button><button type="button" data-tc="KRW">🇰🇷 韓國</button><button type="button" data-tc="THB">🇹🇭 泰國</button><button type="button" data-tc="USD">🇺🇸 美國</button><button type="button" data-tc="EUR">🇪🇺 歐洲</button><select id="tcmore" aria-label="其他國家"></select></div>
@@ -72,7 +73,7 @@
 <p class="msg" id="smsg"></p>
 </div>
 <p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（沒開多人共編時，只存在你自己的手機或電腦裡）。</p>
-<div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fgeslsc.github.io%2Ftw-tools%2Fsplit.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.8-3.4 7.9-5.8C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>複製連結</span></button></div></div>
+</div>
 <details class="fb" id="fb"><summary>💬 這個工具好用嗎？給我們意見</summary>
 <form onsubmit="return sendFb(event)" data-tool="旅遊分帳">
 <div class="fbk"><label><input type="radio" name="kind" value="算錯了"><span>算錯了</span></label><label><input type="radio" name="kind" value="不好用"><span>不好用</span></label><label><input type="radio" name="kind" value="想要新功能"><span>想要新功能</span></label><label><input type="radio" name="kind" value="其他" checked><span>其他</span></label></div>
@@ -112,6 +113,7 @@ fetch("https://script.google.com/macros/s/AKfycbxWDhtJjSw8HrhBXkIt3DxgMmFR1l8LR4
 <h3>資料會不見嗎？</h3><p>還沒開共編的帳本存在你這支手機的瀏覽器裡，換手機或清除瀏覽器資料就會不見。開啟多人共編的帳本會存在雲端，換手機也能用共編連結找回來，建議把連結傳給自己備份。</p>
 </article>
 
+<div class="rectool"><b>身邊有愛揪出去玩的朋友嗎？</b><button type="button" id="rect">🧳 推薦給他用</button><small>只會傳這個工具，不會傳你的帳本</small></div>
 <h2>其他好用工具</h2><ul class="related"><li><a href="leave-2027.html" style="--rt:#e8590c;--rt-soft:#fff0e6"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 15l2 2 4-4"/></svg></span>2027 請假攻略</a></li><li><a href="overtime.html" style="--rt:#1c64d6;--rt-soft:#e7f0fd"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></span>加班費試算</a></li><li><a href="severance.html" style="--rt:#7048e8;--rt-soft:#efeafd"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span>被資遣了怎麼辦</a></li><li><a href="annual-leave.html" style="--rt:#0c8599;--rt-soft:#e3f6f8"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M5 12a7 7 0 0 1 14 0z"/><path d="M12 12v8"/><path d="M4 21h16"/></svg></span>特休天數試算</a></li><li><a href="mortgage.html" style="--rt:#0f7a5a;--rt-soft:#e3f2ea"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>房貸試算</a></li><li><a href="gas.html" style="--rt:#1971c2;--rt-soft:#e6f1fb"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3 20h12"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h4"/></svg></span>油錢分攤計算</a></li><li><a href="unit-price.html" style="--rt:#e67700;--rt-soft:#fff3df"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>比價計算器</a></li><li><a href="electricity.html" style="--rt:#c99400;--rt-soft:#fff8db"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>電費試算</a></li><li><a href="installment.html" style="--rt:#5f3dc4;--rt-soft:#eeebfb"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></span>分期付款真實利率</a></li><li><a href="savings.html" style="--rt:#2b8a3e;--rt-soft:#e6f5e9"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9c0-3-3-5-7-5S5 6 5 9c0 1.5.6 2.7 1.6 3.7L6 17h3l1-2h4l1 2h3l-.6-4.3C18.4 11.7 19 10.5 19 9z"/><path d="M12 4V2"/><circle cx="15" cy="8.5" r=".5"/></svg></span>存錢目標計算</a></li><li><a href="red-envelope.html" style="--rt:#c92a2a;--rt-soft:#fdecec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8l7 4 7-4"/><circle cx="12" cy="12" r="1.5"/></svg></span>紅包要包多少</a></li></ul></div></main>
 <footer><div class="wrap"><a href="index.html">全部工具</a><a href="about.html">關於本站</a><a href="privacy.html">隱私權政策</a><br>© 2026 台灣生活小工具・計算結果僅供參考</div></footer>
 <script>
@@ -173,7 +175,17 @@ if(!D||!Array.isArray(D.trips)||!D.trips.length){D={cur:null,trips:[]};
  if(!D.trips.length)D.trips.push(newTrip('我的第一趟旅程'));D.cur=D.trips[0].id}
 D.trips.forEach(migrate);
 const T=()=>D.trips.find(t=>t.id===D.cur)||D.trips[0];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(_){}};
+// 同時開好幾個分頁時，先合併別的分頁改過的帳本，才不會用舊清單蓋掉新的
+let B0=new Map(D.trips.map(t=>[t.id,JSON.stringify(t)])),liveId=null;
+function pull(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){}if(!o||!Array.isArray(o.trips)||!o.trips.length)return false;
+ let ch=false;const st=new Set(o.trips.map(t=>t.id)),keep=D.trips.filter(t=>{if(st.has(t.id)||!B0.has(t.id)||JSON.stringify(t)!==B0.get(t.id))return true;ch=true;return false});
+ o.trips.forEach(t=>{const j=JSON.stringify(t),m=keep.find(x=>x.id===t.id);if(!m){if(!B0.has(t.id)){keep.push(migrate(t));B0.set(t.id,j);ch=true}return}
+  const mj=JSON.stringify(m);if(mj===j||mj!==B0.get(t.id)||m.id===liveId)return;Object.keys(m).forEach(k=>delete m[k]);Object.assign(m,migrate(t));B0.set(t.id,j);ch=true});
+ if(!keep.length)keep.push(newTrip('我的第一趟旅程'));D.trips=keep;return ch}
+const save=()=>{const c=D.cur;pull();if(!D.trips.some(t=>t.id===D.cur))D.cur=D.trips[0].id;B0=new Map(D.trips.map(t=>[t.id,JSON.stringify(t)]));try{localStorage.setItem(KEY,JSON.stringify(D))}catch(_){}if(c!==D.cur)setTimeout(reopen,0)};
+function reopen(){closeSet();askDel(0);resetForm();sel=new Set();draw();startSync()}
+function peek(){const c=D.cur;if(!pull())return;if(D.trips.some(t=>t.id===c)){draw();return}D.cur=D.trips[0].id;reopen()}
+addEventListener('storage',e=>{if(e.key===KEY)peek()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)peek()});
 const mName=(S,id)=>{if(id===FUND)return '💰 公費';const m=S.members.find(x=>x.id===id);return m?m.name:'（已移除）'};
 let sel=new Set(),editId=null,editName=null;
 
@@ -196,7 +208,7 @@ function quickLoad(tid,cid){const u=firebase.auth().currentUser;if(!u)return;con
   t.name=v.name||t.name;if(Array.isArray(v.members))t.members=v.members;t.exp=(e.documents||[]).map(x=>Object.assign({id:x.name.split('/').pop()},fsObj(x.fields))).sort((a,b)=>(a.t||0)-(b.t||0));
   setTag('on');if(D.cur===tid)draw()}).catch(()=>{})}
 function stopSync(){unsub.forEach(f=>{try{f()}catch(_){}});unsub=[]}
-function startSync(){stopSync();const S=T();if(!S.cloud)return;setTag('wait');
+function startSync(){stopSync();const S=T();liveId=S.cloud?S.id:null;if(!S.cloud)return;setTag('wait');
  cloud().then(db=>{const ref=db.collection('trips').doc(S.cloud);const tid=S.id;quickLoad(tid,S.cloud);
   unsub.push(ref.onSnapshot({includeMetadataChanges:true},d=>{const t=D.trips.find(x=>x.id===tid);if(!t)return;const fc=d.metadata&&d.metadata.fromCache;mark(fc?'snap-cache':'snap-server');if(!d.exists){if(!fc)setTag('gone');return}const v=d.data();t.name=v.name||t.name;t.members=Array.isArray(v.members)?v.members:[];setTag(fc?'cache':'on');if(D.cur===tid)draw()},e=>setTag('err')));
   unsub.push(ref.collection('exp').onSnapshot({includeMetadataChanges:true},q=>{const t=D.trips.find(x=>x.id===tid);if(!t)return;t.exp=q.docs.map(d=>Object.assign({id:d.id,_p:d.metadata.hasPendingWrites},d.data())).sort((a,b)=>(a.t||0)-(b.t||0));if(D.cur===tid)draw()},e=>setTag('err')))})
@@ -233,11 +245,11 @@ function goCloud(){const S=T();if(S.cloud)return;if(S.members.length<1){msg('sms
  cloud().then(db=>{const ref=db.collection('trips').doc(tid);
   return ref.set({name:S.name,members:S.members,createdAt:Date.now(),updatedAt:Date.now()}).then(()=>{const batch=db.batch();
    S.exp.forEach(x=>batch.set(ref.collection('exp').doc(x.id),Object.assign({item:String(x.item||'').slice(0,30),amt:x.amt,by:x.by,to:x.to,t:x.t||Date.now()},x.d?{d:x.d}:{})));
-   return S.exp.length?batch.commit():null})}).then(()=>{S.cloud=tid;save();startSync();draw();msg('smsg','已開啟多人共編！複製連結貼到 LINE 群組就好',true)})
+   return S.exp.length?batch.commit():null})}).then(()=>{S.cloud=tid;save();startSync();draw();msg('smsg','已開啟多人共編！把這本帳傳給朋友就好',true)})
  .catch(e=>{b.disabled=false;b.textContent='開啟多人共編';const c=(e&&(e.code||e.message))||'unknown';const h=/admin-restricted|operation-not-allowed/.test(c)?'（雲端的匿名登入還沒開啟）':/permission/.test(c)?'（雲端權限設定有問題）':'';msg('smsg','開啟失敗，請檢查網路後再試一次'+h+'　錯誤代碼：'+c);try{console.error(e)}catch(_){}})}
-function joinLink(){const m=location.hash.match(/^#c=([A-Za-z0-9]{16,40})$/);if(!m)return false;const tid=m[1];
- let t=D.trips.find(x=>x.cloud===tid);if(!t){t=newTrip('共編帳本');t.cloud=tid;D.trips=D.trips.filter(x=>x.members.length||x.exp.length);D.trips.unshift(t)}
- if(!t.own)t.inv=1;D.cur=t.id;save();try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}msg('smsg','已加入朋友的共編帳本，大家記的帳會即時同步',true);return true}
+function joinLink(){pull();const m=location.hash.match(/^#c=([A-Za-z0-9]{16,40})$/);if(!m)return false;const tid=m[1];
+ let t=D.trips.find(x=>x.cloud===tid);const had=!!t;if(!t){t=newTrip('共編帳本');t.cloud=tid;D.trips=D.trips.filter(x=>x.members.length||x.exp.length);D.trips.unshift(t)}
+ if(!t.own)t.inv=1;D.cur=t.id;save();try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}msg('smsg',had?'已切換到「'+t.name+'」':'已加入朋友的共編帳本，大家記的帳會即時同步',true);return true}
 
 // ---------- 表單：情境欄位與分開算
 let kind='',sv='',parts=[],partSig=null;
@@ -300,11 +312,14 @@ function drawMembers(){const S=T();
  $('sharers').innerHTML=S.members.length?`<button type="button" data-all="1">全部人</button>`+S.members.map(m=>`<button type="button" class="${sel.has(m.id)?'on':''}" data-sh="${m.id}">${esc(m.name)}</button>`).join(''):'';
  const ms=S.members.map(m=>m.id+m.name).join();if(ms!==partSig){partSig=ms;drawParts()}else calcForm();
  const r=$('renm');if(r&&document.activeElement!==r){r.focus();r.select();r.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();okName()}if(e.key==='Escape'){editName=null;drawMembers()}}}}
+const invTxt=S=>`「${S.name}」一起出發 🏞️\n路上誰先付的都記在這，盡情玩，回來再一起算！\n`+location.href.split('#')[0].split('?')[0]+'#c='+S.cloud;
+$('rect').onclick=function(){const t='下次出去玩用這個 🧳\n誰先付的記一下，回來自動算好誰該給誰，不用再翻對話紀錄。\n點開就能用，不用下載。\n'+new URL('trip.html',location.href.split('#')[0]).href.split('?')[0];
+ if(navigator.share&&(navigator.maxTouchPoints>1||/Mobi/.test(navigator.userAgent)))navigator.share({text:t}).catch(()=>{});else copy(t,this,'已複製，去 LINE 貼上 ✓')};
 function drawCloud(){const S=T(),b=$('cloudbox');
  if(!FB_CFG){b.style.display='none';return}b.style.display='';
- if(S.cloud)b.innerHTML=`<h3>☁ 多人共編中</h3><p class="sub" style="margin:0 0 10px">把連結貼到 LINE 群組，大家都能一起記帳，畫面會即時同步。拿到連結的人都能編輯，只傳給一起出遊的人就好。</p><button type="button" class="blue" id="copycl">複製共編連結</button><input id="cllink" readonly style="margin-top:10px;font-size:14px" value="${esc(location.href.split('#')[0].split('?')[0]+'#c='+S.cloud)}" onclick="this.select()" aria-label="共編連結">`;
+ if(S.cloud)b.innerHTML=`<h3>☁ 找大家一起記「${esc(S.name)}」</h3><p class="sub" style="margin:0 0 10px">把這本帳傳給一起出遊的人，點開就能一起記。拿到的人都能修改，不要傳給不認識的人。</p><div class="clb">${/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1?`<a class="ln" id="linecl" target="_blank" rel="noopener" href="https://line.me/R/share?text=${encodeURIComponent(invTxt(S))}">用 LINE 傳這本帳</a>`:''}<button type="button" class="blue" id="copycl">複製這本帳的連結</button></div>`;
  else b.innerHTML=`<h3>想讓朋友一起記帳？</h3><p class="sub" style="margin:0 0 10px">開啟多人共編後，會產生一個群組連結。朋友打開就能一起記、即時同步，不用註冊也不用下載 App。</p><p class="sub" style="margin:0 0 10px">🔔 開啟後，這本帳（成員名字、花費、備註等）會存到 Google 雲端，拿到連結的人都看得到。名字建議用暱稱。詳見<a href="privacy.html">隱私權政策</a>。</p><button type="button" class="blue" id="gocloud">開啟多人共編</button>`;
- const g=$('gocloud');if(g)g.onclick=goCloud;const c=$('copycl');if(c)c.onclick=function(){copy(`「${S.name}」一起出發 🏞️\n路上誰先付的都記在這，盡情玩，回來再一起算！\n`+location.href.split('#')[0].split('?')[0]+'#c='+S.cloud,this,'已複製，去 LINE 貼上 ✓')}}
+ const g=$('gocloud');if(g)g.onclick=goCloud;const c=$('copycl');if(c)c.onclick=function(){copy(invTxt(S),this,'已複製，去 LINE 貼上 ✓')}}
 const PAYI='✅ 已轉帳';const isPay=x=>x.item===PAYI&&x.to&&x.to.length===1;
 const CUR=[['TWD','新台幣','',0],['JPY','日圓','¥',0],['KRW','韓元','₩',0],['USD','美元','US$',2],['CNY','人民幣','RMB ',2],['HKD','港幣','HK$',1],['THB','泰銖','฿',0],['SGD','新加坡幣','S$',2],['MYR','馬幣','RM',2],['VND','越南盾','₫',0],['EUR','歐元','€',2],['GBP','英鎊','£',2],['AUD','澳幣','A$',2]],CS={TWD:'元',JPY:'日圓',KRW:'韓元',USD:'美元',CNY:'人民幣',HKD:'港幣',THB:'泰銖',SGD:'新幣',MYR:'馬幣',VND:'越盾',EUR:'歐元',GBP:'英鎊',AUD:'澳幣'},XCUR=[['CZK','捷克克朗','Kč ',0,'捷克 布拉格'],['HUF','匈牙利福林','Ft ',0,'匈牙利 布達佩斯'],['PLN','波蘭茲羅提','zł ',2,'波蘭'],['CHF','瑞士法郎','CHF ',2,'瑞士'],['SEK','瑞典克朗','',0,'瑞典'],['NOK','挪威克朗','',0,'挪威'],['DKK','丹麥克朗','',0,'丹麥'],['ISK','冰島克朗','',0,'冰島'],['RON','羅馬尼亞列伊','',2,'羅馬尼亞'],['BGN','保加利亞列弗','',2,'保加利亞'],['TRY','土耳其里拉','₺',0,'土耳其'],['RUB','俄羅斯盧布','₽',0,'俄羅斯'],['GEL','喬治亞拉里','',2,'喬治亞'],
  ['CAD','加拿大幣','C$',2,'加拿大 加幣'],['NZD','紐西蘭幣','NZ$',2,'紐西蘭 紐幣'],['MXN','墨西哥披索','',0,'墨西哥'],['BRL','巴西雷亞爾','R$',2,'巴西'],['ARS','阿根廷披索','',0,'阿根廷'],['CLP','智利披索','',0,'智利'],['PEN','秘魯索爾','S/',2,'秘魯'],['COP','哥倫比亞披索','',0,'哥倫比亞'],
@@ -441,7 +456,7 @@ $('out').addEventListener('click',e=>{const t=e.target;
  if(t.dataset.pcx!==undefined){t.closest('.ppart').remove()}});
 
 // ---------- 事件
-$('trip').onchange=()=>{closeSet();D.cur=$('trip').value;resetForm();sel=new Set();save();startSync();draw()};
+$('trip').onchange=()=>{closeSet();askDel(0);D.cur=$('trip').value;resetForm();sel=new Set();save();startSync();draw()};
 // ---------- 旅程設定：名稱、去哪裡、匯率
 let tcSel='TWD',tcNew=false;
 $('tcmore').innerHTML='<option value="">🌏 其他國家…</option>'+[...CUR,...XCUR].filter(c=>!document.querySelector(`#tcs [data-tc="${c[0]}"]`)).map(c=>`<option value="${c[0]}">${TCP[c[0]]}（${CX[c[0]].n}）</option>`).join('');
@@ -450,12 +465,18 @@ function tcPick(c,keep){tcSel=c;let hit=false;document.querySelectorAll('#tcs [d
 function openSet(isNew){const g=cfgOf(T()),c=defCur();tcNew=!!isNew;$('renbox').style.display='block';$('tripname').value=isNew?'':T().name;$('tcr').value=g&&g.r?g.r:'';tcPick(c,1)}
 const closeSet=()=>{$('renbox').style.display='none'};
 $('tcs').onclick=e=>{const c=e.target.dataset.tc;if(c)tcPick(c)};$('tcmore').onchange=()=>{if($('tcmore').value)tcPick($('tcmore').value)};$('setcancel').onclick=closeSet;$('tcur').onclick=()=>openSet();
-$('newtrip').onclick=()=>{const t=newTrip('新旅程 '+(D.trips.length+1));D.trips.unshift(t);D.cur=t.id;resetForm();sel=new Set();stopSync();draw();openSet(true);goField($('tripname'))};
-$('rentrip').onclick=()=>{if($('renbox').style.display==='none')openSet();else closeSet()};
+$('newtrip').onclick=()=>{askDel(0);const t=newTrip('新旅程 '+(D.trips.length+1));D.trips.unshift(t);D.cur=t.id;resetForm();sel=new Set();stopSync();draw();openSet(true);goField($('tripname'))};
+$('rentrip').onclick=()=>{askDel(0);if($('renbox').style.display==='none')openSet();else closeSet()};
 const doRen=()=>{const v=$('tripname').value.trim().slice(0,20),g=cfgOf(T()),r=tcSel==='TWD'?0:nv($('tcr').value);closeSet();if(!g||g.c!==tcSel||g.r!==r)opSetTrip(tcSel,r);if(v&&v!==T().name)opRenameTrip(v);else draw()};
 $('saveren').onclick=doRen;$('tripname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doRen()}});
-let delArm=false;$('deltrip').onclick=function(){if(!delArm){delArm=true;this.textContent=T().cloud?'再按一次，從這支手機移除':'再按一次確認刪除';setTimeout(()=>{delArm=false;this.textContent='移除'},3000);return}
- delArm=false;this.textContent='移除';stopSync();D.trips=D.trips.filter(t=>t.id!==D.cur);if(!D.trips.length)D.trips.push(newTrip('我的第一趟旅程'));D.cur=D.trips[0].id;resetForm();sel=new Set();save();startSync();draw()};
+function askDel(on){const S=T(),b=$('delbox');if(!on){b.hidden=true;b.innerHTML='';return}const n=esc(S.name),id=S.id;b.hidden=false;
+ b.innerHTML=S.cloud?`<b>把「${n}」從這支手機拿掉？</b><ul><li>朋友那邊還是看得到</li><li>你的其他帳本不受影響</li></ul><p>以後想再看，要用這本的連結打開。<br>建議先複製，傳給自己留著。</p><button type="button" class="plain" id="delcp">🔗 複製這本的連結</button>`
+  :`<b>刪除「${n}」？</b><ul><li>這本只存在這支手機，<strong>刪了就找不回來</strong></li><li>你的其他帳本不受影響</li></ul>`;
+ b.innerHTML+=`<div class="db"><button type="button" id="delok">${S.cloud?'從這支手機拿掉':'刪除這本'}</button><button type="button" class="plain" id="delno">先不要</button></div>`;
+ const c=$('delcp');if(c)c.onclick=function(){copy(location.href.split('#')[0].split('?')[0]+'#c='+S.cloud,this,'已複製，貼給自己留著 ✓')};
+ $('delno').onclick=()=>askDel(0);
+ $('delok').onclick=()=>{askDel(0);closeSet();stopSync();D.trips=D.trips.filter(t=>t.id!==id);if(!D.trips.length)D.trips.push(newTrip('我的第一趟旅程'));if(!D.trips.some(t=>t.id===D.cur))D.cur=D.trips[0].id;resetForm();sel=new Set();save();startSync();draw();msg('smsg','已拿掉，現在看到的是「'+T().name+'」',true)};}
+$('deltrip').onclick=()=>{closeSet();askDel($('delbox').hidden)};
 function okName(){const id=editName,r=$('renm');if(id===null||!r)return;const v=r.value.trim(),S=T();
  if(!v){msg('mmsg','名字不能空白');return}
  if(S.members.some(m=>m.name===v&&m.id!==id)){msg('mmsg','已經有人叫「'+v+'」了');return}
@@ -554,6 +575,8 @@ function checkImport(){const m=location.hash.match(/^#trip=(.+)$/);if(!m)return;
   migrate(t);D.trips=D.trips.filter(x=>x.members.length||x.exp.length);D.trips.unshift(t);D.cur=t.id;sel=new Set();clear();draw();msg('smsg','已存到你的手機 ✓',true)};
  $('noimp').onclick=clear}
 joinLink();checkImport();draw();startSync();
+// 頁面已經開著時，再點別本帳本的連結也要切過去
+addEventListener('hashchange',()=>{if(/^#trip=/.test(location.hash)){checkImport();return}if(joinLink()){reopen();scrollTo(0,0)}});
 
 (function(){document.querySelectorAll('input.dt').forEach(e=>{const t=document.createElement('small');t.className='hint dtv';e.insertAdjacentElement('afterend',t);
  const up=()=>{const v=e.value.trim();if(!v){t.textContent='可輸入 2017/3/1、20170301 或民國 106/3/1';t.style.color='';return}const d=parseDate(v);
