@@ -409,6 +409,7 @@ body .hero{background:linear-gradient(135deg,#0b3d2e,#125240)}.hero h1{color:#ff
 .hadd{display:flex;align-items:center;gap:13px;width:100%;min-height:66px;margin:18px 0 6px;padding:11px 14px;border:1.5px solid #cfe3d9;border-radius:16px;background:#f3faf6;color:#1f2d27;font-size:16px;font-weight:700;line-height:1.4;text-align:left}.hadd[hidden]{display:none}.hadd img{width:44px;height:44px;border-radius:11px;flex:none}.hadd span{flex:1}.hadd small{display:block;font-size:14px;font-weight:400;color:#51605a}.hadd i{font-style:normal;color:#0f7a55;font-size:20px}
 #hwrap[hidden]{display:none}#hwrap .gd img{width:58px;height:58px;border-radius:14px;display:block}#hwrap .os{margin-top:12px}#hwrap p{font-size:16px;line-height:1.6}
 #tipb[data-k="m"]{margin:0 0 16px}
+.pagehead .ptags[hidden]{display:none}.pagehead h1{overflow-wrap:anywhere}
 
 /* ---- v12 介面美化 ---- */
 .pagehead{position:relative;background:linear-gradient(135deg,var(--th-soft,#e3f2ea),#fff 70%);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;overflow:hidden;align-items:center}

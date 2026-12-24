@@ -3,9 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>旅遊分帳｜揪團出遊一起記帳、即時同步，自動算出誰該轉給誰（免下載 App）</title><meta name="description" content="出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。">
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/split.html">
-<meta property="og:title" content="旅遊分帳｜揪團出遊一起記帳、即時同步，自動算出誰該轉給誰（免下載 App）"><meta property="og:description" content="出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"><meta property="og:type" content="website">
+<meta property="og:title" content="旅遊記帳本"><meta property="og:description" content="出去玩花了什麼，大家一起記。點開就能用，不用下載。"><meta property="og:image" content="https://geslsc.github.io/tw-tools/og-split.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://geslsc.github.io/tw-tools/split.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=a5a02b9b"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "旅遊分帳", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"}</script>
+<link rel="stylesheet" href="style.css?v=9e9d6cae"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "旅遊分帳", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"}</script>
 <link rel="manifest" href="split.webmanifest">
 <link rel="apple-touch-icon" href="split-180.png">
 <meta name="apple-mobile-web-app-title" content="分帳">
@@ -229,7 +229,7 @@ function opDelExp(id){const S=T();
  S.exp=S.exp.filter(e=>e.id!==id);draw();return Promise.resolve()}
 // 本機帳本 → 開啟共編
 function goCloud(){const S=T();if(S.cloud)return;if(S.members.length<1){msg('smsg','先加入成員，再開啟共編');return}
- const b=$('gocloud');b.disabled=true;b.textContent='建立中…';const tid=rid(20);
+ S.own=1;const b=$('gocloud');b.disabled=true;b.textContent='建立中…';const tid=rid(20);
  cloud().then(db=>{const ref=db.collection('trips').doc(tid);
   return ref.set({name:S.name,members:S.members,createdAt:Date.now(),updatedAt:Date.now()}).then(()=>{const batch=db.batch();
    S.exp.forEach(x=>batch.set(ref.collection('exp').doc(x.id),Object.assign({item:String(x.item||'').slice(0,30),amt:x.amt,by:x.by,to:x.to,t:x.t||Date.now()},x.d?{d:x.d}:{})));
@@ -237,7 +237,7 @@ function goCloud(){const S=T();if(S.cloud)return;if(S.members.length<1){msg('sms
  .catch(e=>{b.disabled=false;b.textContent='開啟多人共編';const c=(e&&(e.code||e.message))||'unknown';const h=/admin-restricted|operation-not-allowed/.test(c)?'（雲端的匿名登入還沒開啟）':/permission/.test(c)?'（雲端權限設定有問題）':'';msg('smsg','開啟失敗，請檢查網路後再試一次'+h+'　錯誤代碼：'+c);try{console.error(e)}catch(_){}})}
 function joinLink(){const m=location.hash.match(/^#c=([A-Za-z0-9]{16,40})$/);if(!m)return false;const tid=m[1];
  let t=D.trips.find(x=>x.cloud===tid);if(!t){t=newTrip('共編帳本');t.cloud=tid;D.trips=D.trips.filter(x=>x.members.length||x.exp.length);D.trips.unshift(t)}
- D.cur=t.id;save();try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}msg('smsg','已加入朋友的共編帳本，大家記的帳會即時同步',true);return true}
+ if(!t.own)t.inv=1;D.cur=t.id;save();try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}msg('smsg','已加入朋友的共編帳本，大家記的帳會即時同步',true);return true}
 
 // ---------- 表單：情境欄位與分開算
 let kind='',sv='',parts=[],partSig=null;
@@ -289,7 +289,9 @@ function loadExtra(x){clearExtra();const d=dOf(x),av0=advOf(T(),x);if(av0.length
  parts=d.s.map(p=>({n:p.n,a:String(p.a),to:new Set(p.to),o:p.o}));if(d.e)$('am').value=d.e;drawParts()}
 
 // ---------- 畫面
-function drawTrips(){$('trip').innerHTML=D.trips.map(t=>`<option value="${t.id}"${t.id===D.cur?' selected':''}>${t.cloud?'☁ ':''}${esc(t.name)}（${t.exp.filter(x=>!isCfg(x)&&!(isFA(x)&&wOf(x))).length} 筆）</option>`).join('')}
+const HD0={};function headFor(){const t=T(),h=document.querySelector('.pagehead h1'),l=document.querySelector('p.lead'),g=document.querySelector('.pagehead .ptags'),c=document.querySelector('.crumb');if(!h||!l)return;if(!HD0.h){HD0.h=h.textContent;HD0.l=l.textContent;HD0.c=c?c.innerHTML:''}const v=!!(t&&t.inv&&t.cloud);
+ const a=v?(t.name&&t.name!=='共編帳本'?t.name:'旅遊記帳本'):HD0.h,b=v?'這趟花了什麼，一起記在這裡。大家都看得到。':HD0.l;if(h.textContent!==a)h.textContent=a;if(l.textContent!==b)l.textContent=b;if(g)g.hidden=v;if(c)c.innerHTML=v?HD0.c.replace('旅遊分帳','旅遊記帳本'):HD0.c}
+function drawTrips(){headFor();$('trip').innerHTML=D.trips.map(t=>`<option value="${t.id}"${t.id===D.cur?' selected':''}>${t.cloud?'☁ ':''}${esc(t.name)}（${t.exp.filter(x=>!isCfg(x)&&!(isFA(x)&&wOf(x))).length} 筆）</option>`).join('')}
 function drawMembers(){const S=T();
  $('members').innerHTML=S.members.length?S.members.map(m=>editName===m.id?`<span class="pill"><input id="renm" value="${esc(m.name)}" maxlength="12" aria-label="新名字"><button type="button" data-okm="${m.id}" aria-label="儲存">✓</button></span>`:`<span class="pill"><span class="nm" data-ed="${m.id}" title="點一下改名">${esc(m.name)}</span><button type="button" aria-label="移除 ${esc(m.name)}" data-rm="${m.id}">×</button></span>`).join(''):'<span class="sub">還沒有人，先加入成員</span>';
  const pv=$('pb').value;const hf=S.exp.some(isFA);$('pb').innerHTML=S.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')+(hf?`<option value="${FUND}">💰 公費</option>`:'');if(S.members.some(m=>m.id===pv)||hf&&pv===FUND)$('pb').value=pv;drawFund();if(!curTouched&&!editId&&!$('am').value&&!kind&&!parts.length&&curNow()!==defCur())setCur(defCur());
@@ -302,7 +304,7 @@ function drawCloud(){const S=T(),b=$('cloudbox');
  if(!FB_CFG){b.style.display='none';return}b.style.display='';
  if(S.cloud)b.innerHTML=`<h3>☁ 多人共編中</h3><p class="sub" style="margin:0 0 10px">把連結貼到 LINE 群組，大家都能一起記帳，畫面會即時同步。拿到連結的人都能編輯，只傳給一起出遊的人就好。</p><button type="button" class="blue" id="copycl">複製共編連結</button><input id="cllink" readonly style="margin-top:10px;font-size:14px" value="${esc(location.href.split('#')[0].split('?')[0]+'#c='+S.cloud)}" onclick="this.select()" aria-label="共編連結">`;
  else b.innerHTML=`<h3>想讓朋友一起記帳？</h3><p class="sub" style="margin:0 0 10px">開啟多人共編後，會產生一個群組連結。朋友打開就能一起記、即時同步，不用註冊也不用下載 App。</p><p class="sub" style="margin:0 0 10px">🔔 開啟後，這本帳（成員名字、花費、備註等）會存到 Google 雲端，拿到連結的人都看得到。名字建議用暱稱。詳見<a href="privacy.html">隱私權政策</a>。</p><button type="button" class="blue" id="gocloud">開啟多人共編</button>`;
- const g=$('gocloud');if(g)g.onclick=goCloud;const c=$('copycl');if(c)c.onclick=function(){copy(location.href.split('#')[0].split('?')[0]+'#c='+S.cloud,this,'已複製，去 LINE 貼上 ✓')}}
+ const g=$('gocloud');if(g)g.onclick=goCloud;const c=$('copycl');if(c)c.onclick=function(){copy(`「${S.name}」一起出發 🏞️\n路上誰先付的都記在這，盡情玩，回來再一起算！\n`+location.href.split('#')[0].split('?')[0]+'#c='+S.cloud,this,'已複製，去 LINE 貼上 ✓')}}
 const PAYI='✅ 已轉帳';const isPay=x=>x.item===PAYI&&x.to&&x.to.length===1;
 const CUR=[['TWD','新台幣','',0],['JPY','日圓','¥',0],['KRW','韓元','₩',0],['USD','美元','US$',2],['CNY','人民幣','RMB ',2],['HKD','港幣','HK$',1],['THB','泰銖','฿',0],['SGD','新加坡幣','S$',2],['MYR','馬幣','RM',2],['VND','越南盾','₫',0],['EUR','歐元','€',2],['GBP','英鎊','£',2],['AUD','澳幣','A$',2]],CS={TWD:'元',JPY:'日圓',KRW:'韓元',USD:'美元',CNY:'人民幣',HKD:'港幣',THB:'泰銖',SGD:'新幣',MYR:'馬幣',VND:'越盾',EUR:'歐元',GBP:'英鎊',AUD:'澳幣'},XCUR=[['CZK','捷克克朗','Kč ',0,'捷克 布拉格'],['HUF','匈牙利福林','Ft ',0,'匈牙利 布達佩斯'],['PLN','波蘭茲羅提','zł ',2,'波蘭'],['CHF','瑞士法郎','CHF ',2,'瑞士'],['SEK','瑞典克朗','',0,'瑞典'],['NOK','挪威克朗','',0,'挪威'],['DKK','丹麥克朗','',0,'丹麥'],['ISK','冰島克朗','',0,'冰島'],['RON','羅馬尼亞列伊','',2,'羅馬尼亞'],['BGN','保加利亞列弗','',2,'保加利亞'],['TRY','土耳其里拉','₺',0,'土耳其'],['RUB','俄羅斯盧布','₽',0,'俄羅斯'],['GEL','喬治亞拉里','',2,'喬治亞'],
  ['CAD','加拿大幣','C$',2,'加拿大 加幣'],['NZD','紐西蘭幣','NZ$',2,'紐西蘭 紐幣'],['MXN','墨西哥披索','',0,'墨西哥'],['BRL','巴西雷亞爾','R$',2,'巴西'],['ARS','阿根廷披索','',0,'阿根廷'],['CLP','智利披索','',0,'智利'],['PEN','秘魯索爾','S/',2,'秘魯'],['COP','哥倫比亞披索','',0,'哥倫比亞'],
