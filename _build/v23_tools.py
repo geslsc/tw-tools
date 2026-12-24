@@ -52,9 +52,10 @@ _ord = "split unit-price leave-2027 overtime installment electricity severance r
 CARDS = [next(c for c in CARDS if f'href="{o}.html"' in c) for o in _ord]
 assert len(CARDS) == len(TOOLS) == len(set(_ord))   # 以後新增工具，也要幫它做一張大卡片
 # 最近更新：最新的放最上面；改了內容就把 NEWS_ID 換一個字，看過的人才會再看到通知
-NEWS_ID = "2026-12-24b"
-NEWS_BAR = "放到手機桌面，點一下就開"
+NEWS_ID = "2026-12-24c"
+NEWS_BAR = "旅遊分帳：記錯了可以復原"
 NEWS = [
+ ("12/24", "split", "一起記帳，比較不怕記錯", "先幫你選好自己，按錯可以復原；好像記過了，也會提醒你。"),
  ("12/24", "home", "下次不用再找網址", "在手機桌面放一個圖示，像 App 一樣點一下就開，不用下載。點這裡看怎麼做。"),
  ("12/24", "split", "約朋友出去玩，花費一起記", "按「用 LINE 傳這本帳」，會附上一段邀請的話；對方點開，先看到旅程名稱。"),
  ("12/24", "unit-price", "比價變簡單了", "只留下要填的格子，最多 8 個一起比，自動從便宜排到貴。"),
