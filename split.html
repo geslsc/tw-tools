@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/split.html">
 <meta property="og:title" content="旅遊記帳本"><meta property="og:description" content="出去玩花了什麼，大家一起記。點開就能用，不用下載。"><meta property="og:image" content="https://geslsc.github.io/tw-tools/og-split.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://geslsc.github.io/tw-tools/split.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=35aaab2d"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "旅遊分帳", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"}</script>
+<link rel="stylesheet" href="style.css?v=7fb4a07c"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "旅遊分帳", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"}</script>
 <link rel="manifest" href="split.webmanifest">
 <link rel="apple-touch-icon" href="split-180.png">
 <meta name="apple-mobile-web-app-title" content="分帳">
@@ -98,7 +98,7 @@ fetch("https://script.google.com/macros/s/AKfycbxWDhtJjSw8HrhBXkIt3DxgMmFR1l8LR4
 <li><b>每付一筆就記一筆</b>：誰付的、多少錢、分給誰。記錯了按「修改」。</li>
 <li><b>最後看結算</b>：自動算出最少的轉帳次數，按「複製結算結果」貼到 LINE 群組。</li></ol>
 <h2>可以讓朋友一起記帳嗎？</h2>
-<p>可以。按「開啟多人共編」，再按「複製共編連結」貼到 LINE 群組。朋友打開連結就能一起記帳，誰記了一筆，大家的畫面都會即時更新，不用註冊也不用下載 App。拿到連結的人都可以編輯，所以只傳給一起出遊的人就好。</p>
+<p>可以。按「開啟多人共編」，再按「用 LINE 傳這本帳」傳到群組。朋友打開連結就能一起記帳，誰記了一筆，大家的畫面都會即時更新，不用註冊也不用下載 App。拿到連結的人都可以編輯，所以只傳給一起出遊的人就好。</p>
 <h2>為什麼轉帳次數會變少？</h2>
 <p>假設 A 欠 B 500、B 又欠 C 500，其實只要 A 直接轉 500 給 C 就結清了。本工具會自動把這種來回抵銷掉，大家少轉幾次帳。</p>
 <h2>常見問題</h2>
@@ -317,7 +317,7 @@ $('rect').onclick=function(){const t='下次出去玩用這個 🧳\n誰先付�
  if(navigator.share&&(navigator.maxTouchPoints>1||/Mobi/.test(navigator.userAgent)))navigator.share({text:t}).catch(()=>{});else copy(t,this,'已複製，去 LINE 貼上 ✓')};
 function drawCloud(){const S=T(),b=$('cloudbox');
  if(!FB_CFG){b.style.display='none';return}b.style.display='';
- if(S.cloud)b.innerHTML=`<h3>☁ 找大家一起記「${esc(S.name)}」</h3><p class="sub" style="margin:0 0 10px">把這本帳傳給一起出遊的人，點開就能一起記。拿到的人都能修改，不要傳給不認識的人。</p><div class="clb">${/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1?`<a class="ln" id="linecl" target="_blank" rel="noopener" href="https://line.me/R/share?text=${encodeURIComponent(invTxt(S))}">用 LINE 傳這本帳</a>`:''}<button type="button" class="blue" id="copycl">複製這本帳的連結</button></div>`;
+ if(S.cloud)b.innerHTML=`<h3>☁ 找大家一起記「${esc(S.name)}」</h3><p class="sub" style="margin:0 0 10px">把這本帳傳給一起出遊的人，點開就能一起記。拿到的人都能修改，不要傳給不認識的人。</p><div class="clb">${/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1?`<a class="ln" id="linecl" target="_blank" rel="noopener" href="https://line.me/R/share?text=${encodeURIComponent(invTxt(S))}">用 LINE 傳這本帳</a>`:''}<button type="button" class="blue" id="copycl">複製這本帳的連結</button></div>`;
  else b.innerHTML=`<h3>想讓朋友一起記帳？</h3><p class="sub" style="margin:0 0 10px">開啟多人共編後，會產生一個群組連結。朋友打開就能一起記、即時同步，不用註冊也不用下載 App。</p><p class="sub" style="margin:0 0 10px">🔔 開啟後，這本帳（成員名字、花費、備註等）會存到 Google 雲端，拿到連結的人都看得到。名字建議用暱稱。詳見<a href="privacy.html">隱私權政策</a>。</p><button type="button" class="blue" id="gocloud">開啟多人共編</button>`;
  const g=$('gocloud');if(g)g.onclick=goCloud;const c=$('copycl');if(c)c.onclick=function(){copy(invTxt(S),this,'已複製，去 LINE 貼上 ✓')}}
 const PAYI='✅ 已轉帳';const isPay=x=>x.item===PAYI&&x.to&&x.to.length===1;
