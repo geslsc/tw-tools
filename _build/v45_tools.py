@@ -16,7 +16,7 @@ S45["script"] += r"""
 window._gok=1;
 // ---------- 新手引導
 var QE={jin:'1',kg:'1',l:'2',g:'500',ml:'500',sheet:'100',ball:'60',piece:'30'};function ugrp(x){return UM[x.u][2]}function pkv(x){return pkOf(x)>1||x.md||['tissue','snack'].includes(S.sc)}
-var qLab=x=>{const g=ugrp(x),k=pkv(x),a=k?'一入':'';return dq(x)?`有幾${UM[x.u][1]}？`:(g==='m'?a+(k?'多重':'有多重'):g==='v'?a+(k?'容量多少':'容量多少'):`${a}有幾${UM[x.u][1]}`)+(k?'？有幾入？':'？')};
+var qLab=x=>{const g=ugrp(x),b=$('items').querySelector(`.item[data-i="${S.items.indexOf(x)}"]`),k=pkv(x)||!!b&&!b.classList.contains('fold'),a=k?'一入':'';return dq(x)?`有幾${UM[x.u][1]}？`:(g==='m'?a+(k?'多重':'有多重'):g==='v'?a+(k?'容量多少':'容量多少'):`${a}有幾${UM[x.u][1]}`)+(k?'？有幾入？':'？')};
 function nwOn(){return !BK.g||!!window._gs}function blankAll(){return !S.items.some(x=>x.n||x.p||x.img||String(x.q||'').trim())}
 function relab(){const nw=nwOn();S.items.forEach((x,i)=>{const b=$('items').querySelector(`.item[data-i="${i}"]`);if(!b)return;const l=b.querySelector('[data-ql]'),q=b.querySelector('[data-k="q"]'),h=(P,t)=>nw?(P?'<em class="rq ok">✓</em>':`<em class="rq">${t}</em>`):'';
  const pl=b.querySelector('[data-pl]'),H1=h(x.k==='any'||parseFloat(x.p)>0,'要填'),H2=qLab(x)+(dq(x)&&!String(x.q||'').trim()?(nw?'<em class="rq ok">1 '+UM[x.u][1]+'就不用填</em>':''):h(qv(x)>0,'要填'));
