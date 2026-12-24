@@ -52,9 +52,11 @@ _ord = "split unit-price leave-2027 overtime installment electricity severance r
 CARDS = [next(c for c in CARDS if f'href="{o}.html"' in c) for o in _ord]
 assert len(CARDS) == len(TOOLS) == len(set(_ord))   # 以後新增工具，也要幫它做一張大卡片
 # 最近更新：最新的放最上面；改了內容就把 NEWS_ID 換一個字，看過的人才會再看到通知
-NEWS_ID = "2026-12-24a"
-NEWS_BAR = "比價變簡單了，填價格就知道誰便宜"
+NEWS_ID = "2026-12-24b"
+NEWS_BAR = "放到手機桌面，點一下就開"
 NEWS = [
+ ("12/24", "home", "下次不用再找網址", "在手機桌面放一個圖示，像 App 一樣點一下就開，不用下載。點這裡看怎麼做。"),
+ ("12/24", "split", "約朋友出去玩，花費一起記", "按「複製共編連結」，會附上一段邀請的話；對方點開，先看到旅程名稱。"),
  ("12/24", "unit-price", "比價變簡單了", "只留下要填的格子，最多 8 個一起比，自動從便宜排到貴。"),
  ("12/24", "unit-price", "懶得打字？可以試試拍照", "標價、包裝、蝦皮截圖都能試，讀完記得看一眼對不對。"),
  ("12/23", "unit-price", "逛了好幾家，到底哪家最便宜？", "建一個比價群組，逛到一家加一家，自動從便宜排到貴。"),
@@ -69,7 +71,7 @@ NEWS = [
 ]
 def updates_html():
     by = {t["slug"]: t for t in TOOLS}
-    n = "".join(f'<a class="nw th-{s}" href="{s}.html"><span class="ico">{ICONS.get(s,"")}</span><span><small>{d}・{by[s]["name"]}</small><b>{t}</b><span>{x}</span></span></a>' for d, s, t, x in NEWS)
+    n = "".join(f'<a class="nw" id="nwadd" href="#add"><img class="ico" src="home-180.png" alt="" width="44" height="44"><span><small>{d}・全部工具</small><b>{t}</b><span>{x}</span></span></a>' if s == "home" else f'<a class="nw th-{s}" href="{s}.html"><span class="ico">{ICONS.get(s,"")}</span><span><small>{d}・{by[s]["name"]}</small><b>{t}</b><span>{x}</span></span></a>' for d, s, t, x in NEWS)
     return f"""<button type="button" class="nbar" id="nbar" hidden><span class="nt">NEW</span><span>{NEWS_BAR}</span><i>看更新 ›</i></button>
 <div class="deck" id="deck" role="region" aria-label="工具介紹">{"".join(CARDS).replace('class="hc"','class="hc on"',1)}</div>
 <div class="dnav" id="dnav" hidden><button type="button" id="dprev" aria-label="看上一個">‹</button><span class="dc" id="dnum"></span><button type="button" id="dnext">看下一個 ›</button></div>
