@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/">
 <meta property="og:title" content="生活常要算的，這裡幫你算"><meta property="og:description" content="比價、分帳、請假、紅包、加班費都能算。點開就能用，不用下載。"><meta property="og:image" content="https://geslsc.github.io/tw-tools/og-home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://geslsc.github.io/tw-tools/"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=bcd8de8b">
+<link rel="stylesheet" href="style.css?v=557e8da8">
 <link rel="manifest" href="home.webmanifest">
 <link rel="apple-touch-icon" href="home-180.png">
 <meta name="apple-mobile-web-app-title" content="生活工具">
@@ -60,4 +60,11 @@ $('hadd').hidden=alone||!(ios||and);var na=$('nwadd');if(alone||!(ios||and)){na.
 $('hbody').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.os)draw(b.dataset.os);else if(b.dataset.cp){if(!MSG){b.textContent='再點一次';return}window._cp(MSG).then(function(ok){b.textContent=ok?'✓ 複製好了，繼續下一步':'沒有複製成功，請再點一次'})}else if(b.dataset.ex)location.href='https://geslsc.github.io/tw-tools/index.html?openExternalBrowser=1#add';else if(b.dataset.ins&&dip){dip.prompt();dip=null;close()}};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('hwrap').hidden)close()});
 if(location.hash==='#add'&&!alone)open()})()</script>
+<script>/*v63*/(function(){var V='6f4edbc6',P='index.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
+['pointerdown','keydown','input'].forEach(function(e){addEventListener(e,function(){T=1},{capture:true,passive:true})});
+function go(v){try{sessionStorage.setItem('twtools:ver',P+v)}catch(e){}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}
+function bar(v){if(B)return;B=1;var b=document.createElement('button');b.type='button';b.id='newv';b.innerHTML='✨ 有新版本，<u>點這裡更新</u>';b.onclick=function(){b.disabled=true;b.textContent='更新中…';go(v)};document.body.appendChild(b)}
+function ck(first){if(Date.now()-L<6e5)return;L=Date.now();fetch('ver.json?t='+L,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var v=j&&j[P],o='';if(!v||v===V)return;try{o=sessionStorage.getItem('twtools:ver')||''}catch(e){o=P+v}
+if(first&&!T&&!location.hash&&Date.now()-S<5000&&o!==P+v&&![].some.call(document.querySelectorAll('[role=dialog]'),function(d){return d.offsetParent!==null||d.getClientRects().length}))go(v);else if(o!==P+v)bar(v)}).catch(function(){})}
+var S=Date.now();ck(true);document.addEventListener('visibilitychange',function(){if(!document.hidden)ck(false)});addEventListener('pageshow',function(e){if(e.persisted)ck(false)})})();</script>
 </body></html>
