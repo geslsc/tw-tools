@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/severance.html">
 <meta property="og:title" content="被資遣了，可以拿多少？"><meta property="og:description" content="資遣費、失業給付能領多少，還有哪些事要辦，都幫你列好。點開就能用，不用下載。"><meta property="og:image" content="https://geslsc.github.io/tw-tools/og-severance.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://geslsc.github.io/tw-tools/severance.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=ea86c298"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "被資遣了怎麼辦", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入薪水和日期，一次算出資遣費、預告工資和失業給付能領多少，並依你的日期排出「被資遣後該做的事」待辦清單，照著做就不會漏掉該拿的錢。"}</script>
+<link rel="stylesheet" href="style.css?v=f709f946"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "被資遣了怎麼辦", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入薪水和日期，一次算出資遣費、預告工資和失業給付能領多少，並依你的日期排出「被資遣後該做的事」待辦清單，照著做就不會漏掉該拿的錢。"}</script>
 <link rel="manifest" href="severance.webmanifest">
 <link rel="apple-touch-icon" href="severance-180.png">
 <meta name="apple-mobile-web-app-title" content="資遣">
@@ -210,7 +210,7 @@ card.querySelectorAll('label[for]').forEach(l=>{const m=l.textContent.trim().mat
 deco(card);let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco(card)})}).observe(card,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<script>/*v63*/(function(){var V='68e589a2',P='severance.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
+<script>/*v63*/(function(){var V='897f50cd',P='severance.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
 ['pointerdown','keydown','input'].forEach(function(e){addEventListener(e,function(){T=1},{capture:true,passive:true})});
 function go(v){try{sessionStorage.setItem('twtools:ver',P+v)}catch(e){}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}
 function bar(v){if(B)return;B=1;var b=document.createElement('button');b.type='button';b.id='newv';b.innerHTML='✨ 有新版本，<u>點這裡更新</u>';b.onclick=function(){b.disabled=true;b.textContent='更新中…';go(v)};document.body.appendChild(b)}

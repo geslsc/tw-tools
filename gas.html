@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/gas.html">
 <meta property="og:title" content="一起開車出去玩，油錢怎麼分？"><meta property="og:description" content="油錢、過路費、停車費一起算，每個人出多少一目了然。點開就能用，不用下載。"><meta property="og:image" content="https://geslsc.github.io/tw-tools/og-gas.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://geslsc.github.io/tw-tools/gas.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=ea86c298"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "油錢分攤計算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "開車出遊的油錢、過路費、停車費怎麼分？有加油收據就直接填金額，沒有就用里程估算，自動算出每人要付多少。一群人輪流付錢的話，可以改用旅遊分帳。"}</script>
+<link rel="stylesheet" href="style.css?v=f709f946"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "油錢分攤計算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "開車出遊的油錢、過路費、停車費怎麼分？有加油收據就直接填金額，沒有就用里程估算，自動算出每人要付多少。一群人輪流付錢的話，可以改用旅遊分帳。"}</script>
 <link rel="manifest" href="gas.webmanifest">
 <link rel="apple-touch-icon" href="gas-180.png">
 <meta name="apple-mobile-web-app-title" content="油錢">
@@ -151,7 +151,7 @@ card.querySelectorAll('label[for]').forEach(l=>{const m=l.textContent.trim().mat
 deco(card);let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco(card)})}).observe(card,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<script>/*v63*/(function(){var V='72d9fac9',P='gas.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
+<script>/*v63*/(function(){var V='6f8ac23c',P='gas.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
 ['pointerdown','keydown','input'].forEach(function(e){addEventListener(e,function(){T=1},{capture:true,passive:true})});
 function go(v){try{sessionStorage.setItem('twtools:ver',P+v)}catch(e){}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}
 function bar(v){if(B)return;B=1;var b=document.createElement('button');b.type='button';b.id='newv';b.innerHTML='✨ 有新版本，<u>點這裡更新</u>';b.onclick=function(){b.disabled=true;b.textContent='更新中…';go(v)};document.body.appendChild(b)}
