@@ -52,9 +52,10 @@ _ord = "split unit-price leave-2027 overtime installment electricity severance r
 CARDS = [next(c for c in CARDS if f'href="{o}.html"' in c) for o in _ord]
 assert len(CARDS) == len(TOOLS) == len(set(_ord))   # 以後新增工具，也要幫它做一張大卡片
 # 最近更新：最新的放最上面；改了內容就把 NEWS_ID 換一個字，看過的人才會再看到通知
-NEWS_ID = "2026-12-26a"
-NEWS_BAR = "錢給了沒？轉帳、現金都記得住"
+NEWS_ID = "2026-12-26b"
+NEWS_BAR = "拍標價記價格，數字更好讀了"
 NEWS = [
+ ("12/26", "unit-price", "拍標價記價格，數字更好讀了", "細長、有顏色的數字也比較讀得到；讀不清楚就請你自己填，不亂猜。沒放照片的商品，圖示也會跟著種類走。"),
  ("12/26", "split", "錢給了沒？轉帳、現金都記得住", "按「已經給了」會先讓你看清楚誰給誰、多少錢，再選轉帳或現金，不怕按錯。"),
  ("12/25", "unit-price", "這次特價，真的有比較便宜嗎？", "填今天的價格，馬上告訴你是不是記過最低的，還看得到哪個檔期最便宜。"),
  ("12/25", "unit-price", "不想打字，拍照就能記價格", "拍標價或選網購截圖，先幫你填好名稱和價格，看一下對不對就好。"),
