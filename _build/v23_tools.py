@@ -52,9 +52,10 @@ _ord = "split unit-price leave-2027 overtime installment electricity severance r
 CARDS = [next(c for c in CARDS if f'href="{o}.html"' in c) for o in _ord]
 assert len(CARDS) == len(TOOLS) == len(set(_ord))   # 以後新增工具，也要幫它做一張大卡片
 # 最近更新：最新的放最上面；改了內容就把 NEWS_ID 換一個字，看過的人才會再看到通知
-NEWS_ID = "2026-12-28a"
-NEWS_BAR = "想買清單來了，在店裡就知道便不便宜"
+NEWS_ID = "2026-12-28b"
+NEWS_BAR = "出國買東西，退稅後多少錢一起算"
 NEWS = [
+ ("12/28", "unit-price", "出國買東西，退稅後多少錢一起算", "日本標價分含稅、未稅，點一下就幫你加好。會退稅的勾起來，直接跟台灣的價錢比。"),
  ("12/28", "unit-price", "想買清單來了", "想到要買什麼先記下來，以前記過的會告訴你最低多少。看到好價格，拍下來就知道便不便宜。"),
  ("12/28", "unit-price", "記價格更好懂了", "畫面變簡單，打名稱會找以前記過的。買 1 送 1 會寫清楚拿到幾份，外幣也能馬上換成台幣。"),
  ("12/27", "split", "跨年出去玩，花費一起記", "加完名字就能傳連結給朋友。朋友點一下自己的名字，花了多少都幫他記好了，先盡情玩，回家再算。"),
