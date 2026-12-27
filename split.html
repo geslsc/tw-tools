@@ -116,7 +116,7 @@ fetch("https://script.google.com/macros/s/AKfycbxWDhtJjSw8HrhBXkIt3DxgMmFR1l8LR4
 <h3>有人還沒繳公費，或公費不夠付怎麼辦？</h3><ul><li><b>還沒繳</b>：畫面會一直提醒，收到錢按「收到了」就好。</li><li><b>這次不用繳</b>：按「這次不用繳」，就不會再提醒。如果他沒參加，記那筆花費時，把他從「分給誰」取消。</li><li><b>公費不夠付</b>：會問你差的錢是誰先墊的，可以選一個人，也可以很多人一起湊；或是再收一次公費。</li></ul><p>不管有沒有繳，每個人都是用「出了多少」減「用了多少」來算，該退、該補都會列出來。</p>
 <h3>油錢怎麼記？</h3><p>有加油收據最簡單：按「⛽ 油錢」，填這趟加油的總金額，記成一筆分給大家。沒有收據的話，按「⛽ 油錢」後展開「用里程估算油錢」。想讓駕駛免付，就把駕駛從「分給誰」取消。</p>
 <h3>為什麼有人不能移除？</h3><p>有記帳紀錄的人不能直接移除，避免帳算錯。先把跟他有關的花費修改或刪除，就能移除了；只是名字打錯的話，點名字改名就好。</p>
-<h3>資料會不見嗎？</h3><p>還沒開共編的帳本存在你這支手機的瀏覽器裡，換手機、清除瀏覽器資料，或很久沒打開，都可能會不見。開啟多人共編的帳本會存在雲端，換手機也能用共編連結找回來，建議把連結傳給自己備份。</p>
+<h3>資料會不見嗎？</h3><p>還沒開共編的帳本存在你這支手機的瀏覽器裡，換手機、清除瀏覽器資料，或很久沒打開，都可能會不見。開「我的同步」，換手機也找得回來。開啟多人共編的帳本會存在雲端，換手機也能用共編連結找回來，建議把連結傳給自己備份。</p>
 </article>
 
 <div class="rectool"><b>身邊有愛揪出去玩的朋友嗎？</b><button type="button" id="rect">🧳 推薦給他用</button><small>只會傳這個工具，不會傳你的帳本</small></div>
@@ -744,7 +744,7 @@ card.querySelectorAll('label[for]').forEach(l=>{const m=l.textContent.trim().mat
 deco(card);let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco(card)})}).observe(card,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<script>/*v63*/(function(){var V='d07ea059',P='split.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
+<script>/*v63*/(function(){var V='84dc5180',P='split.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
 ['pointerdown','keydown','input'].forEach(function(e){addEventListener(e,function(){T=1},{capture:true,passive:true})});
 function go(v){try{sessionStorage.setItem('twtools:ver',P+v)}catch(e){}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}
 function bar(v){if(B)return;B=1;var b=document.createElement('button');b.type='button';b.id='newv';b.innerHTML='✨ 有新版本，<u>點這裡更新</u>';b.onclick=function(){b.disabled=true;b.textContent='更新中…';go(v)};document.body.appendChild(b)}
