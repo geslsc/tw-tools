@@ -52,9 +52,10 @@ _ord = "split unit-price leave-2027 overtime installment electricity severance r
 CARDS = [next(c for c in CARDS if f'href="{o}.html"' in c) for o in _ord]
 assert len(CARDS) == len(TOOLS) == len(set(_ord))   # 以後新增工具，也要幫它做一張大卡片
 # 最近更新：最新的放最上面；改了內容就把 NEWS_ID 換一個字，看過的人才會再看到通知
-NEWS_ID = "2026-12-27a"
-NEWS_BAR = "換手機，紀錄也能帶著走"
+NEWS_ID = "2026-12-27b"
+NEWS_BAR = "跨年出去玩，花費一起記"
 NEWS = [
+ ("12/27", "split", "跨年出去玩，花費一起記", "加完名字就能傳連結給朋友。朋友點一下自己的名字，花了多少都幫他記好了，先盡情玩，回家再算。"),
  ("12/27", "unit-price", "換手機，紀錄也能帶著走", "用「我的同步」配對一次，網頁、手機桌面圖示和新手機的紀錄都會一樣。比價和旅遊分帳都能用。"),
  ("12/26", "unit-price", "拍貨架，點一下價格就填好", "一張照片有好多標籤也沒關係，點你要的那個價格就好，名稱看得清楚也會一起填。日本的標價也可以試試。"),
  ("12/26", "split", "錢給了沒？轉帳、現金都記得住", "按「已經給了」會先讓你看清楚誰給誰、多少錢，再選轉帳或現金，不怕按錯。"),

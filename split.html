@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/split.html">
 <meta property="og:title" content="旅遊記帳本"><meta property="og:description" content="出去玩花了什麼，大家一起記。點開就能用，不用下載。"><meta property="og:image" content="https://geslsc.github.io/tw-tools/og-split.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://geslsc.github.io/tw-tools/split.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=812b2a26"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "旅遊分帳", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"}</script>
+<link rel="stylesheet" href="style.css?v=4654fc9c"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "旅遊分帳", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "出去玩每個人輪流付錢，最後算不清楚？每趟旅程開一本帳，把連結丟到 LINE 群組，大家可以一起記帳、即時同步，自動算出最少的轉帳方式。免下載、免註冊。"}</script>
 <link rel="manifest" href="split.webmanifest">
 <link rel="apple-touch-icon" href="split-180.png">
 <meta name="apple-mobile-web-app-title" content="分帳">
@@ -26,6 +26,7 @@
 <div id="tcrate"><div class="fxr"><span id="tcu"></span><input id="tcr" inputmode="decimal" maxlength="10" autocomplete="off" aria-label="換錢的匯率"><span>台幣</span><small>填你換錢的匯率，之後每一筆都會自動帶入。不填就用當天的市場匯率。</small></div></div>
 <div style="display:flex;gap:8px"><button type="button" id="saveren">儲存</button><button type="button" class="plain" id="setcancel">取消</button></div></div>
 
+<div id="metop"></div><div class="mysum" id="mysum" hidden></div>
 <div class="step"><b>1</b>有哪些人</div>
 <div style="display:flex;gap:8px"><input id="nm" placeholder="輸入名字，例如 阿智" maxlength="12"><button type="button" id="addm" style="flex:none">加入</button></div>
 <div class="pills" id="members"></div>
@@ -40,7 +41,8 @@
  <label>誰已經繳了？</label><div class="fq"><button type="button" data-fall="1">全部都繳了</button><button type="button" data-fall="0">大家都還沒繳</button></div><div class="chips" id="fwho"></div><p class="fwn" id="fwn"></p>
  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="fsave">記下公費</button><button type="button" class="plain" id="fcancel">取消</button></div><p class="msg" id="fmsg"></p></div>
 
-<div id="mebox"></div>
+<div id="mehome"><div id="mebox"></div></div>
+<div class="invb" id="invbox" hidden></div>
 <div class="step"><b>2</b><span id="formtitle">記一筆花費</span></div>
 <div class="chips" id="quick"><button type="button" data-q="油錢">⛽ 油錢</button><button type="button" data-q="過路費">🛣️ 過路費</button><button type="button" data-q="停車費">🅿️ 停車費</button><button type="button" data-q="住宿">🏨 住宿</button><button type="button" data-q="餐費">🍜 餐費</button><button type="button" data-q="門票">🎫 門票</button></div>
 <div class="row">
@@ -98,11 +100,11 @@ fetch("https://script.google.com/macros/s/AKfycbxWDhtJjSw8HrhBXkIt3DxgMmFR1l8LR4
 <h2>網頁和手機桌面圖示，帳本怎麼變一樣？</h2><p>從 LINE 連結打開的網頁，和手機桌面圖示打開的，帳本是分開的。往下滑到「我的同步」，按「開始同步」複製配對碼，再到另一邊按「我有配對碼，貼上」，以後兩邊都會自動一樣，比價記的價格也會一起同步。配對碼是你自己的鑰匙，不要傳給別人；要跟朋友一起記帳，請用「多人共編」的連結。</p><h2>怎麼用最快？</h2>
 <ol><li><b>每趟旅遊開一本帳</b>：按「＋ 新旅程」幫這趟取名字，再選要去哪裡，例如日本，之後記帳就會自動用日圓。之前的旅程都會保留，從上方選單切換。</li>
 <li><b>加人</b>：把一起出去的朋友加進來。名字打錯，點名字就能改。</li>
-<li><b>點一下自己的名字</b>：之後記帳，「誰先付的」會先幫你選好自己。每個人用自己的手機選，不會影響別人；幫朋友記的時候，改選他就好。</li>
+<li><b>點一下自己的名字</b>：之後記帳，「誰先付的」會先幫你選好自己。每個人用自己的手機選，不會影響別人；幫朋友記的時候，改選他就好。選過一次，自己開的下一本帳有同樣的名字，會自動認得你。</li>
 <li><b>每付一筆就記一筆</b>：填好之後，按鈕會寫出「記下：誰先付多少元」，看一眼再按。</li>
 <li><b>最後看結算</b>：自動算出最少的轉帳次數，按「複製結算結果」貼到 LINE 群組。</li></ol>
 <h2>可以讓朋友一起記帳嗎？</h2>
-<p>可以。按「開啟多人共編」，再按「用 LINE 傳這本帳」傳到群組。朋友打開連結就能一起記帳，誰記了一筆，大家的畫面都會即時更新，不用註冊也不用下載 App。拿到連結的人都可以編輯，所以只傳給一起出遊的人就好。</p>
+<p>可以。加入 2 個人以後，按「📤 傳給朋友一起記」，幫這趟取個名字，再用 LINE 傳到群組。朋友點開連結，選自己是誰，就看得到自己的部分，也能一起記帳，誰記了一筆，大家的畫面都會即時更新，不用註冊也不用下載 App。拿到連結的人都可以編輯，所以只傳給一起出遊的人就好。</p>
 <h2>為什麼轉帳次數會變少？</h2>
 <p>假設 A 欠 B 500、B 又欠 C 500，其實只要 A 直接轉 500 給 C 就結清了。本工具會自動把這種來回抵銷掉，大家少轉幾次帳。</p>
 <h2>常見問題</h2>
@@ -340,13 +342,13 @@ function opDelExp(id){const S=T();
  if(S.cloud){S.exp=S.exp.filter(e=>e.id!==id);draw();return cloud().then(()=>tripRef().collection('exp').doc(id).delete()).catch(fail('emsg'))}
  S.exp=S.exp.filter(e=>e.id!==id);draw();return Promise.resolve()}
 // 本機帳本 → 開啟共編
-function goCloud(){const S=T();if(S.cloud)return;if(S.members.length<1){msg('smsg','先加入成員，再開啟共編');return}
+function goCloud(){const S=T();if(S.cloud)return Promise.resolve(1);if(S.members.length<1){msg('smsg','先加入成員，再開啟共編');return Promise.resolve('先加入成員')}
  S.own=1;const b=$('gocloud');b.disabled=true;b.textContent='建立中…';const tid=rid(20);
- cloud().then(db=>{const ref=db.collection('trips').doc(tid);
+ return cloud().then(db=>{const ref=db.collection('trips').doc(tid);
   return ref.set({name:S.name,members:S.members,createdAt:Date.now(),updatedAt:Date.now()}).then(()=>{const batch=db.batch();
    S.exp.forEach(x=>batch.set(ref.collection('exp').doc(x.id),Object.assign({item:String(x.item||'').slice(0,30),amt:x.amt,by:x.by,to:x.to,t:x.t||Date.now()},x.d?{d:x.d}:{})));
-   return S.exp.length?batch.commit():null})}).then(()=>{S.cloud=tid;save();startSync();draw();msg('smsg','已開啟多人共編！把這本帳傳給朋友就好',true)})
- .catch(e=>{b.disabled=false;b.textContent='開啟多人共編';const c=(e&&(e.code||e.message))||'unknown';const h=/admin-restricted|operation-not-allowed/.test(c)?'（雲端的匿名登入還沒開啟）':/permission/.test(c)?'（雲端權限設定有問題）':'';msg('smsg','開啟失敗，請檢查網路後再試一次'+h+'　錯誤代碼：'+c);try{console.error(e)}catch(_){}})}
+   return S.exp.length?batch.commit():null})}).then(()=>{S.cloud=tid;save();startSync();draw();msg('smsg','已開啟多人共編！把這本帳傳給朋友就好',true);return 1})
+ .catch(e=>{b.disabled=false;b.textContent='開啟多人共編';const c=(e&&(e.code||e.message))||'unknown';const h=/admin-restricted|operation-not-allowed/.test(c)?'（雲端的匿名登入還沒開啟）':/permission/.test(c)?'（雲端權限設定有問題）':'';msg('smsg','開啟失敗，請檢查網路後再試一次'+h+'　錯誤代碼：'+c);try{console.error(e)}catch(_){}return '現在沒有成功，請檢查網路後再試一次。'+h})}
 function joinLink(){pull();const m=location.hash.match(/^#c=([A-Za-z0-9]{16,40})$/);if(!m)return false;const tid=m[1];
  let t=D.trips.find(x=>x.cloud===tid);const had=!!t;if(!t){t=newTrip('共編帳本');t.cloud=tid;D.trips=D.trips.filter(x=>x.members.length||x.exp.length);D.trips.unshift(t)}
  if(!t.own)t.inv=1;D.cur=t.id;save();try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}msg('smsg',had?'已切換到「'+t.name+'」':'已加入朋友的共編帳本，大家記的帳會即時同步',true);return true}
@@ -406,11 +408,12 @@ const HD0={};function headFor(){const t=T(),h=document.querySelector('.pagehead 
 function drawTrips(){headFor();$('trip').innerHTML=D.trips.map(t=>`<option value="${t.id}"${t.id===D.cur?' selected':''}>${t.cloud?'☁ ':''}${esc(t.name)}（${t.exp.filter(x=>!isCfg(x)&&!(isFA(x)&&wOf(x))).length} 筆）</option>`).join('')}
 let pbT=false,oddOK=false;
 const meOf=S=>S.me&&S.members.some(m=>m.id===S.me)?S.me:'';
-function drawMe(){const S=T(),b=$('mebox'),me=meOf(S);if(S.members.length<2){b.innerHTML='';return}
+function drawMe(){const S=T(),b=$('mebox');if(!meOf(S)&&!S.inv&&!S.nome&&!S.mq&&S.members.length>1){const m=S.members.find(m=>D.trips.some(t=>t!==S&&meOf(t)&&mName(t,t.me)===m.name));if(m)S.me=m.id}
+ const me=meOf(S),h=$(S.inv&&!me&&!S.nome?'metop':'mehome');if(b.parentNode!==h)h.appendChild(b);if(S.members.length<2){b.innerHTML='';return}
  if(me)b.innerHTML=`<p class="mel"><b>${esc(mName(S,me))}</b>，已經幫你選好了<button type="button" class="plain" data-mx="1">更換</button></p>`;
  else if(S.nome)b.innerHTML='<p class="mel">還沒選你的名字<button type="button" class="plain" data-mx="1">選名字</button></p>';
- else b.innerHTML=`<div class="meq"><b>點一下自己的名字吧</b><p>以後記帳就先幫你選好，不用每次找。</p><div class="chips">${S.members.map(m=>`<button type="button" data-me="${m.id}">${esc(m.name)}</button>`).join('')}</div><div class="mea"><button type="button" class="plain" data-madd="1">沒看到我的名字</button><button type="button" class="plain" data-mno="1">等一下再選</button></div></div>`}
-$('mebox').onclick=e=>{const d=e.target.dataset,S=T();if(d.me){S.me=d.me;delete S.nome;pbT=false}else if(d.mno)S.nome=1;else if(d.mx){delete S.me;delete S.nome}else if(d.madd){goField($('nm'));return}else return;save();draw()};
+ else b.innerHTML=`<div class="meq"><b>${S.inv?'你是哪一位？':'點一下自己的名字吧'}</b><p>${S.inv&&S.exp.some(x=>!isCfg(x))?'點一下名字，花了多少都幫你記好了。':'以後記帳就先幫你選好，不用每次找。'}</p><div class="chips">${S.members.map(m=>`<button type="button" data-me="${m.id}">${esc(m.name)}</button>`).join('')}</div><div class="mea"><button type="button" class="plain" data-madd="1">沒看到我的名字</button><button type="button" class="plain" data-mno="1">等一下再選</button></div></div>`}
+$('mebox').onclick=e=>{const d=e.target.dataset,S=T();if(d.me){S.me=d.me;delete S.nome;delete S.mq;pbT=false}else if(d.mno)S.nome=1;else if(d.mx){delete S.me;delete S.nome;S.mq=1}else if(d.madd){goField($('nm'));return}else return;save();draw()};
 function btnT(){const F=formNow(),b=$('adde'),p=$('pb').value;b.textContent=F.amt>0&&p?`${editId?'更新':'記下'}：${p===FUND?'公費付':mName(T(),p)+'先付'} ${mon(F.amt,F.c)}`:editId?'更新這筆':'記下這筆'}
 function savedBar(S,x,id,old){const b=$('saved'),n=x.to.length,o=shareOf(x,S.members.map(m=>m.id))||{},v=x.to.map(i=>o[i]||0),same=!partsOf(S,x)&&v.length&&Math.max(...v)-Math.min(...v)<1.01;
  b.hidden=false;b.innerHTML=`<div>✓ ${old?'已更新':'已記下'}：<b>${esc(x.item||'花費')} ${bothT(x)}</b><br>${esc(payerT(S,x))}，${isAll(S,x.to)?`${n} 個人分`:'分給 '+esc(names(S,x.to))}${same?`，每人 ${fmt(v[0])} 元`:''}</div><div class="sva"><button type="button" class="plain" data-sv="e">修改</button><button type="button" class="plain" data-sv="u">復原</button></div>`;
@@ -425,7 +428,7 @@ function askOdd(S,w,x){const o=$('odd'),line=e=>`<div class="oddl"><b>${esc(e.it
  o.onclick=e=>{const k=e.target.dataset.o;if(e.target===o){close();return}if(!k)return;close();if(k==='y'){oddOK=true;$('adde').click()}else if(k==='n'){resetForm();sel=new Set();draw();msg('emsg','好，這筆沒有記下',true)}else goField($('am'))}}
 function drawMembers(){const S=T();drawMe();
  $('members').innerHTML=S.members.length?S.members.map(m=>editName===m.id?`<span class="pill"><input id="renm" value="${esc(m.name)}" maxlength="12" aria-label="新名字"><button type="button" data-okm="${m.id}" aria-label="儲存">✓</button></span>`:`<span class="pill"><span class="nm" data-ed="${m.id}" title="點一下改名">${esc(m.name)}</span><button type="button" aria-label="移除 ${esc(m.name)}" data-rm="${m.id}">×</button></span>`).join(''):'<span class="sub">還沒有人，先加入成員</span>';
- const pv=$('pb').value;const hf=S.exp.some(isFA);$('pb').innerHTML=S.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')+(hf?`<option value="${FUND}">💰 公費</option>`:'');if(S.members.some(m=>m.id===pv)||hf&&pv===FUND)$('pb').value=pv;else pbT=false;{const me=meOf(S);if(me){const o=[...$('pb').options].find(o=>o.value===me);if(o)o.textContent+='（我）';if(!pbT&&!editId)$('pb').value=me}}drawFund();if(!curTouched&&!editId&&!$('am').value&&!kind&&!parts.length&&curNow()!==defCur())setCur(defCur());
+ const pv=$('pb').value;const hf=S.exp.some(isFA);$('pb').innerHTML=(meOf(S)?'':'<option value="">點這裡選</option>')+S.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')+(hf?`<option value="${FUND}">💰 公費</option>`:'');if(S.members.some(m=>m.id===pv)||hf&&pv===FUND)$('pb').value=pv;else pbT=false;{const me=meOf(S);if(me){const o=[...$('pb').options].find(o=>o.value===me);if(o)o.textContent+='（我）';if(!pbT&&!editId)$('pb').value=me}else if(!pbT&&!editId)$('pb').value=''}drawFund();if(!curTouched&&!editId&&!$('am').value&&!kind&&!parts.length&&curNow()!==defCur())setCur(defCur());
  [...sel].forEach(id=>{if(!S.members.some(m=>m.id===id))sel.delete(id)});
  if(!sel.size&&editId===null)S.members.forEach(m=>sel.add(m.id));
  $('sharers').innerHTML=S.members.length?`<button type="button" data-all="1">全部人</button>`+S.members.map(m=>`<button type="button" class="${sel.has(m.id)?'on':''}" data-sh="${m.id}">${esc(m.name)}</button>`).join(''):'';
@@ -434,11 +437,20 @@ function drawMembers(){const S=T();drawMe();
 const invTxt=S=>`「${S.name}」一起出發 🏞️\n路上誰先付的都記在這，盡情玩，回來再一起算！\n`+location.href.split('#')[0].split('?')[0]+'#c='+S.cloud;
 $('rect').onclick=function(){const t='下次出去玩用這個 🧳\n誰先付的記一下，回來自動算好誰該給誰，不用再翻對話紀錄。\n點開就能用，不用下載。\n'+new URL('trip.html',location.href.split('#')[0]).href.split('?')[0];
  if(navigator.share&&(navigator.maxTouchPoints>1||/Mobi/.test(navigator.userAgent)))navigator.share({text:t}).catch(()=>{});else copy(t,this,'已複製，去 LINE 貼上 ✓')};
-function drawCloud(){const S=T(),b=$('cloudbox');
+const LNOK=()=>/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1,lnTo=S=>'https://line.me/R/share?text='+encodeURIComponent(invTxt(S)),noName=n=>/^(我的第一趟旅程|我的旅程|新旅程 \d+|共編帳本)$/.test(n||'');
+function drawInv(){const S=T(),b=$('invbox'),on=!!FB_CFG&&S.members.length>1&&!S.inv&&!(S.solo&&!S.cloud);b.hidden=!on;b.innerHTML=!on?'':S.cloud?'<button type="button" class="ghost" data-iv="1">📤 再傳給其他朋友</button>'
+ :'<b>朋友也要一起記嗎？</b><p>傳一個連結，大家用自己的手機記，不用下載、不用註冊。</p><button type="button" data-iv="1">📤 傳給朋友一起記</button><button type="button" class="plain" data-iv="0">我自己記就好</button>'}
+$('invbox').onclick=e=>{const v=e.target.dataset.iv;if(v==='1')askInv();else if(v==='0'){T().solo=1;save();drawInv();msg('smsg','好，之後想找朋友一起記，按「開啟多人共編」就可以。',true)}};
+function askInv(){const S=T();if(S.cloud){shareBox();return}if(!S.members.length){msg('smsg','先加入成員，再開啟共編');return}const nn=noName(S.name);
+ payBox(`<h3 id="oddt">傳給朋友一起記</h3>${nn?'<label for="ivn">這趟叫什麼？</label><input id="ivn" maxlength="20" autocomplete="off" placeholder="例如 墾丁跨年"><p class="sub">朋友點開，第一眼就會看到這個名字。</p>':`<div class="oddl"><b>${esc(S.name)}</b></div>`}<p class="ivp">🔔 這本帳（名字、花費、備註）會放到 Google 雲端，拿到連結的人都能看和修改。名字建議用暱稱。<a href="privacy.html">隱私權政策</a></p><p class="ive" id="ive" role="alert"></p><div class="ivw"><button type="button" id="ivgo">開啟多人共編，做好連結</button><button type="button" class="plain" id="ivno">先不要</button></div>`,(w,close)=>{
+  const i=w.querySelector('#ivn'),g=w.querySelector('#ivgo');w.querySelector('#ivno').onclick=close;if(i)i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();g.click()}};
+  g.onclick=()=>{const v=i?i.value.trim().slice(0,20):'';if(i&&!v){w.querySelector('#ive').textContent='先幫這趟取個名字，朋友才知道是哪一趟。';i.focus();return}if(i)opRenameTrip(v);g.disabled=true;g.textContent='正在做連結…';goCloud().then(r=>{if($('odd').hidden||!w.contains(g))return;if(r===1)shareBox();else{g.disabled=false;g.textContent='再試一次';w.querySelector('#ive').textContent=r}})}})}
+function shareBox(){const S=T();payBox(`<h3 id="oddt">「${esc(S.name)}」可以傳了</h3><p>傳到你們的 LINE 群組，朋友點開就能一起記。</p><div class="clb">${LNOK()?`<a class="ln" id="ivln" target="_blank" rel="noopener" href="${esc(lnTo(S))}">用 LINE 傳</a>`:''}<button type="button" class="blue" id="ivcp">複製連結</button></div><p class="sub">只傳給一起出遊的人就好，拿到的人都能修改。</p><button type="button" class="plain pyx" id="ivx">好了</button>`,(w,close)=>{w.querySelector('#ivx').onclick=close;w.querySelector('#ivcp').onclick=function(){copy(invTxt(S),this,'已複製，去 LINE 貼上 ✓')}})}
+function drawCloud(){drawInv();const S=T(),b=$('cloudbox');
  if(!FB_CFG){b.style.display='none';return}b.style.display='';
  if(S.cloud)b.innerHTML=`<h3>☁ 找大家一起記「${esc(S.name)}」</h3><p class="sub" style="margin:0 0 10px">把這本帳傳給一起出遊的人，點開就能一起記。拿到的人都能修改，不要傳給不認識的人。</p><div class="clb">${/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1?`<a class="ln" id="linecl" target="_blank" rel="noopener" href="https://line.me/R/share?text=${encodeURIComponent(invTxt(S))}">用 LINE 傳這本帳</a>`:''}<button type="button" class="blue" id="copycl">複製這本帳的連結</button></div>`;
  else b.innerHTML=`<h3>想讓朋友一起記帳？</h3><p class="sub" style="margin:0 0 10px">開啟多人共編後，會產生一個群組連結。朋友打開就能一起記、即時同步，不用註冊也不用下載 App。</p><p class="sub" style="margin:0 0 10px">🔔 開啟後，這本帳（成員名字、花費、備註等）會存到 Google 雲端，拿到連結的人都看得到。名字建議用暱稱。詳見<a href="privacy.html">隱私權政策</a>。</p><button type="button" class="blue" id="gocloud">開啟多人共編</button>`;
- const g=$('gocloud');if(g)g.onclick=goCloud;const c=$('copycl');if(c)c.onclick=function(){copy(invTxt(S),this,'已複製，去 LINE 貼上 ✓')}}
+ const g=$('gocloud');if(g)g.onclick=askInv;const c=$('copycl');if(c)c.onclick=function(){copy(invTxt(S),this,'已複製，去 LINE 貼上 ✓')}}
 const PAYI='✅ 已轉帳';const isPay=x=>x.item===PAYI&&x.to&&x.to.length===1;
 const CUR=[['TWD','新台幣','',0],['JPY','日圓','¥',0],['KRW','韓元','₩',0],['USD','美元','US$',2],['CNY','人民幣','RMB ',2],['HKD','港幣','HK$',1],['THB','泰銖','฿',0],['SGD','新加坡幣','S$',2],['MYR','馬幣','RM',2],['VND','越南盾','₫',0],['EUR','歐元','€',2],['GBP','英鎊','£',2],['AUD','澳幣','A$',2]],CS={TWD:'元',JPY:'日圓',KRW:'韓元',USD:'美元',CNY:'人民幣',HKD:'港幣',THB:'泰銖',SGD:'新幣',MYR:'馬幣',VND:'越盾',EUR:'歐元',GBP:'英鎊',AUD:'澳幣'},XCUR=[['CZK','捷克克朗','Kč ',0,'捷克 布拉格'],['HUF','匈牙利福林','Ft ',0,'匈牙利 布達佩斯'],['PLN','波蘭茲羅提','zł ',2,'波蘭'],['CHF','瑞士法郎','CHF ',2,'瑞士'],['SEK','瑞典克朗','',0,'瑞典'],['NOK','挪威克朗','',0,'挪威'],['DKK','丹麥克朗','',0,'丹麥'],['ISK','冰島克朗','',0,'冰島'],['RON','羅馬尼亞列伊','',2,'羅馬尼亞'],['BGN','保加利亞列弗','',2,'保加利亞'],['TRY','土耳其里拉','₺',0,'土耳其'],['RUB','俄羅斯盧布','₽',0,'俄羅斯'],['GEL','喬治亞拉里','',2,'喬治亞'],
  ['CAD','加拿大幣','C$',2,'加拿大 加幣'],['NZD','紐西蘭幣','NZ$',2,'紐西蘭 紐幣'],['MXN','墨西哥披索','',0,'墨西哥'],['BRL','巴西雷亞爾','R$',2,'巴西'],['ARS','阿根廷披索','',0,'阿根廷'],['CLP','智利披索','',0,'智利'],['PEN','秘魯索爾','S/',2,'秘魯'],['COP','哥倫比亞披索','',0,'哥倫比亞'],
@@ -543,8 +555,14 @@ function infoOf(x){const d=dOf(x);if(!d)return '';const f=d.f,o=[],A=(v,t)=>{if(
  A(f.liter,f.liter+' 公升');A(f.station);A(f.dir);A(f.road);A(f.place);A(f.dur,'停 '+f.dur);A(f.spot);if(+f.qty>0&&+f.unit>0&&Math.round(f.qty*f.unit)===Math.round(d.e))o.push(f.qty+' 張 × '+mon(+f.unit,d.c));A(f.note);if(d.c)o.push('匯率 '+d.x);return o.join('・')}
 function partsOf(S,x){const d=dOf(x);if(!d||!d.s.length)return '';const sp=d.s.reduce((s,p)=>s+p.a,0),rest=d.b-sp,fm=v=>d.c?mon(v,d.c):fmt(v);
  return '分開算：'+d.s.map(p=>p.o?`${names(S,p.to)} ${p.n?p.n+' ':''}${fm(p.a)}`:`${p.n||'項目'} ${fm(p.a)}（${names(S,p.to)}）`).join('、')+(rest>.5?`；剩下 ${fm(rest)} 由${names(S,x.to)}平分`:'')+(d.sv?'；服務費照比例加':'')}
+function drawSum(ex){const S=T(),b=$('mysum'),me=meOf(S);b.hidden=!ex.length||S.members.length<2||!(me||S.inv);if(b.hidden){b.innerHTML='';return}
+ const r=settle(S),rc=refOf(S),tot=ex.reduce((s,x)=>s+x.amt,0),id=i=>r.P[i].id,g=r.tr.filter(t=>id(t[0])===me),k=r.tr.filter(t=>id(t[1])===me),sum=l=>fmt(l.reduce((s,t)=>s+t[2],0)),nm=i=>`<span>${esc(r.P[i].name)}</span>`,you='<em>你</em>',ln=(t,inn)=>`<div class="msr"><span class="msw">${inn?`${nm(t[0])}<i aria-label="給">→</i>${you}`:`<small class="msl">${r.pays.length?'給':'回家再給'}</small>${nm(t[1])}`}</span><b>${fmt(t[2])} 元${rc?`<small>約 ${mon(t[3]/rc.x,rc.c)}</small>`:''}</b></div>`,hd=(t,l)=>`<div class="msb"><span>${t}</span>${l.length>1?`<b>共 ${sum(l)} 元</b>`:''}</div>`,n=esc(mName(S,me)),done=r.pays.some(x=>x.by===me||x.to[0]===me);
+ b.className='mysum'+(g.length?' owe':k.length?' get':'');b.innerHTML=(!me?`<div class="msh">🧳 這趟目前花了 <b>${fmt(tot)} 元</b></div>`:g.length?hd(r.pays.length?'✨ 差一點就結清囉':'🏖️ 先盡情玩，回家再算',[])+`<div class="msh"><b>${n}</b>，${r.pays.length?'給完這些，這趟就圓滿了 🎉':'花費都幫你記好了，安心玩 😎'}</div>${g.map(t=>ln(t,0)).join('')}`:k.length?hd('💰 你要收錢',k)+`<div class="msh"><b>${n}</b>，等著收錢囉，別忘了跟大家拿 🤑</div>${k.map(t=>ln(t,1)).join('')}`:`<div class="msh">${done?`🎉 <b>${n}</b>，你的錢都結清了，下次再一起出去玩！`:`👌 <b>${n}</b>，目前不用給錢，也不用收錢，放心玩！`}</div>`)+`<div class="msf"><span>${me?`這趟目前共 ${fmt(tot)} 元`:'還在玩的話，金額會再變'}</span><button type="button" class="plain" id="msgo">看每一筆 ›</button></div>`;
+ $('msgo').onclick=()=>{const l=$('list');scrollTo({top:l.getBoundingClientRect().top+scrollY-110,behavior:'smooth'})}}
+// 5 共編的帳本已經在雲端，「我的同步」的說明要跟著換
+function syTxt(){const p=document.querySelector('#syc>p:not([class])');if(!p||SY.on())return;if(!p.dataset.o)p.dataset.o=p.innerHTML;const c=!!T().cloud,h=c?'這本開了多人共編，<b>已經放在雲端</b>，拿到連結的人都看得到。開了同步，你換手機或點桌面圖示，不用再找連結，所有帳本都在。':p.dataset.o;if(p.innerHTML!==h)p.innerHTML=h}
 function draw(){const S=T();drawTrips();drawMembers();drawCloud();if(!S.cloud)setTag();
- const ex=S.exp.filter(x=>!isPay(x)&&!isFA(x)&&!isCfg(x)),rc=refOf(S),ap=v=>rc?`<small>約 ${mon(v/rc.x,rc.c)}</small>`:'',total=ex.reduce((s,x)=>s+x.amt,0);
+ const ex=S.exp.filter(x=>!isPay(x)&&!isFA(x)&&!isCfg(x)),rc=refOf(S),ap=v=>rc?`<small>約 ${mon(v/rc.x,rc.c)}</small>`:'',total=ex.reduce((s,x)=>s+x.amt,0);drawSum(ex);syTxt();
  const tm=x=>{if(!x.t)return '';const d=new Date(x.t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
  const RS=rounds(S),seen=new Set(),fg=x=>{const d=dOf(x);return d&&d.g||x.id};
  $('list').innerHTML=S.exp.map(x=>{if(isCfg(x))return '';if(!isFA(x))return row(x);const g=fg(x);if(seen.has(g))return '';seen.add(g);const r=RS.find(r=>r.g===g);if(!r)return '';const nm=l=>l.map(y=>esc(mName(S,y.by))).join('、'),ed=fundEdit===g;
@@ -624,7 +642,7 @@ $('kbox').addEventListener('input',e=>{const k=e.target.dataset.d;if(k==='qty'||
 $('am').addEventListener('input',calcForm);
 $('cur').innerHTML=$('fcur').innerHTML=curOpts();
 $('cur').onchange=()=>{curTouched=true;setCur($('cur').value)};$('rate').addEventListener('input',()=>{rateTouched=true;rateM=1;$('fxn').textContent='用你填的匯率，下一筆會自動沿用';calcForm()});
-$('pb').addEventListener('change',()=>{pbT=true;btnT();fillRate();drawFHint();drawShort()});
+$('pb').addEventListener('change',()=>{pbT=!!$('pb').value;$('pb').classList.remove('need');msg('emsg','');btnT();fillRate();drawFHint();drawShort()});
 $('fshort').addEventListener('click',e=>{const d=e.target.dataset;if(d.fv!==undefined){fsP.has(d.fv)?fsP.delete(d.fv):fsP.add(d.fv);fsT=new Set();fsA={};drawShort()}
  else if(d.fg!==undefined)setPaid(d.fg,d.fm,d.fs);else if(d.fmore){fsBack=true;$('fundopen').click()}});
 $('fshort').addEventListener('input',e=>{const i=e.target.dataset.fva;if(i===undefined)return;const v=nv(e.target.value);fsT.add(i);fsA[i]=v>0?rdc(v,curNow()):0;drawShort()});
@@ -658,6 +676,7 @@ $('adde').onclick=()=>{const S=T(),F=formNow(),amt=F.e>0?F.tw:0;msg('emsg','');
  if(F.e>0&&!(F.x>0)){msg('emsg','請填匯率');return}
  if(S.members.length<2){msg('emsg','先加入至少 2 個人');return}
  if(!amt||amt<=0||amt>10000000){msg('emsg','請輸入正確的金額');return}
+ if(!$('pb').value){msg('emsg','還沒選「誰先付的」，選一下再記');const p=$('pb');p.classList.add('need');p.scrollIntoView({behavior:'smooth',block:'center'});p.focus({preventScroll:true});return}
  const ps=realParts(),sp=ps.reduce((a,p)=>a+p.a,0);
  if(parts.some(p=>!p.o&&p.n.trim()&&!(nv(p.a)>0))){msg('emsg','分開算的項目還沒填多少錢；不需要的話按 × 移除');return}
  const no=ps.find(p=>!p.to.length);if(no){msg('emsg',`「${no.n||'分開算的項目'}」還沒選算誰的`);return}
@@ -700,7 +719,7 @@ function checkImport(){const m=location.hash.match(/^#trip=(.+)$/);if(!m)return;
  $('noimp').onclick=clear}
 joinLink();checkImport();draw();startSync();
 // ---- 我的同步：分帳怎麼放回來（共編帳本只記是哪一本，內容還是從共編那邊拿）
-window.syDraw=()=>{const S=T();if(S&&!S.cloud)setTag()};
+window.syDraw=()=>{const S=T();if(S&&!S.cloud)setTag();syTxt()};
 SY.init({apply(M){const c=D.cur,cl=T(),old=new Map(D.trips.map(t=>[t.id,t])),was=cl&&cl.cloud,out=[];M.forEach(t=>{const o=old.get(t.id);if(!o){out.push(migrate(JSON.parse(JSON.stringify(t))));return}if(t.cloud){if(!o.cloud){o.cloud=t.cloud;if(t.own)o.own=1}}else if(!o.cloud){Object.assign(o,JSON.parse(JSON.stringify(t)))}out.push(o)});
  const idx=new Map(D.trips.map((t,i)=>[t.id,i]));out.sort((a,b)=>(idx.has(a.id)?idx.get(a.id):-1)-(idx.has(b.id)?idx.get(b.id):-1)||(b.t||0)-(a.t||0));D.trips.forEach(t=>{if(!t.cloud&&!t.members.length&&!t.exp.length&&(t.name!=='我的第一趟旅程'||!out.length))out.unshift(t)});if(!out.length)out.push(newTrip('我的第一趟旅程'));
  D.trips=out;if(!out.some(t=>t.id===c)){const a=was&&out.find(t=>t.cloud===was);D.cur=(a||out[0]).id}B0=new Map(D.trips.map(t=>[t.id,JSON.stringify(t)]));try{localStorage.setItem(KEY,JSON.stringify(D))}catch(_){}
@@ -744,7 +763,7 @@ card.querySelectorAll('label[for]').forEach(l=>{const m=l.textContent.trim().mat
 deco(card);let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco(card)})}).observe(card,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<script>/*v63*/(function(){var V='84dc5180',P='split.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
+<script>/*v63*/(function(){var V='c860824a',P='split.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
 ['pointerdown','keydown','input'].forEach(function(e){addEventListener(e,function(){T=1},{capture:true,passive:true})});
 function go(v){try{sessionStorage.setItem('twtools:ver',P+v)}catch(e){}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}
 function bar(v){if(B)return;B=1;var b=document.createElement('button');b.type='button';b.id='newv';b.innerHTML='✨ 有新版本，<u>點這裡更新</u>';b.onclick=function(){b.disabled=true;b.textContent='更新中…';go(v)};document.body.appendChild(b)}
