@@ -2,7 +2,7 @@
 import json as _j47
 PWA47 = {  # slug: (圖檔, 桌面名稱, 完整名稱, 底色)
  "index": ("home", "生活工具", "台灣生活小工具", "#0f7a55"),
- "unit-price": ("price", "比價", "比價計算器", "#1f6b32"),
+ "unit-price": ("price", "比價", "比價筆記", "#1f6b32"),
  "split": ("split", "分帳", "旅遊分帳", "#c2255c"),
  "leave-2027": ("leave", "請假", "2027 請假攻略", "#d9480f"),
  "annual-leave": ("annual", "特休", "特休天數試算", "#0c7489"),

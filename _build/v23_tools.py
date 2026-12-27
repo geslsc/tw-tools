@@ -14,9 +14,9 @@ CARDS = [
  _card("split", "✈️ 旅遊分帳", "4 個人吃居酒屋，<br>只有 2 個人喝酒，怎麼分？",
    '<span class="h"><span>帳單 <b>¥22,000</b></span><span>其中酒 <b>¥4,400</b></span></span>' + _two(("🍺 有喝的，每人", "¥6,600", "約 1,386 元"), ("🥤 沒喝的，每人", "¥4,400", "約 924 元")) + '<span class="eg">範例，以 1 日圓 ＝ 0.21 元計算</span>',
    ["填日圓、韓元，自動換成台幣", "先收公費，隨時看還剩多少", "最後列出誰要轉給誰、多少錢"], "我也來分分看", "linear-gradient(135deg,#b81f54,#d6336c 70%,#e0523f)"),
- _card("unit-price", "🛒 比價計算器", "第二件 6 折，<br>真的比較便宜嗎？",
-   '<span class="cmpr"><span><b>小瓶 500ml</b>199 元，第二件 6 折</span><strong>31.8 元<em>每 100ml</em></strong></span><span class="cmpr w"><span><b>大瓶 1000ml ✅ 這個划算</b>299 元，沒有折扣</span><strong>29.9 元<em>每 100ml</em></strong></span>',
-   ["最多 8 個一起比，自動排名", "記住看過的最低價，下次馬上比", "比完一鍵傳給朋友"], "我也來比比看", "linear-gradient(135deg,#8f4d00,#c26a00 75%,#d97706)"),
+ _card("unit-price", "🛒 比價筆記", "看到特價，<br>真的有比較便宜嗎？",
+   '<span class="cmpr w"><span><b>上次看到 ✅ 比較便宜</b>量販店，洗髮精 1 瓶</span><strong>159 元</strong></span><span class="cmpr"><span><b>今天特價</b>藥妝店，同一瓶</span><strong>179 元<em>貴 20 元</em></strong></span>',
+   ["拍照就能記下看過的價格", "列想買清單，出門不怕漏買", "大小包裝、日本買的也能一起比"], "開始記第一筆", "linear-gradient(135deg,#8f4d00,#c26a00 75%,#d97706)"),
  _card("leave-2027", "🏖️ 2027 請假攻略", "春節只請 2 天，<br>可以連休 11 天",
    f'<span class="h"><span>連休 <b>2/4～2/14</b></span><span>只要請 <b>2/11、2/12</b></span></span><span class="dys">{_days}</span>',
    ["選你想請幾天，排出最長的連假", "哪幾天要請，直接標給你看", "一鍵加到手機行事曆"], "幫我排連假", "linear-gradient(135deg,#0b6e80,#0c8599 70%,#12a0a0)"),
@@ -52,9 +52,10 @@ _ord = "split unit-price leave-2027 overtime installment electricity severance r
 CARDS = [next(c for c in CARDS if f'href="{o}.html"' in c) for o in _ord]
 assert len(CARDS) == len(TOOLS) == len(set(_ord))   # 以後新增工具，也要幫它做一張大卡片
 # 最近更新：最新的放最上面；改了內容就把 NEWS_ID 換一個字，看過的人才會再看到通知
-NEWS_ID = "2026-12-28b"
-NEWS_BAR = "出國買東西，退稅後多少錢一起算"
+NEWS_ID = "2026-12-28c"
+NEWS_BAR = "比價計算器改名叫「比價筆記」了"
 NEWS = [
+ ("12/28", "unit-price", "比價計算器改名叫「比價筆記」了", "現在能記價格、列想買清單，不只是算一次就關掉，所以換個名字。用法一樣，你記過的都還在。"),
  ("12/28", "unit-price", "出國買東西，退稅後多少錢一起算", "日本標價分含稅、未稅，點一下就幫你加好。會退稅的勾起來，直接跟台灣的價錢比。"),
  ("12/28", "unit-price", "想買清單來了", "想到要買什麼先記下來，以前記過的會告訴你最低多少。看到好價格，拍下來就知道便不便宜。"),
  ("12/28", "unit-price", "記價格更好懂了", "畫面變簡單，打名稱會找以前記過的。買 1 送 1 會寫清楚拿到幾份，外幣也能馬上換成台幣。"),

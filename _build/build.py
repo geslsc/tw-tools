@@ -390,7 +390,7 @@ $('x').addEventListener('input',calc);$('y').addEventListener('input',calc);
 """)
 
 # 9 比價
-tool("unit-price", "比價計算器", "大包裝真的比較便宜嗎",
+tool("unit-price", "比價筆記", "大包裝真的比較便宜嗎",
  "比價計算機｜單價比較，大包裝、促銷組合哪個划算",
  "輸入不同包裝的價格與容量，自動換算每 100 克（毫升）或每個的單價，一眼看出哪個最划算。",
  r"""
@@ -517,6 +517,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v70_tools.py"
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v71_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v72_noshare.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v73_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v75_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v63_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v12_tools.py"),encoding="utf-8").read())
 
@@ -635,7 +636,7 @@ def build():
     privacy = f"""<h1>隱私權政策</h1><p>最後更新：{TODAY}</p>
 <p>先說重點：你在工具裡填的數字，平常只存在你自己的手機或電腦。只有下面兩種情況，資料才會傳出去給我們保存：<b>開啟旅遊分帳的多人共編</b>、<b>送出意見回饋</b>。這兩件事都由你自己決定要不要做。</p>
 <h2>誰在蒐集資料</h2><p>「{SITE_NAME}」網站，由個人經營。聯絡信箱：<a href="mailto:twtool101@gmail.com">twtool101@gmail.com</a>。</p>
-<h2>平常使用工具</h2><p>計算在你的瀏覽器裡完成，我們收不到你填的數字。為了方便下次使用，這些數字會存在你的瀏覽器（localStorage），清除瀏覽器資料就會刪掉。比價計算器拍的照片只在你的裝置上辨識，不會傳出去。</p>
+<h2>平常使用工具</h2><p>計算在你的瀏覽器裡完成，我們收不到你填的數字。為了方便下次使用，這些數字會存在你的瀏覽器（localStorage），清除瀏覽器資料就會刪掉。比價筆記拍的照片只在你的裝置上辨識，不會傳出去。</p>
 <h2>旅遊分帳的多人共編</h2><ul>
 <li><b>什麼時候：</b>你按下「開啟多人共編」之後。沒有開啟的帳本只存在你的裝置裡。</li>
 <li><b>目的：</b>讓拿到連結的朋友一起記帳、同步顯示。</li>
@@ -653,7 +654,7 @@ def build():
 <h2>你的權利</h2><p>依照個人資料保護法第 3 條，你可以要求查詢或閱覽、取得複製本、補充或更正、停止蒐集處理或利用，以及刪除你的個人資料。請寄信到 <a href="mailto:twtool101@gmail.com">twtool101@gmail.com</a>，並附上共編連結，或說明是哪一則回饋，方便我們找到資料。</p>
 <h2>其他網站服務</h2><p>打開本站時，你的瀏覽器會連到下面這些服務。它們和一般網站一樣，可能會記錄你的 IP 位址和瀏覽器資訊，並依各自的隱私權政策處理：</p><ul>
 <li>GitHub Pages：放置本網站。</li>
-<li>jsDelivr、Cloudflare Pages：比價計算器下載匯率和拍照辨識程式時使用，不會傳送你的照片或填寫的內容。</li>
+<li>jsDelivr、Cloudflare Pages：比價筆記下載匯率和拍照辨識程式時使用，不會傳送你的照片或填寫的內容。</li>
 <li>Google Firebase：使用旅遊分帳的多人共編時使用。</li>
 <li>LINE、Google 日曆：只有你按下分享或加入日曆時才會連過去。</li></ul>
 <h2>廣告、Cookie 與流量分析</h2><p>本站目前沒有放廣告，也沒有安裝流量分析工具，本站自己不使用 Cookie 追蹤你。以後如果要加入，會先更新這份政策。</p>

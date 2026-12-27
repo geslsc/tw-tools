@@ -15,8 +15,8 @@ def _h49(a, b):
     global HJS
     assert HJS.count(a) == 1, (HJS.count(a), a[:70]); HJS = HJS.replace(a, b)
 _h49("function had(k,f)", "var MSG='';(function(){var H=[];try{H=JSON.parse(localStorage.getItem('twtools:uph')||'[]')}catch(e){}if(!H.length||alone||!ios)return;\n" + _pk49 + "\nwindow._cp=copyT;pack().then(function(p){if(p.n)MSG=pkMsg(p)}).catch(function(){})})();\nfunction had(k,f)")
-_h49("else if(k==='i'){h+=", "else if(k==='i'){if(same&&!alone&&had('twtools:uph',function(d){return d.some(function(r){return r.n||r.p})}))h+=li(n++,'你在「比價計算器」記過價格。先點這個按鈕複製起來，等一下要帶過去<br><button type=\"button\" data-cp=\"1\">📋 複製我記的價格</button>');h+=")
-_h49("用新圖示打開「比價計算器」，畫面會教你拿過來。", "用新圖示打開「比價計算器」，點「記過，拿過來」，再點「貼上」，就會出現。")
+_h49("else if(k==='i'){h+=", "else if(k==='i'){if(same&&!alone&&had('twtools:uph',function(d){return d.some(function(r){return r.n||r.p})}))h+=li(n++,'你在「比價筆記」記過價格。先點這個按鈕複製起來，等一下要帶過去<br><button type=\"button\" data-cp=\"1\">📋 複製我記的價格</button>');h+=")
+_h49("用新圖示打開「比價筆記」，畫面會教你拿過來。", "用新圖示打開「比價筆記」，點「記過，拿過來」，再點「貼上」，就會出現。")
 _h49("if(b.dataset.os)draw(b.dataset.os);", "if(b.dataset.os)draw(b.dataset.os);else if(b.dataset.cp){if(!MSG){b.textContent='再點一次';return}window._cp(MSG).then(function(ok){b.textContent=ok?'✓ 複製好了，繼續下一步':'沒有複製成功，請再點一次'})}")
 rep49("script", "pbClose();setV('book');$('bkmsg').textContent=impT(n,l.length);", "pbClose();setV('book');tips();$('bkmsg').textContent=impT(n,l.length);")
 # 「拿過來／拿回來」統一改成「找回來」

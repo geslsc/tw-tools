@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# v9：比價計算器加入「生活情境」快速鍵（不限制單位）＋「每天用多少」算每天／每月花費
+# v9：比價筆記加入「生活情境」快速鍵（不限制單位）＋「每天用多少」算每天／每月花費
 CSS += r"""
 .scenes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .scenes button{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:600;min-height:44px;white-space:nowrap}

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# v10：比價計算器加入「幣別換算（自動匯率、刷卡手續費）」與「拍包裝／拍標價」手機端文字辨識
+# v10：比價筆記加入「幣別換算（自動匯率、刷卡手續費）」與「拍包裝／拍標價」手機端文字辨識
 CSS += r"""
 .camrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .camrow button{background:#fff;color:var(--accent-2);border:1.5px dashed var(--accent);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;min-height:40px}

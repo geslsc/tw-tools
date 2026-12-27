@@ -12,14 +12,14 @@ S48["script"] = S48["script"][:_i] + r"""function openHome(os){const T='📱 在
 """ + S48["script"][_z:]
 rep48("body", "📱 加到主畫面，比較不會不見", "📱 在手機桌面放圖示")
 rep48("article", "<b>加到主畫面</b>：在「幫我記價」最下面按「加到主畫面」，照著圖做一次，以後點桌面圖示就能打開。", "<b>在手機桌面放圖示</b>：到「幫我記價」最下面，點「在手機桌面放圖示」，照著圖做一次，以後點圖示就能打開。")
-rep48("script", "<b>📱 不想讓紀錄不見？</b>把比價計算器加到手機主畫面，像 App 一樣點一下就開。只要做一次。", "<b>📱 下次想看這些價格，怎麼找回來？</b>在手機桌面放一個圖示，像 App 一樣點一下就開。做一次就好。")
+rep48("script", "<b>📱 不想讓紀錄不見？</b>把比價筆記加到手機主畫面，像 App 一樣點一下就開。只要做一次。", "<b>📱 下次想看這些價格，怎麼找回來？</b>在手機桌面放一個圖示，像 App 一樣點一下就開。做一次就好。")
 rep48("script", "<b>👋 第一次用桌面圖示打開</b>以前在 Safari 記過的價格，要搬過來一次才看得到。", "<b>👋 以前記過價格嗎？</b>那些價格還在，沒有不見，只是這裡還看不到。照著做一次，就能拿過來。")
 rep48("script", 'data-kt="go">搬過來</button>', 'data-kt="go">教我拿過來</button>')
 rep48("script", "我沒有記過，不用搬", "我以前沒記過")
 rep48("script", "<b>已經按過「複製我的紀錄」？</b>直接按這個：", "<b>剛才點過「複製我記的價格」了嗎？</b>點過的話，直接按這個：")
 rep48("script", "📋 貼上我的紀錄</button>", "📋 貼上我記的價格</button>")
 rep48("script", "<b>還沒複製？</b>照這 3 步做：", "<b>還沒點過？</b>照這 3 步做：")
-rep48("script", "回到 <b>Safari</b>，打開比價計算器", "打開 <b>Safari</b>（藍色指南針的圖示），到你以前記價格的那個網頁")
+rep48("script", "回到 <b>Safari</b>，打開比價筆記", "打開 <b>Safari</b>（藍色指南針的圖示），到你以前記價格的那個網頁")
 rep48("script", "按「幫我記價」，滑到最下面按<b>「加到主畫面」</b>，再按<b>「複製我的紀錄」</b>", "點「幫我記價」，滑到最下面，點<b>「在手機桌面放圖示」</b>，再點<b>「複製我記的價格」</b>")
 rep48("script", "回到這裡，按上面的<b>「貼上我的紀錄」</b>", "回到這裡，點上面的<b>「貼上我記的價格」</b>")
 rep48("script", "pbOpen('把 Safari 的紀錄搬過來'", "pbOpen('把以前記的價格拿過來'")
@@ -41,7 +41,7 @@ function draw(os){var my=ios?'i':and?'a':'',k=os||my||'i',same=!my||k===my,n=1,b
  if(app&&same){h+=li(1,line?'你現在是從 LINE 點進來的，這裡不能放圖示。先點這個按鈕換個地方開：<br><button type="button" data-ex="1">用 '+br+' 打開</button>':'你現在是從別的 App 點進來的，這裡不能放圖示。請點畫面上的「⋯」，選「用 '+br+' 打開」')+li(2,'打開後，照著畫面做就好')+'</ol>'}
  else if(k==='i'){h+=li(n++,'在螢幕下面找這個符號，點下去。<br>沒看到的話，先點「⋯」',P.share)+li(n++,'手指往上滑，找到這一行，點下去',P.add)+li(n++,'點右上角的<b>「加入」</b>')+li(n++,'完成！手機桌面會多這個圖示，名字是「生活工具」。所有工具都在裡面',IC)+'</ol>';
   if(!alone){var a=had('twtools:uph',function(d){return d.length>0}),b=had('twtools:trips',function(d){return d.trips&&d.trips.some(function(t){return t.exp&&t.exp.length||t.members&&t.members.length})});
-   if(a||b)h+='<p class="htip"><b>💡 你以前記的東西都還在，不會不見</b><br>只是新圖示第一次打開時，會看不到，這是正常的。'+(a?'<br><br><b>比價記的價格：</b>用新圖示打開「比價計算器」，畫面會教你拿過來。':'')+(b?'<br><br><b>旅遊分帳的帳：</b>還不能拿過去。已經在記的，請先繼續用現在這個網頁記。':'')+'</p>'}}
+   if(a||b)h+='<p class="htip"><b>💡 你以前記的東西都還在，不會不見</b><br>只是新圖示第一次打開時，會看不到，這是正常的。'+(a?'<br><br><b>比價記的價格：</b>用新圖示打開「比價筆記」，畫面會教你拿過來。':'')+(b?'<br><br><b>旅遊分帳的帳：</b>還不能拿過去。已經在記的，請先繼續用現在這個網頁記。':'')+'</p>'}}
  else h+=(dip&&same?li(n++,'點這個按鈕，手機問你的時候，點「安裝」<br><button type="button" data-ins="1">放到手機桌面</button>'):li(n++,'點右上角的三個點',P.dots)+li(n++,'找到這一行，點下去。<br>有的手機寫的是「安裝應用程式」',P.adda)+li(n++,'手機問你的時候，點「新增」或「安裝」'))+li(n++,'完成！手機桌面會多這個圖示，名字是「生活工具」。以前填過的都還在',IC)+'</ol>';
  $('hbody').innerHTML=h}
 function open(){last=document.activeElement;draw();$('hwrap').hidden=false;document.body.style.overflow='hidden';$('hx').focus()}

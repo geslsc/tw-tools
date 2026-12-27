@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# v7：比價計算器生活化改版＋新增 4 個生活工具（電費、分期利率、存錢目標、紅包）
+# v7：比價筆記生活化改版＋新增 4 個生活工具（電費、分期利率、存錢目標、紅包）
 CSS += r"""
 .qty{display:flex;align-items:center;gap:6px}.qty input{flex:1}.qty .u{flex:none;font-size:14px;color:var(--muted);min-width:3em}
 .scen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
@@ -22,7 +22,7 @@ ICONS.update({
 BADGE.update({"electricity":"新","installment":"新","savings":"新","red-envelope":"新","unit-price":"新版"})
 T = {t["slug"]: t for t in TOOLS}
 
-# ================================================================ 比價計算器（生活化）
+# ================================================================ 比價筆記（生活化）
 T["unit-price"].update(
  short="衛生紙、鮮奶、洗衣精，哪個最划算",
  title="比價計算機｜衛生紙、鮮奶、洗衣精怎麼買最划算（第二件 6 折、買二送一都能算）",

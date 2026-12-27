@@ -41,7 +41,7 @@ def rep22(slug, a, b, n=1):
 # 加班費：切換月薪／時薪、加一列
 rep22("overtime", "$('pay').focus();", "goField($('pay'));")
 rep22("overtime", "ins[ins.length-1].focus()", "goField(ins[ins.length-1])")
-# 比價計算器：加商品、搜尋幣別、自訂幣別匯率
+# 比價筆記：加商品、搜尋幣別、自訂幣別匯率
 rep22("unit-price", "ps[ps.length-1].focus()", "goField(ps[ps.length-1])")
 rep22("unit-price", "acList(d);inp.focus()}", "acList(d);goField(inp)}")
 rep22("unit-price", "if(f){f.scrollIntoView({block:'center'});f.focus()}", "goField(f)")

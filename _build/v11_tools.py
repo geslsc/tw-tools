@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# v11：比價計算器可以新增其他幣別（搜尋國家／幣別，或完全自訂名稱與匯率）
+# v11：比價筆記可以新增其他幣別（搜尋國家／幣別，或完全自訂名稱與匯率）
 CSS += r"""
 .addcur{background:var(--accent-soft);border-radius:12px;padding:12px;margin-top:10px}
 .addcur input{font-size:16px}
