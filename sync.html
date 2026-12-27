@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/sync.html">
 <meta property="og:title" content="我的同步｜換手機、桌面圖示，紀錄都一樣"><meta property="og:description" content="旅遊分帳和比價記過的東西，在網頁、手機桌面圖示和新手機上都看得到同一份。配對一次就好，不用註冊。"><meta property="og:type" content="website">
 <meta property="og:image" content="https://geslsc.github.io/tw-tools/og-home.png"><!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=4654fc9c">
+<link rel="stylesheet" href="style.css?v=47a7bbb6">
 </head><body class="th-sync">
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
 <main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 我的同步</div><div class="pagehead"><div class="ico" style="font-size:26px">🔄</div><div><h1>我的同步</h1><div class="ptags"><span>🧳 旅遊分帳</span><span>📒 比價</span><span>🙌 不用註冊</span></div></div></div>
@@ -22,12 +22,12 @@
 <text x="110" y="216" fill="#8a4a00">各記各的，找不到</text><text x="350" y="216" fill="#0b5f45">兩邊都看得到</text></g><path d="M230 40v150" stroke="#cfdad4" stroke-width="2" stroke-dasharray="5 6"/></svg>
 <p>就算是同一支手機，從 LINE 點連結打開的「網頁」，和你放在手機桌面的「圖示」，其實是兩本分開的紀錄。所以有時候會覺得「我明明記過，怎麼不見了」。</p><p><b>開了同步會怎樣？</b>你的紀錄會先在手機上鎖，再放一份到雲端，讓你的每個地方都拿得到。鑰匙只在你手上，<b>我們還是看不到內容</b>。</p><p class="sub">另外，旅遊分帳如果開了「多人共編」，那本帳本來就會放在雲端，讓拿到連結的朋友一起看。</p>
 <h2>第一次怎麼做？</h2><p>大約 1 分鐘，做一次就好。</p>
-<ol><li><b>在有紀錄的那一邊</b>，按「開始同步」，再按「複製配對碼」。</li><li><b>打開另一邊</b>，找到「我的同步」，按「我有配對碼，貼上」，再按「合在一起」。比價在「記價格」往下滑，旅遊分帳在結算的下面。</li><li><b>把配對碼傳給自己的 LINE</b>。以後換手機要靠它。</li></ol>
+<ol><li><b>在有紀錄的那一邊</b>，按「開始同步」，再按「複製配對碼」。</li><li><b>打開另一邊</b>，找到「我的同步」，按「我有配對碼，貼上」，再按「合在一起」。比價在「記價格」最下面的「備份和同步」，旅遊分帳在結算的下面。</li><li><b>把配對碼傳給自己的 LINE</b>。以後換手機要靠它。</li></ol>
 <p>兩邊原本的紀錄都會留著，合在一起，不會少。</p>
 <h2>每個圖示都要貼一次</h2><p>手機會把桌面上的每個圖示當成不同的 App。如果「比價」和「旅遊分帳」兩個圖示都有放，兩個都要打開貼一次。貼過以後就不用再貼。</p>
 <h2>換新手機怎麼找回來？</h2><ol><li>用新手機打開 LINE，找到你傳給自己的那則訊息。</li><li>點裡面的連結，按「合在一起」。</li><li>打開旅遊分帳或比價，紀錄就回來了。</li></ol>
 <h2>什麼會同步，什麼不會？</h2>
-<table class="sytb"><tr><th>會</th><th>不會</th></tr><tr><td>旅遊分帳的每一本帳</td><td>拍的照片（只留在原本的手機）</td></tr><tr><td>比價記過的價格、店家、群組</td><td>還沒填完的草稿</td></tr><tr><td>新增、修改、刪除</td><td>加班費、特休等其他工具</td></tr></table>
+<table class="sytb"><tr><th>會</th><th>不會</th></tr><tr><td>旅遊分帳的每一本帳</td><td>拍的照片（只留在原本的手機）</td></tr><tr><td>比價記過的價格、店家、群組、想買清單</td><td>還沒填完的草稿</td></tr><tr><td>新增、修改、刪除</td><td>加班費、特休等其他工具</td></tr></table>
 <p>在一邊刪掉，另一邊也會一起刪掉。</p>
 <h2>安全嗎？</h2><p>紀錄會先在你的手機上鎖，再放到雲端。配對碼就是鑰匙，沒有它，我們也打不開。所以有兩件事要記得：</p><ul><li><b>不要傳給別人</b>。拿到配對碼的人，就看得到、也改得到你的紀錄。</li><li><b>不要弄丟</b>。我們沒辦法幫你補發，請先傳給自己存著。</li></ul><p>詳細說明請看<a href="privacy.html">隱私權政策</a>。</p>
 <h2>常見問題</h2>
@@ -78,6 +78,14 @@ const mTrip=(x,y,z)=>{const o={...y,...x};Object.keys({...x,...y}).forEach(k=>{i
 const oneCloud=l=>{const m=new Map();l.forEach(t=>{if(t.cloud){const o=m.get(t.cloud);if(!o||t.id<o.id)m.set(t.cloud,t)}});return l.filter(t=>!t.cloud||m.get(t.cloud)===t)};
 const baseG=k=>{const b=jg('twtools:syb:'+k,null);return b?k==='price'?Object.entries(b).map(([id,h])=>({id,_h:h})):b:null},baseS=(k,l)=>js('twtools:syb:'+k,k==='price'?Object.fromEntries(l.map(r=>[r.id,hs(cs(r))])):l);
 const same=(k,a,b)=>{if(!b||a.length!==b.length)return false;const m=mp(b);return a.every(x=>{const y=m.get(x.id);return y&&(y._h?hs(cs(x))===y._h:cs(x)===cs(y))})};
+// ---- 想買清單（跟比價一起同步，另外放一份，舊版打開也不會弄丟）
+const LK='twtools:upl';
+function cList(a){if(!Array.isArray(a))return undefined;return a.filter(l=>l&&IDR.test(l.id||'')&&!l.sid&&(l.id!=='w0'||Array.isArray(l.it)&&l.it.length)).slice(0,60).map(l=>({id:l.id,n:str(l.n,16),it:(Array.isArray(l.it)?l.it:[]).filter(i=>i&&IDR.test(i.id||'')).slice(0,600).map(i=>{const o={id:i.id,n:str(i.n,40)};if(+i.g>0)o.g=+i.g;if(i.b&&+i.b.t>0){o.b={t:+i.b.t};['n','st','p'].forEach(k=>{if(str(i.b[k],60))o.b[k]=str(i.b[k],60)})}return o})}))}
+const lList=()=>{const v=jg(LK,[]);return v===undefined?undefined:cList(v)},bList=()=>jg('twtools:syb:list',null)||null,pick=(a,b,c)=>c&&cs(a)===cs(c)?b:a,mList=(x,y,z)=>({id:x.id,n:z&&x.n===z.n?y.n:x.n,it:m3(x.it,z&&z.it,y.it,pick)});
+async function onceL(){const s=st();if(!s)return;const ns='sy:list',id=await idOf(ns,s.s);for(let n=0;n<5;n++){const L0=lList(),B=bList();if(!L0)return;const lite=await get('sync',id,true),u=((st()||{}).t||{}).list,U=u&&u.u;if(lite?B&&lite.u===U&&cs(L0)===cs(B):!L0.length&&!B)return;let M=L0,pre=lite&&lite.u;
+   if(lite&&!(B&&lite.u===U)){const d=await get('sync',id);if(!d)continue;if(!d.v)return;let R;try{R=cList(JSON.parse(await open_(ns,s.s,d.v)))}catch(_){throw err('key')}if(!R)throw err('bad');pre=d.u;const L=lList();if(!L||!st()||st().s!==s.s)return;M=m3(L,B,R,mList);if(!B)M=M.map(l=>{const h=new Set();return {...l,it:l.it.filter(i=>{const k=i.n.toLowerCase().replace(/\s+/g,'');return !h.has(k)&&h.add(k)})}});
+    if(cs(M)!==cs(L)){mute=true;try{TOOL.applyL(M)}finally{mute=false}}js('twtools:syb:list',R);mark('list',{u:pre});M=lList();if(cs(M)===cs(R))return}
+   try{const nu=await put('sync',id,await seal(ns,s.s,JSON.stringify(M)),pre||null);js('twtools:syb:list',M);mark('list',{u:nu});return}catch(e){if(e.c!=='conf')throw e}}throw err('srv','busy')}
 // ---- 同步一次
 let busy=false,again=false,tm=0,S1='',at=0,mute=false;
 const mark=(k,o)=>{const s=st();if(!s)return;s.t=s.t||{};s.t[k]={...(s.t[k]||{}),...o};js('twtools:sy',s)};
@@ -88,14 +96,14 @@ async function once(k){const s=st();if(!s)return;const ns='sy:'+k,id=await idOf(
    const l=k==='price'&&!B?TOOL.first(L,R):{L,R};M=k==='price'?m3(l.L,B,l.R,(a,b)=>a):oneCloud(m3(L,B,R,mTrip));
    if(!same(k,M,L)){mute=true;try{TOOL.apply(M)}finally{mute=false}}baseS(k,R);mark(k,{u:pre});M=local(k);if(M===undefined)throw err('bad');if(same(k,M,R))return}
   try{const nu=await put('sync',id,await seal(ns,s.s,JSON.stringify(M)),pre||null);baseS(k,M);mark(k,{u:nu});return}catch(e){if(e.c!=='conf')throw e}}throw err('srv','busy')}
-async function run(){if(!st())return;if(HUB){draw();return}if(busy){again=true;return}busy=true;clearTimeout(tm);tm=0;S1=S1==='err'?'err':'run';draw();try{do{again=false;const f=()=>once(ME);navigator.locks?await navigator.locks.request('twsy-'+ME,f):await f()}while(again);S1='ok';at=Date.now()}catch(e){S1=e.c==='net'||!navigator.onLine?'off':e.c==='big'?'big':'err';console.warn('sync',e.message)}busy=false;draw()}
-const chg=()=>{if(HUB)return 0;const l=local(ME),b=baseG(ME);return !b||!l||!same(ME,l,b)},soon=(ms=2500)=>{if(!st())return;clearTimeout(tm);tm=setTimeout(()=>{tm=0;if(chg())run()},ms)};
-{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){o.call(this,k,v);if(!mute&&k===KEYS[ME]&&this===localStorage)soon()}}
+async function run(){if(!st())return;if(HUB){draw();return}if(busy){again=true;return}busy=true;clearTimeout(tm);tm=0;S1=S1==='err'?'err':'run';draw();try{do{again=false;const f=()=>once(ME).then(()=>ME==='price'?onceL():0);navigator.locks?await navigator.locks.request('twsy-'+ME,f):await f()}while(again);S1='ok';at=Date.now()}catch(e){S1=e.c==='net'||!navigator.onLine?'off':e.c==='big'?'big':'err';console.warn('sync',e.message)}busy=false;draw()}
+const chg=()=>{if(HUB)return 0;const l=local(ME),b=baseG(ME);return !b||!l||!same(ME,l,b)||ME==='price'&&cs(lList()||[])!==cs(bList()||[])},soon=(ms=2500)=>{if(!st())return;clearTimeout(tm);tm=setTimeout(()=>{tm=0;if(chg())run()},ms)};
+{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){o.call(this,k,v);if(!mute&&(k===KEYS[ME]||ME==='price'&&k===LK)&&this===localStorage)soon()}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();if(Date.now()-at>4000)run()}else if(st()&&tm){run()}});addEventListener('online',()=>run());addEventListener('pageshow',e=>{if(e.persisted)run()});setInterval(()=>{if(!document.hidden&&st()&&Date.now()-at>45000)run()},15000);
 // 還沒打開的工具：配對當下就先把這裡有的加到雲端，才不會漏；這裡的畫面等打開那個工具時再合併
 async function seed(k,z){const s=st(),l=local(k);if(!s||!l||baseG(k))return;const ns='sy:'+k,id=await idOf(ns,s.s);for(let n=0;n<4;n++){const d=await get('sync',id);let M=l,pre=null;if(d){if(!d.v||!l.length)return;const R=canon(k,JSON.parse(await open_(ns,s.s,d.v)));if(!R)return;const has=mp(R);M=R.concat(l.filter(x=>!has.has(x.id)));if(k==='split')M=oneCloud(M);if(M.length===R.length)return;pre=d.u}else if(!l.length&&!z)return;try{await put('sync',id,await seal(ns,s.s,JSON.stringify(M)),pre);return}catch(e){if(e.c!=='conf')throw e}}throw err('srv','busy')}
 const OT=ME==='price'?'split':'price',ALL=['split','price'];
-function leave(){rm('twtools:sy');rm('twtools:syb:price');rm('twtools:syb:split');S1=''}
+function leave(){rm('twtools:sy');rm('twtools:syb:price');rm('twtools:syb:split');rm('twtools:syb:list');S1=''}
 const link=s=>`${SITE}my?openExternalBrowser=1#y=${s}`,codeIn=t=>{t=String(t||'').trim();const m=t.match(/#y=([\w-]{16})(?![\w-])/)||t.match(/^([\w-]{16})$/);return m?m[1]:''};
 // ---- 畫面
 const full=(g,t,c='full')=>`<button type="button" class="${c}" data-sy="${g}">${t}</button>`,cnt=(k,l)=>k==='price'?`${new Set(l.filter(r=>!r.gp).map(r=>r.pid||r.id)).size} 種商品`:`${l.length} 本帳`;let last=null;
@@ -108,8 +116,8 @@ const EACH='<p class="synt">📱 手機桌面還放了其他圖示嗎？<b>每�
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(__){}a.remove();return ok}}
 const MSG=s=>`🔄 我的紀錄（台灣生活小工具）\n換手機、或紀錄不見時，點這裡就會全部回來：\n${link(s)}\n\n⚠️ 這是我自己的鑰匙，不要轉傳給別人`;
 let pend='',pd=null;
-async function make(){if(st())return;js('twtools:sy',{s:newS(),t:{}});if(!st())throw err('srv','storage');try{if(HUB){for(const k of ALL)await seed(k,1);draw();return}const s=st(),ns='sy:'+ME,id=await idOf(ns,s.s),l=local(ME);if(!l)throw err('bad');const u=await put('sync',id,await seal(ns,s.s,JSON.stringify(l)),null);baseS(ME,l);mark(ME,{u});S1='ok';at=Date.now();seed(OT).catch(()=>{})}catch(e){leave();throw e}draw()}
-const WH='比價在「記價格」往下滑，旅遊分帳在結算的下面';
+async function make(){if(st())return;js('twtools:sy',{s:newS(),t:{}});if(!st())throw err('srv','storage');try{if(HUB){for(const k of ALL)await seed(k,1);draw();return}const s=st(),ns='sy:'+ME,id=await idOf(ns,s.s),l=local(ME);if(!l)throw err('bad');const u=await put('sync',id,await seal(ns,s.s,JSON.stringify(l)),null);baseS(ME,l);mark(ME,{u});S1='ok';at=Date.now();seed(OT).catch(()=>{});if(ME==='price')soon(300)}catch(e){leave();throw e}draw()}
+const WH='比價在「記價格」最下面的「備份和同步」，旅遊分帳在結算的下面';
 const copied=()=>sheet('✅ 配對碼複製好了',step(1,alone()?'打開網頁':'打開手機桌面的圖示',alone()?'從 LINE 的連結或瀏覽器打開這個工具':'還沒有圖示的話，先把這個工具加到手機桌面')+step(2,'找到「我的同步」',WH)+step(3,'按「我有配對碼，貼上」','貼上就完成，以後兩邊都會自動一樣')+full('close','知道了')+'<p class="synt">配對碼像家裡的鑰匙，不要傳給別人。要跟朋友一起記帳，用「分享帳本」就好。</p>');
 const G={close:shut,
  start(){sheet('同步一次就好',step(1,'在這裡複製配對碼','按下面的按鈕')+step(2,alone()?'打開網頁，貼上':'打開手機桌面的圖示，貼上','兩邊的紀錄會合在一起，不會少')+full('copy','📋 複製配對碼')+full('paste','我已經有配對碼，直接貼上','ghost')+LOCK)},
@@ -117,24 +125,24 @@ const G={close:shut,
  how(){sheet('把以前的紀錄拿過來',step(1,'打開你以前記的網頁','從 LINE 的連結，或 Safari 打開')+step(2,'找到「我的同步」，按「開始同步」',WH+'。接著按「複製配對碼」')+step(3,'回到這裡，貼上','按下面的按鈕')+full('paste','📋 我複製好了，貼上'))},
  paste(){sheet('貼上配對碼',`<p>先在另一邊按「開始同步」，複製配對碼，再回來這裡。</p>${full('clip','📋 貼上')}<p class="sysm">按鈕沒反應的話，長按下面的格子貼上：</p><textarea class="syp" id="syp" rows="2" placeholder="貼在這裡" aria-label="貼上配對碼"></textarea>`)},
  async clip(){let t='';try{t=await navigator.clipboard.readText()}catch(_){say('這支手機不能自動貼上，請長按下面的格子貼上。');return}gotCode(t)},
- async join(b){if(!pend)return;b.disabled=true;say('正在合在一起…');try{const s=pend;leave();js('twtools:sy',{s,t:{},sent:pd&&pd.ln?1:0});if(!st())throw err('srv');if(HUB)for(const k of ALL)await seed(k,1);else{await once(ME);await seed(OT)}S1='ok';at=Date.now();draw();const l=HUB?[]:local(ME)||[],k=st()&&st().sent;sheet('✅ 同步好了',(HUB?`<p>打開工具，紀錄就會出現。以後在哪邊記都可以，會自動一樣。</p><div class="sygo"><a href="split.html">🧳 打開旅遊分帳</a><a href="unit-price.html">📒 打開比價</a></div>`:`<p>現在這裡有 <b>${cnt(ME,l)}</b>。以後在哪邊記都可以，兩邊會自動一樣。</p>${pd&&pd.o?`<p>「${NM[OT]}」的紀錄，打開那個工具就會一起出現。</p>`:''}`)+EACH+`${k?full('close','開始使用'):`<p><b>最後一步：把配對碼傳給自己</b><br>手機壞了或換新手機，靠它就能找回全部紀錄。</p>${full('line','📤 傳給自己（LINE）')}${full('close','等一下再傳','plain')}`}`);pend=''}catch(e){leave();draw();b.disabled=false;say(WHY(e)+'這裡原本的紀錄都還在。')}},
+ async join(b){if(!pend)return;b.disabled=true;say('正在合在一起…');try{const s=pend;leave();js('twtools:sy',{s,t:{},sent:pd&&pd.ln?1:0});if(!st())throw err('srv');if(HUB)for(const k of ALL)await seed(k,1);else{await once(ME);if(ME==='price')await onceL();await seed(OT)}S1='ok';at=Date.now();draw();const l=HUB?[]:local(ME)||[],k=st()&&st().sent;sheet('✅ 同步好了',(HUB?`<p>打開工具，紀錄就會出現。以後在哪邊記都可以，會自動一樣。</p><div class="sygo"><a href="split.html">🧳 打開旅遊分帳</a><a href="unit-price.html">📒 打開比價</a></div>`:`<p>現在這裡有 <b>${cnt(ME,l)}</b>。以後在哪邊記都可以，兩邊會自動一樣。</p>${pd&&pd.o?`<p>「${NM[OT]}」的紀錄，打開那個工具就會一起出現。</p>`:''}`)+EACH+`${k?full('close','開始使用'):`<p><b>最後一步：把配對碼傳給自己</b><br>手機壞了或換新手機，靠它就能找回全部紀錄。</p>${full('line','📤 傳給自己（LINE）')}${full('close','等一下再傳','plain')}`}`);pend=''}catch(e){leave();draw();b.disabled=false;say(WHY(e)+'這裡原本的紀錄都還在。')}},
  async line(b){const s=st();if(!s)return;const t=MSG(s.s),done=m=>{const x=st();if(x){x.sent=1;js('twtools:sy',x)}draw();q('syo').hidden?sheet('✅ 好了',`<p>${m}</p>${full('close','知道了')}`):say(m)};if(navigator.share){try{await navigator.share({text:t});done('傳好了。換手機時，點那則訊息的連結就會全部回來。');return}catch(e){if(e.name==='AbortError')return}}if(await copy(t))done('已經幫你複製好了。打開 LINE，貼到跟自己的聊天室就完成。');else sheet('長按下面的文字複製',`<textarea class="syp" readonly rows="6">${E(t)}</textarea>`)},
- more(){const a=local('split')||[],p=local('price')||[];sheet('我的同步',`<div class="syd"><span>🧳 旅遊分帳</span><b>${cnt('split',a)}</b></div><div class="syd"><span>📒 比價</span><b>${cnt('price',p)}</b></div>${HUB?'':full('now','🔄 現在同步一次')}${full('again','📋 再複製一次配對碼','ghost')}${full('new','📱 我換手機了','ghost')}${full('stop','停止同步','plain')}<p class="synt">照片不會同步，只留在原本那邊。每個工具打開時，會自己跟另一邊對一次。</p>`)},
+ more(){const a=local('split')||[],p=local('price')||[];sheet('我的同步',`<div class="syd"><span>🧳 旅遊分帳</span><b>${cnt('split',a)}</b></div><div class="syd"><span>📒 比價</span><b>${cnt('price',p)}</b></div>${(n=>n?`<div class="syd"><span>🛒 想買清單</span><b>${n} 樣</b></div>`:'')((lList()||[]).reduce((n,l)=>n+l.it.length,0))}${HUB?'':full('now','🔄 現在同步一次')}${full('again','📋 再複製一次配對碼','ghost')}${full('new','📱 我換手機了','ghost')}${full('stop','停止同步','plain')}<p class="synt">照片不會同步，只留在原本那邊。每個工具打開時，會自己跟另一邊對一次。</p>`)},
  async now(){say('同步中…');await run();say(S1==='ok'?'✓ 已經是最新的了':'還沒成功，等一下會自動再試。')},
  async again(){if(await copy(link(st().s)))copied();else sheet('長按下面的文字複製',`<textarea class="syp" readonly rows="3">${E(link(st().s))}</textarea>`)},
  new(){sheet('換手機怎麼找回來？',step(1,'用新手機打開 LINE','找到你傳給自己的配對碼')+step(2,'點那則訊息的連結','旅遊分帳和比價的紀錄都會回來')+`<p class="synt">⚠️ 配對碼不見了，我們也沒辦法幫你找回來，所以記得先傳給自己。</p>${full('line','📤 把配對碼傳給自己')}`)},
  stop(){sheet('要停止同步嗎？',`<p>這裡的紀錄都會留著，但之後記的，另一邊就看不到了。</p>${full('close','繼續同步')}${full('off','只有這裡停止','ghost')}${full('del','全部停止，並刪掉雲端的紀錄','plain')}`)},
  off(){leave();draw();sheet('已經停止同步',`<p>這裡的紀錄都還在。想再同步時，貼上配對碼就好。</p>${full('close','知道了')}`)},
- async del(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='確定刪掉？再按一次';return}b.disabled=true;say('正在刪掉…');try{const s=st();for(const k of ['price','split']){const id=await idOf('sy:'+k,s.s);for(let n=0;n<4;n++){const d=await get('sync',id,true);if(!d)break;try{await put('sync',id,'',d.u);break}catch(e){if(e.c!=='conf'||n===3)throw e}}}leave();draw();sheet('刪好了',`<p>雲端的紀錄已經刪掉，這裡的都還在。另一邊下次打開時，也會自動停止同步。</p>${full('close','知道了')}`)}catch(e){b.disabled=false;say(WHY(e))}},
+ async del(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='確定刪掉？再按一次';return}b.disabled=true;say('正在刪掉…');try{const s=st();for(const k of ['price','split','list']){const id=await idOf('sy:'+k,s.s);for(let n=0;n<4;n++){const d=await get('sync',id,true);if(!d)break;try{await put('sync',id,'',d.u);break}catch(e){if(e.c!=='conf'||n===3)throw e}}}leave();draw();sheet('刪好了',`<p>雲端的紀錄已經刪掉，這裡的都還在。另一邊下次打開時，也會自動停止同步。</p>${full('close','知道了')}`)}catch(e){b.disabled=false;say(WHY(e))}},
  nox(){js(q('syn').dataset.m==='b'?'twtools:syx2':'twtools:syx',1);q('syn').hidden=true}};
 async function gotCode(t,ln){const s=codeIn(t);if(!s){say('這不是配對碼。請到另一邊的「我的同步」，再複製一次。');return}const c=st();if(c&&c.s===s){sheet('已經同步了',`<p>這裡早就用這組配對碼了，紀錄會自動一樣。</p>${full('close','知道了')}`);run();return}
  if(q('syo').hidden)sheet('正在找你的紀錄…','<p>請等一下。</p>');say('正在找你的紀錄…');try{const o={};for(const k of ALL){const d=await get('sync',await idOf('sy:'+k,s));if(d&&d.v)o[k]=canon(k,JSON.parse(await open_('sy:'+k,s,d.v)))||[]}if(!o.split&&!o.price){sheet('找不到這組配對碼的紀錄',`<p>可能是沒有複製完整，或是已經按過「刪掉雲端的紀錄」。請到另一邊再複製一次。</p>${full('close','知道了')}`);return}
   pend=s;pd={ln:!!ln,o:!!(o[OT]&&o[OT].length)};const L={split:local('split')||[],price:local('price')||[]},box=f=>f('split')+'<br>'+f('price');sheet('找到你的紀錄了',`<div class="syg"><div><b>這裡</b>${box(k=>cnt(k,L[k]))}</div><span>＋</span><div><b>另一邊</b>${box(k=>cnt(k,o[k]||[]))}</div></div><p>按下面的按鈕，兩邊會合在一起，都會留著，不會少。</p>${c?'<p class="syw">這裡已經有另一組配對碼，按下去會改用新的這組。</p>':''}${full('join','合在一起')}${full('close','先不要','plain')}`)}catch(e){say(WHY(e))}}
 document.addEventListener('click',e=>{if(e.target.id==='syo'){shut();return}const b=e.target.closest('[data-sy]');if(b)G[b.dataset.sy](b)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!q('syo').hidden){e.stopPropagation();shut()}},true);document.addEventListener('input',e=>{if(e.target.id==='syp'&&codeIn(e.target.value))gotCode(e.target.value)});
 const hash=()=>{const m=location.hash.match(/^#y=([\w-]{16})$/);if(!m)return;try{history.replaceState(null,'',location.pathname)}catch(_){}gotCode(m[1],1)};addEventListener('hashchange',hash);
-let TOOL={};return {init(t){TOOL=t;draw();hash();if(st())run()},on:()=>!!st(),paste:()=>G.how(),start:()=>G.start(),copyHome:async b=>{try{await make();return await copy(link(st().s))}catch(e){return false}},link:()=>st()&&link(st().s),sent(){const x=st();if(x&&!x.sent){x.sent=1;js('twtools:sy',x);draw()}},codeIn,gotCode,shortPut,shortGet,run,st}})();
+let TOOL={};return {init(t){TOOL=t;draw();hash();if(st())run()},on:()=>!!st(),paste:()=>G.how(),start:()=>G.start(),copyHome:async b=>{try{await make();return await copy(link(st().s))}catch(e){return false}},link:()=>st()&&link(st().s),sent(){const x=st();if(x&&!x.sent){x.sent=1;js('twtools:sy',x);draw()}},codeIn,gotCode,cList,shortPut,shortGet,run,st}})();
 
-SY.init({});</script><script>/*v63*/(function(){var V='efa00d66',P='sync.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
+SY.init({});</script><script>/*v63*/(function(){var V='088c66ec',P='sync.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
 ['pointerdown','keydown','input'].forEach(function(e){addEventListener(e,function(){T=1},{capture:true,passive:true})});
 function go(v){try{sessionStorage.setItem('twtools:ver',P+v)}catch(e){}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}
 function bar(v){if(B)return;B=1;var b=document.createElement('button');b.type='button';b.id='newv';b.innerHTML='✨ 有新版本，<u>點這裡更新</u>';b.onclick=function(){b.disabled=true;b.textContent='更新中…';go(v)};document.body.appendChild(b)}
