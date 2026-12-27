@@ -510,6 +510,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v62_tools.py"
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v65_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v66_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v64_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v67_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v63_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v12_tools.py"),encoding="utf-8").read())
 
@@ -596,7 +597,7 @@ def build():
         rel = "".join(f'<li><a href="{o["slug"]}.html" style="--rt:{TH.get(o["slug"],("#0f7a5a","#e3f2ea"))[0]};--rt-soft:{TH.get(o["slug"],("#0f7a5a","#e3f2ea"))[1]}"><span class="ri">{ICONS.get(o["slug"],"")}</span>{o["name"]}</a></li>' for o in others)
         share_url = urllib.parse.quote(SITE_URL.rstrip("/") + "/" + t["slug"] + ".html", safe="")
         inner = f"""<div class="crumb"><a href="index.html">全部工具</a> › {t['name']}</div><div class="pagehead"><div class="ico">{ICONS.get(t['slug'],'')}</div><div><h1>{t['name']}</h1><div class="ptags">{''.join('<span>'+x+'</span>' for x in globals().get('PTAGS',{}).get(t['slug'],[]))}</div></div></div><p class="lead">{t['desc']}</p>
-<div class="card">{t['body']}<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（{"沒開多人共編時，只存在你自己的手機或電腦裡" if t["slug"]=="split" else "只存在你自己的手機或電腦裡"}）。</p>
+<div class="card">{t['body']}<p class="autonote">輸入後會自動計算，下次打開也會記得你填的數字（{"沒開多人共編或同步時，只存在你自己的手機或電腦裡" if t["slug"]=="split" else "只存在你自己的手機或電腦裡"}）。</p>
 <div class="share"><a class="line" href="https://social-plugins.line.me/lineit/share?url={share_url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.8-3.4 7.9-5.8C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>用 LINE 分享給朋友</a><button type="button" class="copy" onclick="copyLink(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>複製連結</span></button></div></div>
 {feedback_box(t['name'])}
 {AD}
