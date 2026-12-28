@@ -52,9 +52,10 @@ _ord = "split unit-price leave-2027 overtime installment electricity severance r
 CARDS = [next(c for c in CARDS if f'href="{o}.html"' in c) for o in _ord]
 assert len(CARDS) == len(TOOLS) == len(set(_ord))   # 以後新增工具，也要幫它做一張大卡片
 # 最近更新：最新的放最上面；改了內容就把 NEWS_ID 換一個字，看過的人才會再看到通知
-NEWS_ID = "2026-12-28c"
-NEWS_BAR = "比價計算器改名叫「比價筆記」了"
+NEWS_ID = "2026-12-28d"
+NEWS_BAR = "比價筆記變簡單了，打名稱和價格就能記"
 NEWS = [
+ ("12/28", "unit-price", "比價筆記變簡單了", "記價格只要打名稱和多少錢，容量和店家之後再點。拍照也能點包裝上的重量，直接幫你填。"),
  ("12/28", "unit-price", "日本標價選完稅，馬上看到付多少", "點含稅或未稅，下面就寫店裡付多少日圓、大約多少台幣。想買清單打完名稱，也可以直接記價格了。"),
  ("12/28", "unit-price", "網購截圖填錯了，點照片就能換價格", "點一下照片放大，再點你要的價格。也修好打字時格子被鍵盤擋住的問題。"),
  ("12/28", "unit-price", "比價計算器改名叫「比價筆記」了", "現在能記價格、列想買清單，不只是算一次就關掉，所以換個名字。用法一樣，你記過的都還在。"),
