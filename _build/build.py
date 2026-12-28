@@ -518,6 +518,8 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v71_tools.py"
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v72_noshare.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v73_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v75_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v76_tools.py"),encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v77_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v63_tools.py"),encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"v12_tools.py"),encoding="utf-8").read())
 
