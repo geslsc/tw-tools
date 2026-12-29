@@ -25,7 +25,7 @@ S56["script"] = S56["script"].rstrip("\n") + "\n" + _ui87
 _o87 = ".smp #rgs,.smp #rsc,.smp #rql,.smp #rqp,.smp #rvq,.smp #rdl,.smp #rpv,.smp .sto,.smp .two2,.smp #rev,.smp label[for=rev],.smp .btl,"
 assert CSS.count(_o87) == 1; CSS = CSS.replace(_o87, "")
 CSS += """
-.pbs .full,.nvq .full,#cmc .cmb{display:block;width:100%}#pbk{padding:0 13px;font-weight:600;white-space:nowrap}.pbh h2{flex:1}.nvb .wbk{display:none}.pbs button.dg{color:#a3261c;background:#fdeceb}.pbs .full.dg{background:#b3261e;color:#fff}
+.pbs button.full,.nvq button.full{display:block;width:100%}.pbs a.full{width:100%}#pbk{padding:0 13px;font-weight:600;white-space:nowrap}.pbh h2{flex:1}.nvb .wbk{display:none}.pbs button.dg{color:#a3261c;background:#fdeceb}.pbs .full.dg{background:#b3261e;color:#fff}
 .nvq{position:fixed;inset:0;background:rgba(10,20,15,.5);z-index:90;display:grid;place-items:center;padding:20px}.nvq>div{background:#fff;color:#1b2b25;border-radius:20px;padding:20px;width:100%;max-width:360px}.nvq b{font-size:20px}.nvq p{margin:4px 0 12px}.nvq .full{margin-top:8px;min-height:50px}
 #unt{position:fixed;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:480px;margin:auto;z-index:420;background:#17231d;color:#fff;border-radius:16px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 5px 18px rgba(0,0,0,.3);font-size:16px}#unt[hidden]{display:none}#unt span{flex:1;overflow-wrap:anywhere}#unt button{background:#ffd466;color:#2a2000;font-weight:700;min-height:44px;padding:0 16px;border-radius:12px;flex:none}
 .unb{background:none!important;color:#fff!important;text-decoration:underline;font-size:15px!important;font-weight:400;padding:4px 2px!important;min-height:40px!important}

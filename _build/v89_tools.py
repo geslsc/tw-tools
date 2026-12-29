@@ -16,3 +16,9 @@ def post36():
         if f.endswith(".html"):
             p = os.path.join(OUT, f); s = open(p, encoding="utf-8").read()
             if "比價群組" in s and f != "test-list.html": open(p, "w", encoding="utf-8").write(s.replace("比價群組", "同類排行"))
+# 同類排行：說明跟名字對得上
+def rep89(a, b, n=1):
+    assert S56["script"].count(a) == n, (S56["script"].count(a), a[:90]); S56["script"] = S56["script"].replace(a, b)
+rep89("同一種東西，看哪一家最便宜。</p>", "同一類的東西，看哪個最划算。</p>")
+art71("<h2>比價群組：同一種東西，哪個牌子、哪一家最便宜</h2>", "<h2>同類排行：同一類的東西，哪個牌子最划算</h2>")
+art71("<b>自動整理</b>：同一種東西記了 2 樣以上", "<b>自動整理</b>：同一類的東西記了 2 樣以上")
