@@ -1,11 +1,11 @@
 # v71：想買清單跟著「我的同步」和備份走
 def rep71(a, b, n=1):
     assert S56["script"].count(a) == n, (S56["script"].count(a), a[:90]); S56["script"] = S56["script"].replace(a, b)
-rep71("gp:r.gp===1||r.gp===2?r.gp:0,t:+r.t}))}", "gp:r.gp===1||r.gp===2?r.gp:0,t:+r.t,...(/^w[\\w]{1,24}$/.test(r.li)&&/^i[\\w]{1,24}$/.test(r.wi)?{li:r.li,wi:r.wi}:{})}))}")
+rep71("gp:r.gp===1||r.gp===2?r.gp:0,t:+r.t}))}", "gp:r.gp===1||r.gp===2?r.gp:0,t:+r.t,...(/^w[\\w]{1,24}$/.test(r.li)&&/^i[\\w]{1,24}$/.test(r.wi)?{li:r.li,wi:r.wi,...(r.w?{w:s(r.w,10)}:{})}:{})}))}")
 rep71("'dr','gp','twd','base','cnt'],BD=", "'dr','gp','twd','base','cnt','li','wi'],BD=")
 rep71("const u=new TextEncoder().encode(rows.join('\\n'));let c='3'", "const wl=SY.cList(WL)||[],u=new TextEncoder().encode(rows.join('\\n')+(wl.length?'\\n\\u0001'+JSON.stringify(wl):''));let c='3'")
 rep71("function readB(s){let t=0;", "function readB(s0){const z=s0.split('\\n\\u0001'),s=z[0];let wl=[];if(z[1])try{wl=SY.cList(JSON.parse(z[1]))||[]}catch(_){}return Object.assign(s?readR(s):[],{wl})}\nfunction readR(s){let t=0;")
-rep71("async function sendMe(){if(!H.some(r=>r.n||r.p))", "const wCnt=w=>(w||[]).reduce((n,l)=>n+l.it.length,0);\n// 放回清單：同名的清單合在一起，已經有的東西不重複\nfunction impW(w,dry){let n=0;(w||[]).forEach(l=>{let o=WL.find(x=>x.id===l.id)||WL.find(x=>nkey(x.n)===nkey(l.n));const has=new Set(o?o.it.map(i=>nkey(i.n)):[]),add=l.it.filter(i=>!has.has(nkey(i.n))&&has.add(nkey(i.n)));n+=add.length;if(dry||!add.length)return;if(!o){o={id:l.id,n:l.n,it:[]};WL.push(o)}const ids=new Set(o.it.map(i=>i.id));o.it.push(...add.map(i=>ids.has(i.id)?{...i,id:'i'+nid()}:i))});if(!dry&&n){wsv();drawHist()}return n}\nasync function sendMe(){if(!H.some(r=>r.n||r.p)&&!wCnt(WL))")
+rep71("async function sendMe(){if(!H.some(r=>r.n||r.p))", "const wCnt=w=>(w||[]).reduce((n,l)=>n+l.it.length,0);\n// 放回清單：同名的清單合在一起，已經有的東西不重複\nfunction impW(w,dry){let n=0;(w||[]).forEach(l=>{if(l.sid){if(WL.some(x=>x.sid===l.sid))return;n++;if(!dry)WL.push({...l,id:WL.some(x=>x.id===l.id)?'w'+nid():l.id,m:[l.me],it:[],sn:Date.now()});return}let o=WL.find(x=>x.id===l.id)||WL.find(x=>nkey(x.n)===nkey(l.n));const has=new Set(o?o.it.map(i=>nkey(i.n)):[]),add=l.it.filter(i=>!has.has(nkey(i.n))&&has.add(nkey(i.n)));n+=add.length;if(dry||!add.length)return;if(!o){o={id:l.id,n:l.n,it:[]};WL.push(o)}const ids=new Set(o.it.map(i=>i.id));o.it.push(...add.map(i=>ids.has(i.id)?{...i,id:'i'+nid()}:i))});if(!dry&&n){wsv();drawHist();wAll()}return n}\nasync function sendMe(){if(!H.some(r=>r.n||r.p)&&!wCnt(WL))")
 rep71("JSON.stringify({tool:'twtools-price',v:1,H,lrn:S.lrn||{}})", "JSON.stringify({tool:'twtools-price',v:1,H,WL:SY.cList(WL),lrn:S.lrn||{}})", 2)
 rep71("const n=impH(j.H);$('bkmsg').textContent=impT(n,j.H.length)", "const wn=impW(SY.cList(j.WL||[])),n=impH(j.H)+wn;$('bkmsg').textContent=impT(n,j.H.length+wn)")
 rep71("$('bkout').onclick=()=>{if(!H.length)", "$('bkout').onclick=()=>{if(!H.length&&!wCnt(WL))")
@@ -16,7 +16,7 @@ rep71("n=impH(l);window._in=null;", "wn=impW(l.wl),n=impH(l)+wn;window._in=null;
 rep71("$('bkmsg').textContent=impT(n,l.length);tbGo('p');", "$('bkmsg').textContent=impT(n,l.length+wn);tbGo(l.length?'p':'w');")
 rep71("個群組`:''}嗎？`", "個群組`:''}嗎？`") if 0 else None
 rep71("…共 ${gs.length} 個`:''}\\n`:''}\\n👇", "…共 ${gs.length} 個`:''}\\n`:''}${wCnt(WL)?`\\n🛒 想買清單：${wCnt(WL)} 樣\\n`:''}\\n👇")
-rep71("SY.init({clean,", "SY.init({clean,\n applyL(M){const o=new Map(WL.map(l=>[l.id,l]));WL=M.map(l=>({...(o.get(l.id)||{}),...l})).concat(WL.filter(l=>l.sid));if(!WL.length)WL=[{id:'w0',n:'想買的東西',it:[]}];wsv();drawHist();if(!$('pbo').hidden&&!QX&&wCur&&wCur.length<3&&!$('pbb').querySelector('input:focus')){const l=wL(wCur[0]);if(!l)pbClose();else if(wCur[1])openWi(wCur[0],wCur[1]);else openWl(l.id,1)}},")
+rep71("SY.init({clean,", "SY.init({clean,\n applyL(M,k){const mm=new Map(M.map(l=>[l.id,l])),out=[],mk=(l,o)=>l.sid?{m:[l.me],it:[],sn:Date.now(),...(o||{}),id:l.id,sid:l.sid,me:l.me,own:l.own,n:l.n}:{...(o||{}),...l};WL.forEach(l=>{if(mm.has(l.id)){out.push(mk(mm.get(l.id),l));mm.delete(l.id)}else if(!!l.sid!==(k==='shl'))out.push(l)});mm.forEach(l=>out.push(mk(l)));WL=out;wAll();if(!WL.length)WL=[{id:'w0',n:'想買的東西',it:[]}];wsv();drawHist();if(!$('pbo').hidden&&!QX&&wCur&&wCur.length<3&&!$('pbb').querySelector('input:focus')){const l=wL(wCur[0]);if(!l)pbClose();else if(wCur[1])openWi(wCur[0],wCur[1]);else openWl(l.id,1)}},")
 
 def art71(a, b):
     assert S56["article"].count(a) == 1, (S56["article"].count(a), a); S56["article"] = S56["article"].replace(a, b)

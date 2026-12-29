@@ -19,7 +19,7 @@ rep73("until:x.until||'',sc:S.sc||'',t:Date.now()};rec.pid", "until:x.until||'',
 rep73("&&o.pid===rec.pid&&o.img===rec.img)return;H[j]=rec", "&&o.pid===rec.pid&&o.img===rec.img&&txK(o)===txK(rec))return;H[j]=rec")
 rep73("||(o.v||'')!==(x.v||''))){x.id=nid()", "||(o.v||'')!==(x.v||'')||txK(o)!==txK(x))){x.id=nid()")
 rep73("gp:r.gp===1||r.gp===2?r.gp:0,t:+r.t,", "gp:r.gp===1||r.gp===2?r.gp:0,t:+r.t,...(+r.tx||+r.rf?{tx:+r.tx?1:0,tr:r.tr==='f'?'f':'g',rf:+r.rf?1:0,rv:s(String(r.rv||''),9).replace(/[^\\d.]/g,''),ru:r.ru==='$'?'$':'',py:bnum(r.py)}:{}),")
-rep73("'cnt','li','wi'],BD=", "'cnt','li','wi','tx','tr','rf','rv','ru','py'],BD=")
+rep73("'cnt','li','wi'],BD=", "'cnt','li','wi','tx','tr','rf','rv','ru','py','w'],BD=")
 rep73("'dr','t','fr','kd','gp','ev','bt'];", "'dr','t','fr','kd','gp','ev','bt','tx','tr','rf','rv','ru','py'];")
 rep73("tagR0=r=>gone(r)?", "txG=r=>r.rf?'<span class=\"tg tx\">🧾 退稅後</span> ':'',tagR0=r=>txG(r)+(gone(r)?")
 rep73("'<span class=\"tg ok\">有促銷</span>'):'';", "'<span class=\"tg ok\">有促銷</span>'):'');")
