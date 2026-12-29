@@ -3,7 +3,7 @@ def rep104(a, b, n=1):
     assert S56["script"].count(a) == n, (S56["script"].count(a), a[:90]); S56["script"] = S56["script"].replace(a, b)
 _k = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "v104_kd.js"), encoding="utf-8").read()
 rep104("// 一類一類收起來，點開才看得到", _k + "// 一類一類收起來，點開才看得到")
-rep104("return k?(KD.find(d=>d[2].test(k))||[])[1]||'':''}", "return k?kdR(k):''}")
+rep104("return k?(KD.find(d=>d[2].test(k))||[])[1]||'':''}", "return k?kdR(k,nk(n).trim()):''}")
 S56["script"] = S56["script"].rstrip("\n") + "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "v104_ui.js"), encoding="utf-8").read()
 CSS += """
 .dmr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;font-size:15px}.dmr button,.qdm{min-height:44px;margin:0;padding:0 14px;border-radius:99px;background:#fff;border:1.5px dashed #c9a24a;color:#5c4300;font-size:15px;font-weight:700}.dmc .gpb+.gpb{margin-top:8px}

@@ -1,0 +1,8 @@
+// ---------- 還沒填完的：每一筆旁邊、點進去、全部，都能刪掉，也能復原
+function dfDel(ids){const n=ids.length;delRec(ids,n>1?`${n} 筆還沒填完的都刪掉了`:'刪掉了',()=>drawHist());drawHist()}
+{const d=drawHist;drawHist=function(){d();const e=$('drafts');if(!e)return;e.querySelectorAll('.pc.dr[data-ed]').forEach(b=>{if(b.parentElement.classList.contains('drw'))return;const w=document.createElement('div'),n=(b.querySelector('b')||{}).textContent||'';w.className='drw';b.replaceWith(w);w.append(b);w.insertAdjacentHTML('beforeend',`<button type="button" class="drx" data-dfx="${b.dataset.ed}" aria-label="刪掉這筆還沒填完的${esc(n?'：'+n:'')}">🗑<small>刪除</small></button>`)});
+ if(e.querySelectorAll('.drw').length>1&&!e.querySelector('[data-dfa]'))e.insertAdjacentHTML('beforeend','<button type="button" class="full plain" data-dfa="1">🗑 這些都不要了，全部刪掉</button>')}}
+document.addEventListener('click',e=>{const x=e.target.closest('[data-dfx]');if(x){dfDel([x.dataset.dfx]);return}const a=e.target.closest('[data-dfa]');if(a){if(!a.dataset.sure){a.dataset.sure=1;a.textContent=`確定 ${H.filter(r=>r.dr).length} 筆全部刪掉？再按一次`;setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.textContent='🗑 這些都不要了，全部刪掉'}},5000);return}dfDel(H.filter(r=>r.dr).map(r=>r.id));return}
+ if(e.target.id==='rdx'){const x=QX;if(!x)return;const id=x.id;if(PQ&&PQ.ids[PQ.i]===id){PQ.ids.splice(PQ.i,1);PQ.i--;QX=null;dfDel([id]);if(PQ.ids.length)pqNext();else{PQ=null;pbClose()}return}QX=null;pbClose();dfDel([id])}});
+{const o=openRec;openRec=function(r,p){o(r,p);const x=QX,k=$('rok2');if(!x||!x.dr||x.nu||x.ms||!k||$('rdx')||!H.some(h=>h.id===x.id))return;k.closest('.sgo').insertAdjacentHTML('beforeend','<button type="button" class="full plain" id="rdx">🗑 不要了，刪掉這筆</button>')}}
+drawHist();

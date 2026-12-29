@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/sync.html">
 <meta property="og:title" content="我的同步｜換手機、桌面圖示，紀錄都一樣"><meta property="og:description" content="旅遊分帳和比價記過的東西，在網頁、手機桌面圖示和新手機上都看得到同一份。配對一次就好，不用註冊。"><meta property="og:type" content="website">
 <meta property="og:image" content="https://geslsc.github.io/tw-tools/og-home.png"><!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=81ef826d">
+<link rel="stylesheet" href="style.css?v=af7dcbb2">
 </head><body class="th-sync">
 <header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
 <main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 我的同步</div><div class="pagehead"><div class="ico" style="font-size:26px">🔄</div><div><h1>我的同步</h1><div class="ptags"><span>🧳 旅遊分帳</span><span>📒 比價</span><span>🙌 不用註冊</span></div></div></div>
@@ -163,7 +163,7 @@ document.addEventListener('click',e=>{if(e.target.id==='syo'){shut();return}cons
 const hash=()=>{const m=location.hash.match(/^#y=([\w-]{16})$/);if(!m)return;try{history.replaceState(null,'',location.pathname)}catch(_){}gotCode(m[1],1)};addEventListener('hashchange',hash);
 let TOOL={};return {init(t){TOOL=t;draw();hash();if(st())run()},on:()=>!!st(),paste:()=>G.how(),start:()=>G.start(),copyHome:async b=>{try{await make();return await copy(link(st().s))}catch(e){return false}},link:()=>st()&&link(st().s),sent(){const x=st();if(x&&!x.sent){x.sent=1;js('twtools:sy',x);draw()}},codeIn,gotCode,cList,newS,cs:o=>cs(o),m3:(...a)=>m3(...a),shU,shGet,shPut,shortPut,shortGet,run,st}})();
 
-SY.init({});</script><script>/*v63*/(function(){var V='7a112ce2',P='sync.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
+SY.init({});</script><script>/*v63*/(function(){var V='5033402c',P='sync.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
 ['pointerdown','keydown','input'].forEach(function(e){addEventListener(e,function(){T=1},{capture:true,passive:true})});
 function go(v){try{sessionStorage.setItem('twtools:ver',P+v)}catch(e){}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}
 function bar(v){if(B)return;B=1;var b=document.createElement('button');b.type='button';b.id='newv';b.innerHTML='✨ 有新版本，<u>點這裡更新</u>';b.onclick=function(){b.disabled=true;b.textContent='更新中…';go(v)};document.body.appendChild(b)}
