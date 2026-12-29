@@ -15,7 +15,7 @@ def post36():
     _p62(); vs = {}
     for f in sorted(_gl.glob(os.path.join(OUT, "*.html"))):
         n = os.path.basename(f)
-        if n in ("b.html", "trip.html"): continue
+        if n in ("b.html", "s.html", "trip.html"): continue
         s = open(f, encoding="utf-8").read(); assert s.count("</body>") >= 1, n
         v = _hl.md5((s + _VJS).encode()).hexdigest()[:8]; vs[n] = v
         i = s.rindex("</body>"); s = s[:i] + _VJS.replace("@@", v).replace("@P@", n) + s[i:]
