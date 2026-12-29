@@ -5,15 +5,15 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/leave-2027.html">
 <meta property="og:title" content="2027 春節請 2 天，休 11 天"><meta property="og:description" content="填你有幾天假，就幫你排怎麼請可以連休最多天。點開就能用，不用下載。"><meta property="og:image" content="https://geslsc.github.io/tw-tools/og-leave.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://geslsc.github.io/tw-tools/leave-2027.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=c3a129a4"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2027 請假攻略", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "依人事總處公布的 2027（民國 116 年）行事曆，輸入你想用的特休天數，自動排出全年最划算的請假方案：請幾天、能連休幾天、從哪天休到哪天。"}</script>
+<link rel="stylesheet" href="style.css?v=35e91c07"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2027 請假攻略", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "依人事總處公布的 2027（民國 116 年）行事曆，輸入你想用的特休天數，自動排出全年最划算的請假方案：請幾天、能連休幾天、從哪天休到哪天。"}</script>
 <link rel="manifest" href="leave.webmanifest">
 <link rel="apple-touch-icon" href="leave-180.png">
 <meta name="apple-mobile-web-app-title" content="請假">
 <meta name="apple-mobile-web-app-capable" content="yes">
 </head><body class="th-leave-2027">
-<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav class="tnav"><button type="button" class="bell" id="tnl" aria-label="最近更新">🔔<span> 更新</span></button><a href="index.html">全部工具</a></nav></div></header>
 <main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 2027 請假攻略</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 15l2 2 4-4"/></svg></div><div><h1>2027 請假攻略</h1><div class="ptags"><span>🗓️ 2027 最新行事曆</span><span>🏖️ 連假怎麼請</span><span>📲 一鍵加入行事曆</span></div></div></div><p class="lead">依人事總處公布的 2027（民國 116 年）行事曆，輸入你想用的特休天數，自動排出全年最划算的請假方案：請幾天、能連休幾天、從哪天休到哪天。</p>
-<div class="card">
+<button type="button" class="nbar" id="tnb" hidden><span class="nt">NEW</span><span>請假天數可以選更多</span><i>看更新 ›</i></button><div class="card">
 <div class="row">
  <div><label for="k">想請幾天假</label><select id="k"><option value="1">1 天</option><option value="2" selected>2 天</option><option value="3">3 天</option><option value="4">4 天</option><option value="5">5 天</option><option value="6">6 天</option><option value="7">7 天</option><option value="8">8 天</option><option value="9">9 天</option><option value="10">10 天</option><option value="11">11 天</option><option value="12">12 天</option><option value="13">13 天</option><option value="14">14 天</option><option value="15">15 天</option><option value="20">20 天</option><option value="30">30 天</option></select></div>
  <div><label for="mon">月份</label><select id="mon"><option value="0">全年</option>
@@ -175,7 +175,12 @@ card.querySelectorAll('label[for]').forEach(l=>{const m=l.textContent.trim().mat
 deco(card);let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco(card)})}).observe(card,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<script>/*v63*/(function(){var V='bddb51ef',P='leave-2027.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
+<div class="nwrap" id="tnw" hidden><div class="nsheet" role="dialog" aria-modal="true" aria-labelledby="tnh"><div class="nhd"><h2 id="tnh">🔔 最近更新</h2><button type="button" id="tnx" aria-label="關閉">✕</button></div><div class="nw th-leave-2027"><span><small>12/22</small><b>請假天數可以選更多</b><span>最多能排到請 30 天。</span></span></div></div></div>
+<script>/*v90*/(function(){var $=function(i){return document.getElementById(i)},g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},w=function(k,v){try{localStorage.setItem(k,v)}catch(e){}},K='twtools:nw:leave-2027',V='77936089',D='',l=null,o=g(K),d=D&&g(D),old=o!==null||d&&d.length>4,seen=o===V||g('twtools:news')==='2026-12-29a';
+if(!seen&&!old){if(D)w(K,V);seen=true}if(!seen){$('tnb').hidden=false;$('tnl').insertAdjacentHTML('beforeend','<i class="rd"></i>')}
+function done(){w(K,V);$('tnb').hidden=true;var r=$('tnl').querySelector('.rd');if(r)r.remove()}
+function op(){l=document.activeElement;$('tnw').hidden=false;document.body.style.overflow='hidden';done();$('tnx').focus()}function cl(){$('tnw').hidden=true;document.body.style.overflow='';if(l&&l.offsetParent)l.focus()}
+$('tnl').onclick=$('tnb').onclick=op;$('tnx').onclick=cl;$('tnw').onclick=function(e){if(e.target===this)cl()};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('tnw').hidden)cl()})})()</script><script>/*v63*/(function(){var V='6170311b',P='leave-2027.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
 ['pointerdown','keydown','input'].forEach(function(e){addEventListener(e,function(){T=1},{capture:true,passive:true})});
 function go(v){try{sessionStorage.setItem('twtools:ver',P+v)}catch(e){}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}
 function bar(v){if(B)return;B=1;var b=document.createElement('button');b.type='button';b.id='newv';b.innerHTML='✨ 有新版本，<u>點這裡更新</u>';b.onclick=function(){b.disabled=true;b.textContent='更新中…';go(v)};document.body.appendChild(b)}

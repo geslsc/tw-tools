@@ -491,6 +491,8 @@ body.first #upapp>*:not(#hi):not(.pbo):not(.ocrm):not(.snap){display:none!import
 
 .snap #snpic{display:none!important}.snap .cam,.snap #snadd{flex:1!important;font-size:17.5px}
 #rkd{margin:7px 0 0;font-size:15px;color:#0b5f45;line-height:1.5}#rkd:empty{display:none}
+
+.tnav{display:flex;align-items:center;gap:12px}.tnav .bell{white-space:nowrap}#tnb[hidden],#tnw[hidden]{display:none}#tnb{margin:0 0 12px}#tnw .nw{border-top:1px solid var(--line)}#tnw{z-index:60}.first #tnb{display:none}@media(max-width:374px){.tnav .bell span{display:none}}@media(max-width:374px){.tnav{gap:7px}.tnav .bell{padding:6px 9px}.tnav a{font-size:14px;white-space:nowrap;padding:0}.top:has(.tnav) .brand{font-size:16px;gap:7px}}
 #newv{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:60;margin:0 auto;max-width:420px;min-height:48px;background:#1b2b25;color:#fff;border:0;border-radius:14px;font-size:16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.28)}#newv u{color:#ffd98a;text-underline-offset:3px}
 
 /* ---- v12 介面美化 ---- */
