@@ -1,0 +1,24 @@
+name: 更新中油牌價
+on:
+  schedule:
+    - cron: "7 16-23 * * 0"     # 台灣週一 00:07～07:07，每小時（中油週一凌晨換新牌價）
+    - cron: "12 16,22 * * 1-6"  # 其他天 00:12、06:12
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: gas-price
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/gas_price.py gas-price.json
+      - name: 只提交 gas-price.json
+        run: |
+          git add gas-price.json
+          git diff --cached --quiet && exit 0
+          git config user.name "gas-price-bot"
+          git config user.email "noreply@github.com"
+          git commit -m "更新中油牌價" -- gas-price.json
+          git pull --rebase -q && git push -q
