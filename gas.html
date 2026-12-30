@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/gas.html">
 <meta property="og:title" content="一起開車出去玩，油錢怎麼分？"><meta property="og:description" content="油錢、過路費、停車費一起算，每個人出多少一目了然。點開就能用，不用下載。"><meta property="og:image" content="https://geslsc.github.io/tw-tools/og-gas.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://geslsc.github.io/tw-tools/gas.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=5056c521"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "油錢分攤計算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "開車出遊的油錢、過路費、停車費怎麼分？有加油收據就直接填金額，沒有就用里程估算，自動算出每人要付多少。一群人輪流付錢的話，可以改用旅遊分帳。"}</script>
+<link rel="stylesheet" href="style.css?v=9730da5a"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "油錢分攤計算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "開車出遊的油錢、過路費、停車費怎麼分？有加油收據就直接填金額，沒有就用里程估算，自動算出每人要付多少。一群人輪流付錢的話，可以改用旅遊分帳。"}</script>
 <link rel="manifest" href="gas.webmanifest">
 <link rel="apple-touch-icon" href="gas-180.png">
 <meta name="apple-mobile-web-app-title" content="油錢">
@@ -22,8 +22,8 @@
  </div><div id="gpbox" style="display:none"><b class="gpl">⛽ 加哪一種油？</b><div class="gpc" id="gpc"></div><label for="price">油價（元/公升）</label><input id="price" inputmode="decimal" placeholder="例如 32.7"><small class="hint" id="gph"></small>
 </div>
 <div class="row">
- <div><label for="toll">過路費（元）</label><input id="toll" inputmode="decimal" value="0"></div>
- <div><label for="park">停車費（元）</label><input id="park" inputmode="decimal" value="0"></div>
+ <div><label for="toll">過路費（元）</label><input id="toll" inputmode="decimal" placeholder="沒有就空著" data-opt></div>
+ <div><label for="park">停車費（元）</label><input id="park" inputmode="decimal" placeholder="沒有就空著" data-opt></div>
  <div><label for="ppl">分攤人數</label><input id="ppl" inputmode="numeric" value="4"></div>
 </div>
 <p><label class="check"><input type="checkbox" id="drv"> 駕駛不用付（辛苦費）</label></p>
@@ -53,7 +53,7 @@ fetch("https://script.google.com/macros/s/AKfycbxWDhtJjSw8HrhBXkIt3DxgMmFR1l8LR4
 <p>例如來回 300 公里、車子油耗 13 公里/公升、油價 30 元，油錢約為 300 ÷ 13 × 30 ≈ 692 元。</p>
 <h2>常見問題</h2>
 <h3>我的車油耗是多少？</h3><p>可以看儀表板的平均油耗，或用「加滿油 → 記下里程 → 下次加滿時看加了幾公升」的方法自己算：跑的公里數 ÷ 加的公升數。</p>
-<h3>油價要自己查嗎？</h3><p>不用。選 92、95、98 或柴油，就會自動帶入中油公告的牌價。中油通常週末公告，週一凌晨生效。我們每天自動檢查，畫面會寫最後檢查的時間；如果還沒更新到，也會提醒你。</p><h3>跟我加油的價格不一樣？</h3><p>台塑、其他加油站、自助加油或會員優惠，價格可能不同，直接改成你加的價格就好。油價資料來自台灣中油，在<a href="https://data.gov.tw/dataset/6339" target="_blank" rel="noopener">政府資料開放平臺</a>公開。</p>
+<h3>油價要自己查嗎？</h3><p>不用。按「用里程估算」，選 92、95、98 或柴油，就會自動帶入中油公告的牌價。中油通常週末公告，週一凌晨生效。我們每天自動檢查，畫面會寫最後檢查的時間；如果還沒更新到，也會提醒你。</p><h3>跟我加油的價格不一樣？</h3><p>台塑、其他加油站、自助加油或會員優惠，價格可能不同，直接改成你加的價格就好。油價資料來自台灣中油，在<a href="https://data.gov.tw/dataset/6339" target="_blank" rel="noopener">政府資料開放平臺</a>公開。</p><h3>沒有過路費、停車費怎麼辦？</h3><p>空著就好，會當成 0 元。改任何一格，下面的結果都會馬上跟著變。</p>
 <h3>駕駛要不要分攤？</h3><p>看大家約定。有些朋友會讓駕駛免付油錢當作辛苦費，人數欄位就填「乘客人數」即可。</p>
 </article>
 
@@ -149,7 +149,7 @@ try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.i
 const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
 const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
 let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));
-const run=()=>{save();const g=sig();if(g===last)return;if(typeof calc==='function'&&ready()){last=g;calc()}};
+const run=()=>{save();const g=sig();if(g===last)return;if(typeof calc==='function'&&(ready()||last)){last=g;calc()}};
 els.forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
 card.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [id,v]=b.dataset.set.split('=');const el=document.getElementById(id);if(el){el.value=v;run()}}));
 if(typeof calc==='function'&&ready()){last=sig();calc()}
@@ -171,12 +171,12 @@ card.querySelectorAll('label[for]').forEach(l=>{const m=l.textContent.trim().mat
 deco(card);let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco(card)})}).observe(card,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<div class="nwrap" id="tnw" hidden><div class="nsheet" role="dialog" aria-modal="true" aria-labelledby="tnh"><div class="nhd"><h2 id="tnh">🔔 最近更新</h2><button type="button" id="tnx" aria-label="關閉">✕</button></div><div class="nw th-gas"><span><small>12/30</small><b>油價不用自己查了</b><span>用里程算油錢時，選 92、95、98 或柴油，就會帶入中油最新牌價。旅遊分帳用里程估算油錢，也會記下用的油價。</span></span></div></div></div>
-<script>/*v90*/(function(){var $=function(i){return document.getElementById(i)},g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},w=function(k,v){try{localStorage.setItem(k,v)}catch(e){}},K='twtools:nw:gas',V='90199040',D='',l=null,o=g(K),d=D&&g(D),old=o!==null||d&&d.length>4,seen=o===V||g('twtools:news')==='2026-12-30d';
+<div class="nwrap" id="tnw" hidden><div class="nsheet" role="dialog" aria-modal="true" aria-labelledby="tnh"><div class="nhd"><h2 id="tnh">🔔 最近更新</h2><button type="button" id="tnx" aria-label="關閉">✕</button></div><div class="nw th-gas"><span><small>12/30</small><b>油價不用自己查了</b><span>打開就看得到中油最新牌價，每天自動檢查。沒有收據時，選油種、填里程，就能算出每人分多少。</span></span></div></div></div>
+<script>/*v90*/(function(){var $=function(i){return document.getElementById(i)},g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},w=function(k,v){try{localStorage.setItem(k,v)}catch(e){}},K='twtools:nw:gas',V='90199040',D='',l=null,o=g(K),d=D&&g(D),old=o!==null||d&&d.length>4,seen=o===V||g('twtools:news')==='2026-12-30e';
 if(!seen&&!old){if(D)w(K,V);seen=true}if(!seen){$('tnb').hidden=false;$('tnl').insertAdjacentHTML('beforeend','<i class="rd"></i>')}
 function done(){w(K,V);$('tnb').hidden=true;var r=$('tnl').querySelector('.rd');if(r)r.remove()}
 function op(){l=document.activeElement;$('tnw').hidden=false;document.body.style.overflow='hidden';done();$('tnx').focus()}function cl(){$('tnw').hidden=true;document.body.style.overflow='';if(l&&l.offsetParent)l.focus()}
-$('tnl').onclick=$('tnb').onclick=op;$('tnx').onclick=cl;$('tnw').onclick=function(e){if(e.target===this)cl()};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('tnw').hidden)cl()})})()</script><script>/*v63*/(function(){var V='9c716781',P='gas.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
+$('tnl').onclick=$('tnb').onclick=op;$('tnx').onclick=cl;$('tnw').onclick=function(e){if(e.target===this)cl()};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('tnw').hidden)cl()})})()</script><script>/*v63*/(function(){var V='2361838f',P='gas.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
 ['pointerdown','keydown','input'].forEach(function(e){addEventListener(e,function(){T=1},{capture:true,passive:true})});
 function go(v){try{sessionStorage.setItem('twtools:ver',P+v)}catch(e){}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}
 function bar(v){if(B)return;B=1;var b=document.createElement('button');b.type='button';b.id='newv';b.innerHTML='✨ 有新版本，<u>點這裡更新</u>';b.onclick=function(){b.disabled=true;b.textContent='更新中…';go(v)};document.body.appendChild(b)}

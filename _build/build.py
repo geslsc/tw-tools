@@ -572,7 +572,7 @@ try{const s=JSON.parse(localStorage.getItem(key)||'{}');els.forEach(e=>{if(!(e.i
 const save=()=>{try{const s={};els.forEach(e=>s[e.id]=e.type==='checkbox'?e.checked:e.value);localStorage.setItem(key,JSON.stringify(s))}catch(_){}};
 const ready=()=>els.every(e=>e.type==='checkbox'||e.dataset.opt!==undefined||e.offsetParent===null||String(e.value).trim()!=='');
 let last='';const sig=()=>JSON.stringify(els.map(e=>e.type==='checkbox'?e.checked:e.value));
-const run=()=>{save();const g=sig();if(g===last)return;if(typeof calc==='function'&&ready()){last=g;calc()}};
+const run=()=>{save();const g=sig();if(g===last)return;if(typeof calc==='function'&&(ready()||last)){last=g;calc()}};
 els.forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
 card.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [id,v]=b.dataset.set.split('=');const el=document.getElementById(id);if(el){el.value=v;run()}}));
 if(typeof calc==='function'&&ready()){last=sig();calc()}
