@@ -24,3 +24,5 @@ CSS += """
 #vcmp.ckon #tip,#vcmp.ckon .wh .u,#vcmp.ckon #ugs,#vcmp.ckon #dd,#vcmp.ckon #additem,#vcmp.ckon #items,#vcmp.ckon #clritems,#vcmp.ckon #tzb,#vcmp.ckon #out,#vcmp.ckon #umsg,#vcmp.ckon .wh>.t{display:none!important}
 #clx{position:absolute;z-index:3;width:44px;height:44px;min-height:0;margin:0;padding:0;border:0;background:none;display:grid;place-items:center;touch-action:manipulation}#clx[hidden]{display:none}#clx i{width:24px;height:24px;border-radius:50%;background:#8a938e;color:#fff;font:700 14px/24px sans-serif;text-align:center}
 """
+# 抬頭跟其他工具一樣大，三個小標籤一直都在
+CSS = re.sub(r"\.has \.pagehead\{[^}]*\}|\.has \.pagehead \.ico\{[^}]*\}|body\.first \.pagehead\{[^}]*\}|body\.first \.pagehead \.ico\{[^}]*\}|body\.first \.pagehead \.ico svg\{[^}]*\}|body\.first \.pagehead h1\{[^}]*\}", "", CSS)
