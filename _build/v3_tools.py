@@ -129,7 +129,7 @@ tool("severance", "被資遣了怎麼辦", "資遣費、失業給付、待辦清
 <div class="step"><b>1</b>薪水</div>
 <div class="row">
  <div><label for="avg">平均月薪（元）</label><input id="avg" inputmode="decimal" placeholder="例如 42000"><small class="hint">薪水每月差不多就直接填月薪；有加班費、固定津貼的話，用最近 6 個月薪水總和 ÷ 6</small></div>
- <div><label for="ins">勞保／就保月投保薪資（元）</label><input id="ins" inputmode="decimal" placeholder="不知道可先空著" data-opt><small class="hint">看薪資單上的勞保投保級距；空著會用月薪估算（上限 45,800 元）</small></div>
+ <div><label for="ins">就保月投保薪資（元）</label><input id="ins" inputmode="decimal" placeholder="不知道可先空著" data-opt><small class="hint">看薪資單上的就保投保級距；空著會用月薪估算（2027 年起上限 50,600 元，月薪 48,201 元以上都算 50,600 元）</small></div>
 </div>
 <div class="step"><b>2</b>日期</div>
 <div class="row">
@@ -170,7 +170,7 @@ function calc(){const avg=num('avg'),s=parseDate($('s').value),nd=parseDate($('n
  // 預告工資
  const need=noticeDays(y,m),got=diffDays(nd,e),short=Math.max(0,need-got),noticePay=avg/30*short;
  // 失業給付
- let ins=num('ins');const insGuess=!ins;if(!ins)ins=Math.min(avg,45800);
+ let ins=num('ins');const insGuess=!ins;if(!ins)ins=e>=new Date(2027,0,1)?(avg>=48201?50600:avg):Math.min(avg,45800);
  const rate=0.6+0.1*Math.min(dep,2),months=age>=45?9:6,ui=Math.round(ins*rate),uiTotal=ui*months;
  const newLaw=e>=new Date(2027,0,1),wait=newLaw?7:14;
  const eligibleYear=(y*12+m)>=12;
@@ -215,14 +215,15 @@ function calc(){const avg=num('avg'),s=parseDate($('s').value),nd=parseDate($('n
 <tr><td>失業給付</td><td>政府</td><td>月投保薪資的 60%，扶養家人每人加 10%（最多加 20%）；最長 6 個月，45 歲以上最長 9 個月</td></tr>
 <tr><td>健保費補助</td><td>政府</td><td>領失業給付期間，本人和隨同加保眷屬自付的健保費全額補助</td></tr></table>
 <h2>2027 年失業給付新制</h2>
-<p>《就業保險法》修正案已在 2026 年 11 月三讀，預計 2027 年 1 月 1 日上路。和被資遣的人最有關的兩點：</p>
+<p>《就業保險法》修正案已在 2026 年 11 月三讀，2027 年 1 月 1 日起上路。和被資遣的人最有關的三點：</p>
 <ul><li><b>等待期縮短</b>：辦理求職登記後，原本要等 14 天沒有推介工作才開始給付，新制縮短為 7 天。</li>
-<li><b>投保薪資上限提高</b>：就保投保薪資將和勞保脫鉤，上限從 45,800 元提高到至少 5 萬元，高薪族失業給付會變多。實際級距以勞動部公告為準。</li></ul>
+<li><b>投保薪資上限提高</b>：就保投保薪資和勞保脫鉤，上限從 45,800 元提高到 50,600 元（勞動部 2026/12/30 公告），失業給付每月最多從 27,480 元變成 30,360 元。勞保的上限還是 45,800 元。失業給付是看離職前 6 個月的平均投保薪資，2027 年上半年離職的人，平均下來可能還沒到 50,600 元。</li>
+<li><b>提早就業獎助津貼提高</b>：提前找到工作，可領回還沒領的失業給付，比例從 50% 提高為 60%。</li></ul>
 <h2>常見問題</h2>
 <h3>公司叫我「自願離職」，可以嗎？</h3><p>如果是公司要你走，就不該寫自願離職。寫成自願離職會拿不到資遣費，也不能請領失業給付。不要隨便簽名，先向勞工局或 1955 專線諮詢。</p>
 <h3>領失業給付期間可以打工嗎？</h3><p>可以，但每月收入要申報。打工收入加上失業給付超過最低工資的部分，會從失業給付扣除。</p>
 <h3>提前找到工作，失業給付就沒了嗎？</h3><p>還沒領完就找到工作、並且穩定就業 3 個月以上，可以申請「提早就業獎助津貼」，領回一部分還沒領的失業給付。</p>
-<p class="sub">資料依據：勞動基準法第 16、17、38 條，勞工退休金條例第 12 條，就業保險法第 11、16、19-1 條，勞動部及勞保局公開資訊。</p>
+<p class="sub">資料依據：勞動基準法第 16、17、38 條，勞工退休金條例第 12 條，就業保險法第 11、16、18、19-1 條，就業保險投保薪資分級表（2027/1/1 施行），勞動部及勞保局公開資訊。</p>
 """)
 
 # ---------------------------------------------------------------- 旅遊分帳
