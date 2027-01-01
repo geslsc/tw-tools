@@ -5,19 +5,19 @@
 <link rel="canonical" href="https://geslsc.github.io/tw-tools/severance.html">
 <meta property="og:title" content="被資遣了，可以拿多少？"><meta property="og:description" content="資遣費、失業給付能領多少，還有哪些事要辦，都幫你列好。點開就能用，不用下載。"><meta property="og:image" content="https://geslsc.github.io/tw-tools/og-severance.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://geslsc.github.io/tw-tools/severance.html"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
 <!-- ADSENSE_HEAD -->
-<link rel="stylesheet" href="style.css?v=e919aac1"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "被資遣了怎麼辦", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入薪水和日期，一次算出資遣費、預告工資和失業給付能領多少，並依你的日期排出「被資遣後該做的事」待辦清單，照著做就不會漏掉該拿的錢。"}</script>
+<link rel="stylesheet" href="style.css?v=fd1eeb8e"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "被資遣了怎麼辦", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "輸入薪水和日期，一次算出資遣費、預告工資和失業給付能領多少，並依你的日期排出「被資遣後該做的事」待辦清單，照著做就不會漏掉該拿的錢。"}</script>
 <link rel="manifest" href="severance.webmanifest">
 <link rel="apple-touch-icon" href="severance-180.png">
 <meta name="apple-mobile-web-app-title" content="資遣">
 <meta name="apple-mobile-web-app-capable" content="yes">
 </head><body class="th-severance">
-<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav><a href="index.html">全部工具</a></nav></div></header>
+<header class="top"><div class="wrap" style="padding:12px 16px"><a class="brand" href="index.html"><span class="mark">算</span><span class="bt">台灣<em>生活</em>小工具</span></a><nav class="tnav"><button type="button" class="bell" id="tnl" aria-label="最近更新">🔔<span> 更新</span></button><a href="index.html">全部工具</a></nav></div></header>
 <main><div class="wrap"><div class="crumb"><a href="index.html">全部工具</a> › 被資遣了怎麼辦</div><div class="pagehead"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div><div><h1>被資遣了怎麼辦</h1><div class="ptags"><span>⚖️ 新舊制都能算</span><span>🛟 失業給付</span><span>✅ 待辦清單</span></div></div></div><p class="lead">輸入薪水和日期，一次算出資遣費、預告工資和失業給付能領多少，並依你的日期排出「被資遣後該做的事」待辦清單，照著做就不會漏掉該拿的錢。</p>
-<div class="card">
+<button type="button" class="nbar" id="tnb" hidden><span class="nt">NEW</span><span>失業給付，照 2027 新制算</span><i>看更新 ›</i></button><div class="card">
 <div class="step"><b>1</b>薪水</div>
 <div class="row">
  <div><label for="avg">平均月薪（元）</label><input id="avg" inputmode="decimal" placeholder="例如 42000"><small class="hint">薪水每月差不多就直接填月薪；有加班費、固定津貼的話，用最近 6 個月薪水總和 ÷ 6</small></div>
- <div><label for="ins">就保月投保薪資（元）</label><input id="ins" inputmode="decimal" placeholder="不知道可先空著" data-opt><small class="hint">看薪資單上的就保投保級距；空著會用月薪估算（2027 年起上限 50,600 元，月薪 48,201 元以上都算 50,600 元）</small></div>
+ <div><label for="ins">就保月投保薪資（元）</label><input id="ins" inputmode="decimal" placeholder="不知道可先空著" data-opt><small class="hint">看薪資單上現在的就保投保金額；不知道就空著，會用月薪幫你估</small></div>
 </div>
 <div class="step"><b>2</b>日期</div>
 <div class="row">
@@ -65,15 +65,16 @@ fetch("https://script.google.com/macros/s/AKfycbxWDhtJjSw8HrhBXkIt3DxgMmFR1l8LR4
 <tr><td>失業給付</td><td>政府</td><td>月投保薪資的 60%，扶養家人每人加 10%（最多加 20%）；最長 6 個月，45 歲以上最長 9 個月</td></tr>
 <tr><td>健保費補助</td><td>政府</td><td>領失業給付期間，本人和隨同加保眷屬自付的健保費全額補助</td></tr></table>
 <h2>2027 年失業給付新制</h2>
-<p>《就業保險法》修正案已在 2026 年 11 月三讀，2027 年 1 月 1 日起上路。和被資遣的人最有關的三點：</p>
-<ul><li><b>等待期縮短</b>：辦理求職登記後，原本要等 14 天沒有推介工作才開始給付，新制縮短為 7 天。</li>
-<li><b>投保薪資上限提高</b>：就保投保薪資和勞保脫鉤，上限從 45,800 元提高到 50,600 元（勞動部 2026/12/30 公告），失業給付每月最多從 27,480 元變成 30,360 元。勞保的上限還是 45,800 元。失業給付是看離職前 6 個月的平均投保薪資，2027 年上半年離職的人，平均下來可能還沒到 50,600 元。</li>
-<li><b>提早就業獎助津貼提高</b>：提前找到工作，可領回還沒領的失業給付，比例從 50% 提高為 60%。</li></ul>
+<p>《就業保險法》修正案已在 2026 年 11 月三讀，2027 年 1 月 1 日起上路。和被資遣的人最有關的四點：</p>
+<ul><li><b>等待期縮短</b>：辦理求職登記後，原本要等 14 天沒有推介工作才開始給付，新制縮短為 7 天。看的是你去登記的日期，不是離職日。</li>
+<li><b>投保薪資上限提高</b>：就保投保薪資和勞保脫鉤，上限從 45,800 元提高到 50,600 元（勞動部 2026/12/30 公告），失業給付每月最多從 27,480 元變成 30,360 元。勞保的上限還是 45,800 元。失業給付是看離職前 6 個月的平均投保薪資，所以 2027 年 1～5 月離職的人，平均還不到 50,600 元，6 月起離職才領得到最高金額。</li>
+<li><b>提早就業獎助津貼提高</b>：提前找到工作，可領回還沒領的失業給付，比例從 50% 提高為 60%。</li>
+<li><b>65 歲以上也能加保</b>：就業保險取消 65 歲的年齡上限。已經領勞保老年給付的人不行。</li></ul>
 <h2>常見問題</h2>
 <h3>公司叫我「自願離職」，可以嗎？</h3><p>如果是公司要你走，就不該寫自願離職。寫成自願離職會拿不到資遣費，也不能請領失業給付。不要隨便簽名，先向勞工局或 1955 專線諮詢。</p>
 <h3>領失業給付期間可以打工嗎？</h3><p>可以，但每月收入要申報。打工收入加上失業給付超過最低工資的部分，會從失業給付扣除。</p>
 <h3>提前找到工作，失業給付就沒了嗎？</h3><p>還沒領完就找到工作、並且穩定就業 3 個月以上，可以申請「提早就業獎助津貼」，領回一部分還沒領的失業給付。</p>
-<p class="sub">資料依據：勞動基準法第 16、17、38 條，勞工退休金條例第 12 條，就業保險法第 11、16、18、19-1 條，就業保險投保薪資分級表（2027/1/1 施行），勞動部及勞保局公開資訊。</p>
+<p class="sub">資料依據：勞動基準法第 16、17、38 條，勞工退休金條例第 12 條，就業保險法第 5、9-1、11、16、18、19-1、25 條，就業保險投保薪資分級表（2027/1/1 施行），勞動部及勞保局公開資訊。</p>
 </article>
 
 <h2>其他好用工具</h2><ul class="related"><li><a href="leave-2027.html" style="--rt:#e8590c;--rt-soft:#fff0e6"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 15l2 2 4-4"/></svg></span>2027 請假攻略</a></li><li><a href="overtime.html" style="--rt:#1c64d6;--rt-soft:#e7f0fd"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></span>加班費試算</a></li><li><a href="annual-leave.html" style="--rt:#0c8599;--rt-soft:#e3f6f8"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><path d="M5 12a7 7 0 0 1 14 0z"/><path d="M12 12v8"/><path d="M4 21h16"/></svg></span>特休天數試算</a></li><li><a href="mortgage.html" style="--rt:#0f7a5a;--rt-soft:#e3f2ea"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>房貸試算</a></li><li><a href="split.html" style="--rt:#d6336c;--rt-soft:#fdebf1"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.8 0 5 2.2 5 5"/></svg></span>旅遊分帳</a></li><li><a href="gas.html" style="--rt:#1971c2;--rt-soft:#e6f1fb"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3 20h12"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h4"/></svg></span>油錢分攤計算</a></li><li><a href="unit-price.html" style="--rt:#e67700;--rt-soft:#fff3df"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>比價筆記</a></li><li><a href="electricity.html" style="--rt:#c99400;--rt-soft:#fff8db"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>電費試算</a></li><li><a href="installment.html" style="--rt:#5f3dc4;--rt-soft:#eeebfb"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></span>分期付款真實利率</a></li><li><a href="savings.html" style="--rt:#2b8a3e;--rt-soft:#e6f5e9"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9c0-3-3-5-7-5S5 6 5 9c0 1.5.6 2.7 1.6 3.7L6 17h3l1-2h4l1 2h3l-.6-4.3C18.4 11.7 19 10.5 19 9z"/><path d="M12 4V2"/><circle cx="15" cy="8.5" r=".5"/></svg></span>存錢目標計算</a></li><li><a href="red-envelope.html" style="--rt:#c92a2a;--rt-soft:#fdecec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8l7 4 7-4"/><circle cx="12" cy="12" r="1.5"/></svg></span>紅包要包多少</a></li></ul></div></main>
@@ -129,6 +130,11 @@ const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 function ymd(a,b){let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();
  if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return [y,m,d]}
 function noticeDays(y,m){const mo=y*12+m;if(mo<3)return 0;if(mo<12)return 10;if(y<3)return 20;return 30}
+// 就業保險投保薪資：看離職那個月往前 6 個月的平均。2027 年起改用就保自己的分級表，上限 45,800 → 50,600
+const IG26=[29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800],IG27=[30900,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600];
+function insAvg(w,guess,s,e){const L=[];for(let i=0;i<6;i++){const d=new Date(e.getFullYear(),e.getMonth()-i,1);if(i&&d<new Date(s.getFullYear(),s.getMonth(),1))break;const G=d.getFullYear()>=2027?IG27:IG26,cap=G[G.length-1];
+  L.push(!guess||w<G[0]?Math.min(w,cap):G.find(x=>x>=w)||cap)}
+ const C=[];L.forEach(x=>{const c=C.find(c=>c[0]===x);if(c)c[1]++;else C.push([x,1])});return{v:Math.round(L.reduce((a,b)=>a+b,0)/L.length),now:L[0],cap:e.getFullYear()>=2027?50600:45800,C:C.reverse(),n:L.length}}
 function calc(){const avg=num('avg'),s=parseDate($('s').value),nd=parseDate($('nd').value),e=parseDate($('e').value),age=num('age'),dep=+$('dep').value;
  if(!avg||!s||!nd||!e||age===null){show('<span class="sub">填完上面三個步驟，下面會出現你能拿多少錢和待辦清單。</span>');return}
  if(e<=s){show('<span class="err">最後上班日要晚於到職日</span>');return}
@@ -141,9 +147,9 @@ function calc(){const avg=num('avg'),s=parseDate($('s').value),nd=parseDate($('n
  // 預告工資
  const need=noticeDays(y,m),got=diffDays(nd,e),short=Math.max(0,need-got),noticePay=avg/30*short;
  // 失業給付
- let ins=num('ins');const insGuess=!ins;if(!ins)ins=e>=new Date(2027,0,1)?(avg>=48201?50600:avg):Math.min(avg,45800);
+ const insIn=num('ins'),insGuess=!insIn,IA=insAvg(insIn||avg,insGuess,s,e),ins=IA.v,over=insIn>IA.cap;
  const rate=0.6+0.1*Math.min(dep,2),months=age>=45?9:6,ui=Math.round(ins*rate),uiTotal=ui*months;
- const newLaw=e>=new Date(2027,0,1),wait=newLaw?7:14;
+ const newLaw=e>=new Date(2027,0,1);
  const eligibleYear=(y*12+m)>=12;
  const total=sev+noticePay;
  let h=`<div class="sub">公司應該給你的錢</div><div class="big">${fmt(total)} 元</div>
@@ -151,12 +157,15 @@ function calc(){const avg=num('avg'),s=parseDate($('s').value),nd=parseDate($('n
  <div class="kpi ${short?'hot':''}"><small>預告工資</small><b>${fmt(noticePay)} 元</b></div>
  <div class="kpi"><small>失業給付（政府發）</small><b>每月 ${fmt(ui)} 元</b></div>
  <div class="kpi"><small>失業給付最多可領</small><b>${months} 個月，共 ${fmt(uiTotal)} 元</b></div></div>`;
- h+=`<details><summary>看計算細節</summary><table>
+ if(over)h+=`<p class="note">⚠ 你填的投保薪資 ${fmt(insIn)} 元，超過就保上限，已經改用 ${fmt(IA.cap)} 元計算。</p>`;
+ if(IA.C.length>1)h+=`<p class="note">💡 失業給付看的是離職前 6 個月的平均。就保上限 2027 年 1 月才提高，你有 ${IA.C[0][1]} 個月還是用舊的金額，所以用平均 ${fmt(ins)} 元來算。</p>`;
+ h+=`<details><summary>看計算細節</summary><table class="sevd">
  <tr><td>新制年資</td><td>${y} 年 ${m} 個月 ${d} 天</td></tr>
  <tr><td>資遣費基數</td><td>新制 ${base.toFixed(4)} 個月${capped?'（已達上限 6 個月）':''}${oldBase?`＋舊制 ${oldBase.toFixed(4)} 個月`:''}</td></tr>
  <tr><td>法定預告期間</td><td>${need?need+' 天':'年資未滿 3 個月，不用預告'}</td></tr>
  <tr><td>公司實際提前通知</td><td>${got} 天${short?`，<b>少了 ${short} 天</b>，要補發這幾天的工資`:'，有符合規定'}</td></tr>
- <tr><td>失業給付算法</td><td>月投保薪資 ${fmt(ins)} 元${insGuess?'（用月薪估算）':''} × ${Math.round(rate*100)}%${dep?`（含扶養加給 ${Math.min(dep,2)*10}%）`:''}</td></tr>
+ ${IA.C.length>1?`<tr><td>前 ${IA.n} 個月平均投保薪資</td><td>${IA.C.map(c=>fmt(c[0])+' 元 '+c[1]+' 個月').join('、')}，平均 ${fmt(ins)} 元</td></tr>`:''}
+ <tr><td>失業給付算法</td><td>${IA.C.length>1?'平均':''}月投保薪資 ${fmt(ins)} 元${insGuess?'（用月薪估算）':''} × ${Math.round(rate*100)}%${dep?`（含扶養加給 ${Math.min(dep,2)*10}%）`:''}</td></tr>
  </table></details>`;
  if(!eligibleYear)h+=`<p class="note">⚠ 失業給付要在離職前 3 年內，就業保險年資合計滿 1 年。你在這家公司未滿 1 年，如果之前的工作也有就保年資，可以合併計算。</p>`;
  // 待辦清單
@@ -167,7 +176,7 @@ function calc(){const avg=num('avg'),s=parseDate($('s').value),nd=parseDate($('n
   [fd(e),'最後上班日','公司會幫你退勞保、就保、健保。記下退保日期。'],
   [fd(pay30),'資遣費最晚入帳日','新制資遣費要在離職後 30 天內發。超過還沒拿到，打勞動部 1955 專線或找勞工局。'],
   ['離職後盡快（最晚 2 年內）','申請失業給付','帶身分證、存摺封面、非自願離職證明，到住家附近的就業服務站辦「求職登記」，或在「台灣就業通」網站線上申請。'],
-  [`求職登記後 ${wait} 天`,'開始領失業給付',`${wait} 天內沒有推介到工作，就開始按月領。之後每個月要回去做一次「失業再認定」，才會繼續發。`],
+  ['求職登記後 7 天','開始領失業給付',`7 天內沒有推介到工作，就開始按月領。${newLaw?'':'（2026 年底以前就去登記的人，是 14 天。）'}之後每個月要回去做一次「失業再認定」，才會繼續發。`],
   ['離職後 1 個月內','處理健保','健保不能斷保。可以先依附在配偶或父母名下當眷屬，或到戶籍所在的區公所投保。領失業給付期間，本人和隨同加保眷屬自付的健保費由政府全額補助，不用另外申請。'],
  ];
  h+=`<h3 style="margin-top:18px">你的待辦清單</h3><ul class="timeline">`+items.map((it,i)=>`<li><div class="when">${it[0]}</div><label class="todo"><input type="checkbox" class="td" data-i="${i}"><span><span class="what">${it[1]}</span><br><span class="how">${it[2]}</span></span></label></li>`).join('')+`</ul>`;
@@ -211,7 +220,12 @@ card.querySelectorAll('label[for]').forEach(l=>{const m=l.textContent.trim().mat
 deco(card);let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco(card)})}).observe(card,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<script>/*v63*/(function(){var V='31805000',P='severance.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
+<div class="nwrap" id="tnw" hidden><div class="nsheet" role="dialog" aria-modal="true" aria-labelledby="tnh"><div class="nhd"><h2 id="tnh">🔔 最近更新</h2><button type="button" id="tnx" aria-label="關閉">✕</button></div><div class="nw th-severance"><span><small>1/1</small><b>失業給付，照 2027 新制算</b><span>最高金額提高了，1～5 月離職的人會用前 6 個月平均來算，金額更準。等待期縮短成 7 天，提早找到工作的獎金也變多。</span></span></div></div></div>
+<script>/*v90*/(function(){var $=function(i){return document.getElementById(i)},g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},w=function(k,v){try{localStorage.setItem(k,v)}catch(e){}},K='twtools:nw:severance',V='c033c697',D='',l=null,o=g(K),d=D&&g(D),old=o!==null||d&&d.length>4,seen=o===V||g('twtools:news')==='2027-01-01a';
+if(!seen&&!old){if(D)w(K,V);seen=true}if(!seen){$('tnb').hidden=false;$('tnl').insertAdjacentHTML('beforeend','<i class="rd"></i>')}
+function done(){w(K,V);$('tnb').hidden=true;var r=$('tnl').querySelector('.rd');if(r)r.remove()}
+function op(){l=document.activeElement;$('tnw').hidden=false;document.body.style.overflow='hidden';done();$('tnx').focus()}function cl(){$('tnw').hidden=true;document.body.style.overflow='';if(l&&l.offsetParent)l.focus()}
+$('tnl').onclick=$('tnb').onclick=op;$('tnx').onclick=cl;$('tnw').onclick=function(e){if(e.target===this)cl()};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('tnw').hidden)cl()})})()</script><script>/*v63*/(function(){var V='d9efb5d0',P='severance.html',B=0,L=0,T=0;if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
 ['pointerdown','keydown','input'].forEach(function(e){addEventListener(e,function(){T=1},{capture:true,passive:true})});
 function go(v){try{sessionStorage.setItem('twtools:ver',P+v)}catch(e){}fetch(location.href.split('#')[0],{cache:'reload'}).catch(function(){}).then(function(){location.reload()})}
 function bar(v){if(B)return;B=1;var b=document.createElement('button');b.type='button';b.id='newv';b.innerHTML='✨ 有新版本，<u>點這裡更新</u>';b.onclick=function(){b.disabled=true;b.textContent='更新中…';go(v)};document.body.appendChild(b)}

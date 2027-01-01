@@ -129,7 +129,7 @@ tool("severance", "被資遣了怎麼辦", "資遣費、失業給付、待辦清
 <div class="step"><b>1</b>薪水</div>
 <div class="row">
  <div><label for="avg">平均月薪（元）</label><input id="avg" inputmode="decimal" placeholder="例如 42000"><small class="hint">薪水每月差不多就直接填月薪；有加班費、固定津貼的話，用最近 6 個月薪水總和 ÷ 6</small></div>
- <div><label for="ins">就保月投保薪資（元）</label><input id="ins" inputmode="decimal" placeholder="不知道可先空著" data-opt><small class="hint">看薪資單上的就保投保級距；空著會用月薪估算（2027 年起上限 50,600 元，月薪 48,201 元以上都算 50,600 元）</small></div>
+ <div><label for="ins">就保月投保薪資（元）</label><input id="ins" inputmode="decimal" placeholder="不知道可先空著" data-opt><small class="hint">看薪資單上現在的就保投保金額；不知道就空著，會用月薪幫你估</small></div>
 </div>
 <div class="step"><b>2</b>日期</div>
 <div class="row">
@@ -158,6 +158,11 @@ const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 function ymd(a,b){let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();
  if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return [y,m,d]}
 function noticeDays(y,m){const mo=y*12+m;if(mo<3)return 0;if(mo<12)return 10;if(y<3)return 20;return 30}
+// 就業保險投保薪資：看離職那個月往前 6 個月的平均。2027 年起改用就保自己的分級表，上限 45,800 → 50,600
+const IG26=[29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800],IG27=[30900,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600];
+function insAvg(w,guess,s,e){const L=[];for(let i=0;i<6;i++){const d=new Date(e.getFullYear(),e.getMonth()-i,1);if(i&&d<new Date(s.getFullYear(),s.getMonth(),1))break;const G=d.getFullYear()>=2027?IG27:IG26,cap=G[G.length-1];
+  L.push(!guess||w<G[0]?Math.min(w,cap):G.find(x=>x>=w)||cap)}
+ const C=[];L.forEach(x=>{const c=C.find(c=>c[0]===x);if(c)c[1]++;else C.push([x,1])});return{v:Math.round(L.reduce((a,b)=>a+b,0)/L.length),now:L[0],cap:e.getFullYear()>=2027?50600:45800,C:C.reverse(),n:L.length}}
 function calc(){const avg=num('avg'),s=parseDate($('s').value),nd=parseDate($('nd').value),e=parseDate($('e').value),age=num('age'),dep=+$('dep').value;
  if(!avg||!s||!nd||!e||age===null){show('<span class="sub">填完上面三個步驟，下面會出現你能拿多少錢和待辦清單。</span>');return}
  if(e<=s){show('<span class="err">最後上班日要晚於到職日</span>');return}
@@ -170,9 +175,9 @@ function calc(){const avg=num('avg'),s=parseDate($('s').value),nd=parseDate($('n
  // 預告工資
  const need=noticeDays(y,m),got=diffDays(nd,e),short=Math.max(0,need-got),noticePay=avg/30*short;
  // 失業給付
- let ins=num('ins');const insGuess=!ins;if(!ins)ins=e>=new Date(2027,0,1)?(avg>=48201?50600:avg):Math.min(avg,45800);
+ const insIn=num('ins'),insGuess=!insIn,IA=insAvg(insIn||avg,insGuess,s,e),ins=IA.v,over=insIn>IA.cap;
  const rate=0.6+0.1*Math.min(dep,2),months=age>=45?9:6,ui=Math.round(ins*rate),uiTotal=ui*months;
- const newLaw=e>=new Date(2027,0,1),wait=newLaw?7:14;
+ const newLaw=e>=new Date(2027,0,1);
  const eligibleYear=(y*12+m)>=12;
  const total=sev+noticePay;
  let h=`<div class="sub">公司應該給你的錢</div><div class="big">${fmt(total)} 元</div>
@@ -180,12 +185,15 @@ function calc(){const avg=num('avg'),s=parseDate($('s').value),nd=parseDate($('n
  <div class="kpi ${short?'hot':''}"><small>預告工資</small><b>${fmt(noticePay)} 元</b></div>
  <div class="kpi"><small>失業給付（政府發）</small><b>每月 ${fmt(ui)} 元</b></div>
  <div class="kpi"><small>失業給付最多可領</small><b>${months} 個月，共 ${fmt(uiTotal)} 元</b></div></div>`;
- h+=`<details><summary>看計算細節</summary><table>
+ if(over)h+=`<p class="note">⚠ 你填的投保薪資 ${fmt(insIn)} 元，超過就保上限，已經改用 ${fmt(IA.cap)} 元計算。</p>`;
+ if(IA.C.length>1)h+=`<p class="note">💡 失業給付看的是離職前 6 個月的平均。就保上限 2027 年 1 月才提高，你有 ${IA.C[0][1]} 個月還是用舊的金額，所以用平均 ${fmt(ins)} 元來算。</p>`;
+ h+=`<details><summary>看計算細節</summary><table class="sevd">
  <tr><td>新制年資</td><td>${y} 年 ${m} 個月 ${d} 天</td></tr>
  <tr><td>資遣費基數</td><td>新制 ${base.toFixed(4)} 個月${capped?'（已達上限 6 個月）':''}${oldBase?`＋舊制 ${oldBase.toFixed(4)} 個月`:''}</td></tr>
  <tr><td>法定預告期間</td><td>${need?need+' 天':'年資未滿 3 個月，不用預告'}</td></tr>
  <tr><td>公司實際提前通知</td><td>${got} 天${short?`，<b>少了 ${short} 天</b>，要補發這幾天的工資`:'，有符合規定'}</td></tr>
- <tr><td>失業給付算法</td><td>月投保薪資 ${fmt(ins)} 元${insGuess?'（用月薪估算）':''} × ${Math.round(rate*100)}%${dep?`（含扶養加給 ${Math.min(dep,2)*10}%）`:''}</td></tr>
+ ${IA.C.length>1?`<tr><td>前 ${IA.n} 個月平均投保薪資</td><td>${IA.C.map(c=>fmt(c[0])+' 元 '+c[1]+' 個月').join('、')}，平均 ${fmt(ins)} 元</td></tr>`:''}
+ <tr><td>失業給付算法</td><td>${IA.C.length>1?'平均':''}月投保薪資 ${fmt(ins)} 元${insGuess?'（用月薪估算）':''} × ${Math.round(rate*100)}%${dep?`（含扶養加給 ${Math.min(dep,2)*10}%）`:''}</td></tr>
  </table></details>`;
  if(!eligibleYear)h+=`<p class="note">⚠ 失業給付要在離職前 3 年內，就業保險年資合計滿 1 年。你在這家公司未滿 1 年，如果之前的工作也有就保年資，可以合併計算。</p>`;
  // 待辦清單
@@ -196,7 +204,7 @@ function calc(){const avg=num('avg'),s=parseDate($('s').value),nd=parseDate($('n
   [fd(e),'最後上班日','公司會幫你退勞保、就保、健保。記下退保日期。'],
   [fd(pay30),'資遣費最晚入帳日','新制資遣費要在離職後 30 天內發。超過還沒拿到，打勞動部 1955 專線或找勞工局。'],
   ['離職後盡快（最晚 2 年內）','申請失業給付','帶身分證、存摺封面、非自願離職證明，到住家附近的就業服務站辦「求職登記」，或在「台灣就業通」網站線上申請。'],
-  [`求職登記後 ${wait} 天`,'開始領失業給付',`${wait} 天內沒有推介到工作，就開始按月領。之後每個月要回去做一次「失業再認定」，才會繼續發。`],
+  ['求職登記後 7 天','開始領失業給付',`7 天內沒有推介到工作，就開始按月領。${newLaw?'':'（2026 年底以前就去登記的人，是 14 天。）'}之後每個月要回去做一次「失業再認定」，才會繼續發。`],
   ['離職後 1 個月內','處理健保','健保不能斷保。可以先依附在配偶或父母名下當眷屬，或到戶籍所在的區公所投保。領失業給付期間，本人和隨同加保眷屬自付的健保費由政府全額補助，不用另外申請。'],
  ];
  h+=`<h3 style="margin-top:18px">你的待辦清單</h3><ul class="timeline">`+items.map((it,i)=>`<li><div class="when">${it[0]}</div><label class="todo"><input type="checkbox" class="td" data-i="${i}"><span><span class="what">${it[1]}</span><br><span class="how">${it[2]}</span></span></label></li>`).join('')+`</ul>`;
@@ -215,15 +223,16 @@ function calc(){const avg=num('avg'),s=parseDate($('s').value),nd=parseDate($('n
 <tr><td>失業給付</td><td>政府</td><td>月投保薪資的 60%，扶養家人每人加 10%（最多加 20%）；最長 6 個月，45 歲以上最長 9 個月</td></tr>
 <tr><td>健保費補助</td><td>政府</td><td>領失業給付期間，本人和隨同加保眷屬自付的健保費全額補助</td></tr></table>
 <h2>2027 年失業給付新制</h2>
-<p>《就業保險法》修正案已在 2026 年 11 月三讀，2027 年 1 月 1 日起上路。和被資遣的人最有關的三點：</p>
-<ul><li><b>等待期縮短</b>：辦理求職登記後，原本要等 14 天沒有推介工作才開始給付，新制縮短為 7 天。</li>
-<li><b>投保薪資上限提高</b>：就保投保薪資和勞保脫鉤，上限從 45,800 元提高到 50,600 元（勞動部 2026/12/30 公告），失業給付每月最多從 27,480 元變成 30,360 元。勞保的上限還是 45,800 元。失業給付是看離職前 6 個月的平均投保薪資，2027 年上半年離職的人，平均下來可能還沒到 50,600 元。</li>
-<li><b>提早就業獎助津貼提高</b>：提前找到工作，可領回還沒領的失業給付，比例從 50% 提高為 60%。</li></ul>
+<p>《就業保險法》修正案已在 2026 年 11 月三讀，2027 年 1 月 1 日起上路。和被資遣的人最有關的四點：</p>
+<ul><li><b>等待期縮短</b>：辦理求職登記後，原本要等 14 天沒有推介工作才開始給付，新制縮短為 7 天。看的是你去登記的日期，不是離職日。</li>
+<li><b>投保薪資上限提高</b>：就保投保薪資和勞保脫鉤，上限從 45,800 元提高到 50,600 元（勞動部 2026/12/30 公告），失業給付每月最多從 27,480 元變成 30,360 元。勞保的上限還是 45,800 元。失業給付是看離職前 6 個月的平均投保薪資，所以 2027 年 1～5 月離職的人，平均還不到 50,600 元，6 月起離職才領得到最高金額。</li>
+<li><b>提早就業獎助津貼提高</b>：提前找到工作，可領回還沒領的失業給付，比例從 50% 提高為 60%。</li>
+<li><b>65 歲以上也能加保</b>：就業保險取消 65 歲的年齡上限。已經領勞保老年給付的人不行。</li></ul>
 <h2>常見問題</h2>
 <h3>公司叫我「自願離職」，可以嗎？</h3><p>如果是公司要你走，就不該寫自願離職。寫成自願離職會拿不到資遣費，也不能請領失業給付。不要隨便簽名，先向勞工局或 1955 專線諮詢。</p>
 <h3>領失業給付期間可以打工嗎？</h3><p>可以，但每月收入要申報。打工收入加上失業給付超過最低工資的部分，會從失業給付扣除。</p>
 <h3>提前找到工作，失業給付就沒了嗎？</h3><p>還沒領完就找到工作、並且穩定就業 3 個月以上，可以申請「提早就業獎助津貼」，領回一部分還沒領的失業給付。</p>
-<p class="sub">資料依據：勞動基準法第 16、17、38 條，勞工退休金條例第 12 條，就業保險法第 11、16、18、19-1 條，就業保險投保薪資分級表（2027/1/1 施行），勞動部及勞保局公開資訊。</p>
+<p class="sub">資料依據：勞動基準法第 16、17、38 條，勞工退休金條例第 12 條，就業保險法第 5、9-1、11、16、18、19-1、25 條，就業保險投保薪資分級表（2027/1/1 施行），勞動部及勞保局公開資訊。</p>
 """)
 
 # ---------------------------------------------------------------- 旅遊分帳

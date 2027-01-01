@@ -26,3 +26,5 @@ CSS += """
 """
 # 抬頭跟其他工具一樣大，三個小標籤一直都在
 CSS = re.sub(r"\.has \.pagehead\{[^}]*\}|\.has \.pagehead \.ico\{[^}]*\}|body\.first \.pagehead\{[^}]*\}|body\.first \.pagehead \.ico\{[^}]*\}|body\.first \.pagehead \.ico svg\{[^}]*\}|body\.first \.pagehead h1\{[^}]*\}", "", CSS)
+
+CSS += "table.sevd{display:table;width:100%;table-layout:fixed}table.sevd tr{display:table-row}table.sevd td,table.sevd td:first-child{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;overflow-wrap:anywhere;vertical-align:top}table.sevd td:first-child{width:38%}"
